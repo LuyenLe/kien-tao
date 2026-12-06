@@ -28,7 +28,7 @@ Nguồn: CEO, DECISION_LOG 06/12/2026 17:17 (nguyên văn). Founder chỉ duyệ
 | CAP-5 | Học hỏi và phát triển liên tục | Học từ trải nghiệm, phản hồi và sai lầm để từng bước mở rộng hiểu biết, năng lực và khả năng thích nghi. | [PROPOSED] |
 | CAP-6 | Chủ động kiến tạo cuộc sống | Xác định cuộc sống mình mong muốn, chuyển hóa giá trị và mục tiêu thành lựa chọn, hành động cụ thể, liên tục điều chỉnh hướng đi từ trải nghiệm thực tế. | [PROPOSED] |
 
-Lưu ý: tên đề xuất ở đây ngắn hơn/khác tên [APPROVED] ở mục A (ví dụ CAP-4, CAP-6). Mục A giữ nguyên; chênh lệch ghi tại F-07.
+Lưu ý: tên đề xuất ở đây ngắn hơn/khác tên [APPROVED] ở mục A (ví dụ CAP-4, CAP-6). Mục A giữ nguyên; chênh lệch ghi tại OQ-07.
 
 ## B. Phạm vi và ranh giới MVP
 Nguồn APPROVED: CEO, DECISION_LOG 06/12/2026 17:13 (viết tắt "CEO 17:13").
@@ -41,8 +41,9 @@ Nguồn APPROVED: CEO, DECISION_LOG 06/12/2026 17:13 (viết tắt "CEO 17:13").
 | B-04 | Ưu tiên PWA, mobile-first, dùng được trên điện thoại và máy tính. | [APPROVED] | Q-11 |
 | B-05 | Chưa phê duyệt công nghệ lưu trữ, hosting, VPN, cơ chế đồng bộ cho đến khi hoàn thành kiểm chứng kỹ thuật và bảo mật. | [APPROVED] | Q-11 |
 | B-06 | Chỉ dùng nguồn lực còn dư sau RUVENIX; không deadline cứng; không ảnh hưởng ưu tiên RUVENIX. | [APPROVED] | Q-13 |
-| B-07 | Cấu trúc thử nghiệm 6 tuần: 2 tuần kiểm chứng Creator Loop thủ công, rồi 4 tuần Self-Pilot ứng dụng, chỉ bắt đầu sau khi bước đầu và các approval gate liên quan được thông qua. Không ép đủ 7 bước hay ghi chép hằng ngày; thiếu dữ liệu = "chưa đủ dữ liệu", không tự kết luận thất bại. | [APPROVED] (Q-05). Mã công việc trong Q-05 ("TU-07") bị thay bởi 17:17: chưa gán mã KT | Q-05 |
-| B-08 | Danh sách tính năng Core MVP: xem `docs/prd/KT-06_PRD.md` §6 (F-01..F-08). | [PROPOSED] | PRD |
+| B-07 | Nguyên tắc Q-05: không ép đủ 7 bước hay ghi chép hằng ngày; thiếu dữ liệu = "chưa đủ dữ liệu", không tự kết luận thất bại. Mã công việc trong Q-05 ("TU-07") bị thay bởi 17:17: chưa gán mã KT. | [APPROVED] (Q-05, phần nguyên tắc) | Q-05 |
+| B-07a | Cấu trúc/phương án thử nghiệm 6 tuần (2 tuần kiểm chứng Creator Loop thủ công, rồi 4 tuần Self-Pilot ứng dụng, chỉ bắt đầu sau khi bước đầu và các approval gate liên quan được thông qua). | [PROPOSED] chờ Founder (CEO 17:17: phương án Q-05 và Q-08 giữ PROPOSED; xem B-10) | Q-05, CEO 17:17 |
+| B-08 | Danh sách tính năng Core MVP: xem `docs/prd/KT-06_PRD.md` §6 (tính năng F-01..F-08). | [PROPOSED] | PRD |
 | B-09 | Phương án MVP A/B/C: xem `docs/requirements/KT-05_mvp_options.md`. | [PROPOSED] | KT-05 |
 | B-10 | Phương án Q-05 và Q-08 (kế hoạch thử nghiệm, Safety Gate) giữ PROPOSED chờ Founder. | [PROPOSED] | CEO 17:17 |
 
@@ -82,16 +83,17 @@ Giữ các nguyên tắc cấm trong Charter §5 (đã baseline theo Q-02) và b
 | E-07 | Giai đoạn này không: code ứng dụng, bật AI Coach, dùng dữ liệu thật, tự duyệt kiến trúc/bảo mật/ngân sách AI/G1. | [APPROVED] (chỉ thị CEO) | CEO 17:13, 17:17 |
 
 ## F. Câu hỏi còn chờ Founder
+ID câu hỏi dùng tiền tố OQ- (open question) để không trùng với ID tính năng F-01..F-08 trong PRD §6.
 Các câu hỏi Q-02..Q-13 của KT-02 đã được CEO duyệt trả lời (xem B–E); riêng Q-01 chuyển thành PROPOSED (A2). Còn lại:
 
 | ID | Câu hỏi | Nhãn |
 |---|---|---|
-| F-01 | Duyệt câu chữ mô tả CAP-1..6 (mục A2)? | [OPEN] |
-| F-02 | Duyệt danh sách tính năng Core MVP F-01..F-08 và chọn phương án MVP A/B/C? | [OPEN] |
-| F-03 | "7 bước" của Creator Loop (Q-05) gồm những bước nào? Không có định nghĩa trong nguồn; không được tự suy diễn. | [OPEN] |
-| F-04 | Chuyên gia nào thẩm định nội dung và Safety Gate (Q-08), theo quy trình nào? (KT-02 GAP-14) | [OPEN] |
-| F-05 | Chọn phương án đồng bộ / backup / encryption / recovery sau khi kiểm chứng kỹ thuật và bảo mật (Q-04, Q-11). | [OPEN] |
-| F-06 | Chỉ số quan sát nào cho Self-Pilot, ở dạng không tạo áp lực (Q-07)? | [OPEN] |
-| F-07 | Tên CAP-4 và CAP-6 ở mục A khác mục A2; dùng bản nào? | [OPEN] |
-| F-08 | Charter đã được Q-02 chấp nhận làm baseline nhưng tệp vẫn ghi "DRAFT – Pending Founder Approval"; cập nhật dòng Status khi nào và bởi ai? | [OPEN] |
-| F-09 | Quy ước mã công việc cho Creator Loop 14 ngày, Self-Pilot 4 tuần, Safety Gate: xác nhận đề xuất KT-09..KT-12 trong registry? | [OPEN] |
+| OQ-01 | Duyệt câu chữ mô tả CAP-1..6 (mục A2)? | [OPEN] |
+| OQ-02 | Duyệt danh sách tính năng Core MVP (tính năng F-01..F-08 trong PRD §6) và chọn phương án MVP A/B/C? | [OPEN] |
+| OQ-03 | "7 bước" của Creator Loop (Q-05) gồm những bước nào? Không có định nghĩa trong nguồn; không được tự suy diễn. | [OPEN] |
+| OQ-04 | Chuyên gia nào thẩm định nội dung và Safety Gate (Q-08), theo quy trình nào? (KT-02 GAP-14) | [OPEN] |
+| OQ-05 | Chọn phương án đồng bộ / backup / encryption / recovery sau khi kiểm chứng kỹ thuật và bảo mật (Q-04, Q-11). | [OPEN] |
+| OQ-06 | Chỉ số quan sát nào cho Self-Pilot, ở dạng không tạo áp lực (Q-07)? | [OPEN] |
+| OQ-07 | Tên CAP-4 và CAP-6 ở mục A khác mục A2; dùng bản nào? | [OPEN] |
+| OQ-08 | Charter đã được Q-02 chấp nhận làm baseline [APPROVED]. Làm rõ điều phối 20:55 cho phép sửa riêng dòng Status của `CHARTER.md` thành "APPROVED — baseline chính thức (CEO, 06/12/2026, Q-02); thay đổi sau này theo change control" qua nhánh `claude/*` và PR nhắm `main`. Việc sửa chưa thực hiện trong PR này; không còn câu hỏi cho Founder, chỉ chờ thực hiện. | [APPROVED] (Q-02; 20:55) – chờ thực hiện |
+| OQ-09 | Quy ước mã công việc cho Creator Loop 14 ngày, Self-Pilot 4 tuần, Safety Gate: xác nhận đề xuất mã KT-09..KT-12 trong registry? KT-09..12 đã được cho chạy ở mức tài liệu (CEO 17:17; làm rõ 20:55) nên không chặn việc; chỉ chờ xác nhận mã. | [PROPOSED] chờ Founder xác nhận mã |

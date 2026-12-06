@@ -5,7 +5,7 @@
 Người dùng: chỉ Founder. Không tài khoản, không đăng nhập (B-02). Nội dung chuyên môn không được biên soạn ở đây; mọi chữ hiển thị cho người dùng cần Founder duyệt (và chuyên gia khi liên quan, E-06).
 
 ## 1. Creator Loop
-Định nghĩa 7 bước: UNKNOWN (FOUNDER_DECISIONS F-03 OPEN). Tài liệu này không đặt tên bước. Chỉ ghi các tính chất đã APPROVED/Charter: không ép làm đủ bước, không ép ghi hằng ngày (Q-05); thiếu dữ liệu hiển thị "chưa đủ dữ liệu"; hướng nhận thức → lựa chọn → hành động (Charter §1). Khi Founder cung cấp bước, bổ sung tại đây.
+Định nghĩa 7 bước: UNKNOWN (FOUNDER_DECISIONS OQ-03 OPEN). Tài liệu này không đặt tên bước. Chỉ ghi các tính chất đã APPROVED/Charter: không ép làm đủ bước, không ép ghi hằng ngày (Q-05); thiếu dữ liệu hiển thị "chưa đủ dữ liệu"; hướng nhận thức → lựa chọn → hành động (Charter §1). Khi Founder cung cấp bước, bổ sung tại đây.
 
 ## 2. User Journey (mức khung, [PROPOSED])
 
@@ -25,4 +25,4 @@ Màn hình: Trang chính (ghi nhanh + gần đây); Mục (xem/sửa); Lịch s�
 Không nội dung gây áp lực, không so sánh, không huy hiệu, không streak; không ngôn ngữ chẩn đoán; không phủ nhận cảm xúc (E-01..E-03). Văn bản giao diện: UNKNOWN, do Founder cung cấp.
 
 ## 5. Câu hỏi mở
-F-03 (Creator Loop), ngôn ngữ giao diện (UNKNOWN), có nhắc nhở không (mặc định không).
+OQ-03 (Creator Loop), ngôn ngữ giao diện (UNKNOWN), có nhắc nhở không (mặc định không).
