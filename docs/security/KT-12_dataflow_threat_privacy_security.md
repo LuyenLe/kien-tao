@@ -1,21 +1,21 @@
 # KT-12 Data Flow, Threat Model, Privacy và Security Design (đề xuất)
 
-> Preparation workstream – not Pilot 2 · Mức tài liệu, KHÔNG code · Mã KT-12 là [PROPOSED], chờ Founder xác nhận (F-09).
+> Preparation workstream – not Pilot 2 · Mức tài liệu, KHÔNG code · Mã KT-12 là [PROPOSED], chờ Founder xác nhận (OQ-09).
 > Tài liệu này KHÔNG duyệt kiến trúc, bảo mật, hosting, ngân sách AI hay G1. Mọi mục [PROPOSED] chỉ là đề xuất để Founder/CEO xem xét và kiểm chứng.
 
-Nhãn: [APPROVED] = đã được CEO/Founder duyệt (ghi trong `docs/source/FOUNDER_DECISIONS.md`, mục C, E, B của PR #3); [PROPOSED] = đề xuất chưa là quyết định; [OPEN] = cần Founder trả lời; UNKNOWN = chưa có nguồn.
+Nhãn: [APPROVED] = đã được CEO/Founder duyệt (ghi trong `docs/source/FOUNDER_DECISIONS.md`, mục C, E, B của PR #3 @134ff57); [PROPOSED] = đề xuất chưa là quyết định; [OPEN] = cần Founder trả lời; UNKNOWN = chưa có nguồn.
 
 ## 0. Phạm vi, phụ thuộc, tránh trùng lặp
 
 | Hạng mục | Nội dung |
 |---|---|
 | Phụ thuộc | KT-04 (`docs/privacy/KT-04_data_inventory_and_risks.md`, trên main): DI-01..DI-10 và PR-01..PR-07 |
-| Tham chiếu PR #3 (chưa merge) | `docs/prd/KT-06_PRD.md` §6 (F-01..F-08, [PROPOSED]) và §8 (các hướng lưu trữ/đồng bộ/backup/encryption/recovery cần so sánh); `docs/source/FOUNDER_DECISIONS.md` mục B..F |
+| Tham chiếu PR #3 @134ff57 (chưa merge) | `docs/prd/KT-06_PRD.md` §6 (F-01..F-08, [PROPOSED]) và §8 (các hướng lưu trữ/đồng bộ/backup/encryption/recovery cần so sánh); `docs/source/FOUNDER_DECISIONS.md` mục B..F |
 | Không lặp lại | KT-04 (inventory dạng UNKNOWN) và PRD §8 (bảng hướng cần đánh giá). Tài liệu này chỉ thêm: luồng dữ liệu, mô hình đe dọa, nguyên tắc privacy/security, tiêu chí kiểm chứng. Không chọn phương án nào ở PRD §8 |
 | Ngoài phạm vi | Code, chọn công nghệ/hosting/VPN, AI Coach (bị chặn bởi E-06), dữ liệu thật, nội dung chuyên môn tâm lý/y tế |
 | Không áp dụng | Khung công nghệ và mã TU của English Teacher |
 
-Chú ý: PR #3 chưa merge nên các ID C-xx, E-xx, F-xx trích từ nhánh `claude/kt-05-a1-prd-prep`. Nếu PR #3 đổi ID, tài liệu này cần cập nhật tham chiếu.
+Chú ý: PR #3 chưa merge nên các ID C-xx, E-xx, B-xx, F-xx, OQ-xx, X-xx trích từ PR #3 @134ff57 (nhánh `claude/kt-05-a1-prd-prep`); cần xác nhận lại sau khi PR #3 merge. Quy ước: F-xx = tính năng PRD (F-01..F-08), OQ-xx = câu hỏi mở (liên quan tài liệu này: OQ-02, OQ-05, OQ-09). Nếu PR #3 đổi ID, tài liệu này cần cập nhật tham chiếu.
 
 ## 1. Ràng buộc đã duyệt dùng làm đầu vào [APPROVED]
 
@@ -41,14 +41,14 @@ KT-04 để mọi loại dữ liệu là UNKNOWN vì chưa có mô tả tính n�
 |---|---|---|---|---|
 | DF-D1 | Nội dung ghi chú tự do của Founder | F-01 | [OPEN] giả định cao (có thể chứa nội dung tâm lý/sức khỏe, PR-06 của KT-04) | Founder nhập; mức nhạy cảm cần Founder xác nhận |
 | DF-D2 | Nhãn gắn CAP-1..6 | F-02 | Trung bình (giả định) | Siêu dữ liệu về nội dung |
-| DF-D3 | Nội dung từng bước Creator Loop | F-03 | [OPEN] | Số bước và tên bước UNKNOWN (F-03 OPEN) |
+| DF-D3 | Nội dung từng bước Creator Loop | F-03 | [OPEN] | Số bước và tên bước UNKNOWN (OQ-03 OPEN) |
 | DF-D4 | Dấu thời gian tạo/sửa mục | F-04 | Thấp đến trung bình | Có thể suy ra thói quen sinh hoạt |
 | DF-D5 | Tệp xuất | F-05 | Bằng DF-D1..D4 gộp lại | Rời khỏi vùng kiểm soát của ứng dụng; rủi ro cao nhất khi lưu sai chỗ |
 | DF-D6 | Metadata kỹ thuật cục bộ (phiên bản dữ liệu, khóa mã hóa nếu có) | F-08; PRD §8 | Cao nếu là khóa | Mất khóa = mất dữ liệu |
 | DF-D7 | Dữ liệu định danh (tên, email, ID thiết bị) | Không có | Không thu thập | Phù hợp B-02 (không tài khoản). Đề xuất giữ nguyên tắc "không thu" |
 | DF-D8 | Telemetry/analytics/crash report | Không có | Không thu thập | Đề xuất [PROPOSED]: mặc định không có; thêm cần câu hỏi riêng (C-02) |
 
-Quan sát hành vi cho Self-Pilot (KT-08 §4, F-06 OPEN) chỉ là ghi chép thủ công của Founder, không phải telemetry tự động.
+Quan sát hành vi cho Self-Pilot (KT-08 §4, OQ-06 OPEN) chỉ là ghi chép thủ công của Founder, không phải telemetry tự động.
 
 ## 3. Data flow [PROPOSED]
 
@@ -69,7 +69,7 @@ Mô tả logic, không gắn công nghệ. Ranh giới tin cậy (TB) là nơi d
 | FL-1 | Founder nhập → kho cục bộ | Cho phép | TB-1 (Founder ↔ thiết bị) | C-01 |
 | FL-2 | Kho cục bộ → hiển thị xem lại | Cho phép, không tính điểm/streak | Trong thiết bị | E-03, D-01 |
 | FL-3 | Kho cục bộ → tệp xuất | Chỉ khi Founder chủ động | TB-2 (thiết bị ↔ tệp ngoài ứng dụng) | C-04; tệp có thể cần mã hóa [OPEN] |
-| FL-4 | Tệp xuất → thiết bị khác (đồng bộ thủ công) | Chỉ khi Founder chủ động | TB-2, TB-3 (thiết bị ↔ thiết bị) | C-06; phương án [OPEN] (F-05) |
+| FL-4 | Tệp xuất → thiết bị khác (đồng bộ thủ công) | Chỉ khi Founder chủ động | TB-2, TB-3 (thiết bị ↔ thiết bị) | C-06; phương án [OPEN] (OQ-05) |
 | FL-5 | Tệp xuất → nhập lại/khôi phục | Chỉ khi Founder chủ động; cần kiểm chứng trước Self-Pilot ứng dụng | TB-2 | C-05 |
 | FL-6 | Xóa mục/xóa toàn bộ | Có xác nhận; phải xóa cả bản trong kho cục bộ; bản đã xuất không tự xóa được | TB-1, TB-2 | C-04; rủi ro T-09 |
 | FL-7 | Bất kỳ luồng ra ngoài tự động (cloud, API AI, analytics) | CẤM (không có) | TB-4 (thiết bị ↔ Internet) | C-02, C-08, E-05, E-07 |
@@ -144,7 +144,7 @@ Kế thừa C-03 và KT-04 PR-02; không phải quyết định mới về kiế
 3. Trước khi push: rà `git diff` tìm chuỗi giống token/khóa/email/số điện thoại; nếu nghi ngờ, dừng và báo.
 4. Nếu bí mật lỡ vào repo public: coi là đã lộ (lịch sử công khai); thu hồi/đổi bí mật; báo CEO; việc viết lại lịch sử cần quyết định riêng.
 5. Không lưu secret trong repo sản phẩm (nguyên tắc chung của Factory, `AI_FACTORY_REVISION_2.3.md` mục "Không lưu bí mật").
-6. Khác biệt cần báo: Readiness Report ghi kien-tao là private nhưng repo hiện là public (X-06 trong PR #3); chưa có quyết định đổi hiển thị. [OPEN] (O-06).
+6. Khác biệt cần báo: Readiness Report ghi kien-tao là private nhưng repo hiện là public (X-06 trong PR #3 @134ff57); chưa có quyết định đổi hiển thị. [OPEN] (O-06).
 
 ## 7. Nguyên tắc privacy đề xuất [PROPOSED]
 
@@ -190,13 +190,13 @@ Căn cứ pháp lý, đồng ý, quyền người dùng khác: UNKNOWN; không �
 
 | ID | Câu hỏi | Nhãn |
 |---|---|---|
-| O-01 | Xác nhận mã KT-12 (và KT-09..KT-11) trong registry; trùng F-09 ở PR #3 | [OPEN] |
+| O-01 | Xác nhận mã KT-12 (và KT-09..KT-11) trong registry; trùng OQ-09 ở PR #3 @134ff57 | [OPEN] |
 | O-02 | Thời hạn lưu giữ dữ liệu và quy trình xóa chi tiết (gồm bản xuất/backup) | [OPEN] |
-| O-03 | Có mã hóa tệp xuất/lưu trữ không; chấp nhận rủi ro mất khóa ở mức nào? (liên quan F-05 ở PR #3) | [OPEN] |
+| O-03 | Có mã hóa tệp xuất/lưu trữ không; chấp nhận rủi ro mất khóa ở mức nào? (liên quan OQ-05 ở PR #3 @134ff57) | [OPEN] |
 | O-04 | Có cần khóa riêng cho ứng dụng (ngoài khóa thiết bị) không? | [OPEN] |
 | O-05 | Mức chấp nhận rủi ro và phạm vi kẻ tấn công cần xét (§4.1, §4.3) | [OPEN] |
 | O-06 | Repo `kien-tao` là public trong khi Readiness Report ghi private: giữ public hay chuyển private? (không agent nào đổi) | [OPEN] |
-| O-07 | Có cho phép đồng bộ giữa thiết bị không, và nếu có thì cơ chế nào (thủ công hay dịch vụ do Founder kiểm soát)? | [OPEN] (F-05) |
+| O-07 | Có cho phép đồng bộ giữa thiết bị không, và nếu có thì cơ chế nào (thủ công hay dịch vụ do Founder kiểm soát)? | [OPEN] (OQ-05) |
 | O-08 | Mức nhạy cảm của nội dung Founder nhập (giả định cao ở DF-D1); có cần chuyên gia privacy/bảo mật xem xét độc lập không? | [OPEN] |
 
 ## 11. Giới hạn của tài liệu
