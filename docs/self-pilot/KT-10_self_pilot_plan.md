@@ -10,16 +10,16 @@ Nhãn: [APPROVED] = Founder/CEO đã duyệt; [PROPOSED] = soạn thảo, chưa 
 |---|---|
 | Mục đích | Chuẩn bị (không kích hoạt) giai đoạn 4 của cấu trúc 6 tuần Q-05: Self-Pilot ứng dụng 4 tuần. Đây là tài liệu kế hoạch để Founder duyệt; không phải lệnh bắt đầu. |
 | depends_on | KT-01, KT-02 (đã trên `main` qua PR #2): Known-Info, gap log, nguồn. |
-| Liên quan, chưa merge (tại thời điểm soạn) | PR #3 (KT-05..08: PRD, UX, `KT-08_prototype_prep.md` §3–§5), PR #4 (KT-09: giai đoạn thủ công 14 ngày), PR #5 (KT-12: data flow, threat model, privacy). Chỉ tham chiếu, không sao chép; ID `F-xx`, `C-xx`, `E-xx`, `D-xx` lấy từ `docs/source/FOUNDER_DECISIONS.md` của PR #3, ID `V-xx`, `T-xx`, `O-xx` từ KT-12, `OPEN-09-xx`, `T-01..T-06` (biểu mẫu) từ KT-09. Nếu các PR đó đổi ID, tài liệu này cần cập nhật. |
+| Liên quan, chưa merge (tại thời điểm soạn) | PR #3 (KT-05..08: PRD, UX, `KT-08_prototype_prep.md` §3–§5), PR #4 (KT-09: giai đoạn thủ công 14 ngày), PR #5 (KT-12: data flow, threat model, privacy). Chỉ tham chiếu, không sao chép; ID `C-xx`, `E-xx`, `D-xx` và câu hỏi mở `OQ-xx` lấy từ `docs/source/FOUNDER_DECISIONS.md` của PR #3 (`F-xx` ở PRD §6 là ID tính năng, không phải câu hỏi mở); ID `V-xx`, `O-xx` và `T-xx` (mối đe dọa) từ KT-12; `OPEN-09-xx` và `T-01..T-06` (biểu mẫu, dùng kèm tiền tố "KT-09 T-xx") từ KT-09. Khi viết `T-xx`, luôn ghi kèm nguồn (KT-09 hoặc KT-12). Nếu các PR đó đổi ID, tài liệu này cần cập nhật. |
 | Không lặp lại | Câu hỏi học được (KT-08 §4); khung và biểu mẫu thử nghiệm thủ công (KT-09); tiêu chí kiểm chứng kỹ thuật/bảo mật V-01..V-08 (KT-12 §5). KT-10 chỉ thêm: điều kiện vào (gate), khung 4 tuần, quy tắc vận hành, kiểm soát áp lực/an toàn, đọc kết quả, kết thúc/dừng. |
 | Ngoài phạm vi | Chọn công nghệ/hosting/đồng bộ, thiết kế kiến trúc, code, AI Coach, nội dung chuyên môn tâm lý/y tế, chỉ số cụ thể, người dùng khác. |
 | Không dùng | Mã TU của English Teacher (cấm theo CEO 17:17). Dependency gate được mô tả bằng lời. |
 
-## 1. Căn cứ [APPROVED] (trích, không diễn giải thêm)
+## 1. Căn cứ [APPROVED] (trích; riêng hàng Q-05 là tóm lược theo CEO 17:17, B-07a, vẫn [PROPOSED] ở phần chi tiết)
 
 | Căn cứ | Nội dung | Nguồn |
 |---|---|---|
-| Cấu trúc 6 tuần | 2 tuần Creator Loop thủ công, rồi 4 tuần Self-Pilot ứng dụng, chỉ bắt đầu sau khi bước đầu và các approval gate liên quan được thông qua. Không ép đủ 7 bước hay ghi chép hằng ngày. Thiếu dữ liệu = "chưa đủ dữ liệu", không tự kết luận thất bại. | Q-05 (CEO 17:13) |
+| Cấu trúc 6 tuần | 2 tuần Creator Loop thủ công, rồi 4 tuần Self-Pilot ứng dụng, chỉ bắt đầu sau khi bước đầu và các approval gate liên quan được thông qua. Không ép đủ 7 bước hay ghi chép hằng ngày. Thiếu dữ liệu = "chưa đủ dữ liệu", không tự kết luận thất bại. | Q-05 (CEO 17:13) – tóm lược theo 17:17, B-07a; không dùng mã TU; phần chi tiết vẫn [PROPOSED] |
 | Người dùng | Chỉ Founder; không tài khoản, đăng nhập, thu phí, phát hành; mở rộng cần quyết định riêng. | Q-03, Q-10 |
 | Dữ liệu | Local-first; không tự gửi dữ liệu cá nhân lên cloud/dịch vụ ngoài; không đưa dữ liệu thật vào repo; Founder có quyền xuất và xóa; đồng bộ, backup, encryption, recovery phải được thiết kế và kiểm chứng trước khi duyệt kiến trúc; không mặc định một thiết bị là nơi lưu cuối. | Q-04 |
 | Nền tảng | Ưu tiên PWA, mobile-first; chưa duyệt công nghệ lưu trữ, hosting, VPN, đồng bộ cho đến khi kiểm chứng kỹ thuật và bảo mật xong. | Q-11 |
@@ -39,13 +39,13 @@ Self-Pilot ứng dụng KHÔNG được bắt đầu cho đến khi mọi gate d
 |---|---|---|---|
 | G-SP-1 | Giai đoạn thủ công 14 ngày đã chạy và Founder tự viết kết luận giữ/sửa/bỏ (KT-09 T-05, T-06) | Q-05 | [OPEN] chưa chạy |
 | G-SP-2 | Founder quyết định rõ ràng chuyển sang giai đoạn ứng dụng, theo tiêu chí và quy trình do Founder xác định (KT-09 OPEN-09-07) | Q-05 | [OPEN] |
-| G-SP-3 | Founder duyệt PRD và danh sách tính năng Core MVP, chọn phương án MVP (PR #3, F-01, F-02) | Q-03 | [OPEN] |
+| G-SP-3 | Founder duyệt PRD và danh sách tính năng Core MVP, chọn phương án MVP (PR #3: tính năng Core MVP ở PRD §6; phương án MVP: OQ-02) | Q-03 | [OPEN] |
 | G-SP-4 | Kiểm chứng kỹ thuật và bảo mật xong (KT-12 V-01..V-08) và Founder/CEO duyệt kiến trúc, lưu trữ, đồng bộ, backup, encryption, recovery | Q-04, Q-11, C-05 | [OPEN] chưa thực hiện |
 | G-SP-5 | Thử khôi phục dữ liệu thành công trên dữ liệu giả, kể cả thiết bị thứ hai (KT-12 V-03) | C-05, C-06 | [OPEN] |
 | G-SP-6 | Founder duyệt chi phí bằng 0 hoặc duyệt riêng từng khoản (hosting, dịch vụ ngoài) | Q-12 | [OPEN] |
-| G-SP-7 | Founder duyệt chỉ số quan sát phi áp lực, ở dạng không biến thành KPI (F-06) | Q-07 | [OPEN] |
+| G-SP-7 | Founder duyệt chỉ số quan sát phi áp lực, ở dạng không biến thành KPI (OQ-06) | Q-07 | [OPEN] |
 | G-SP-8 | Nguồn lực: sau RUVENIX, Founder chọn ngày bắt đầu; không deadline | Q-13 | [OPEN] |
-| G-SP-9 | Nếu giao diện hoặc nội dung có chữ mang tính chuyên môn: chuyên gia phù hợp đã review (F-04 chưa xác định) | Q-08, E-06 | [OPEN]; nếu Founder quyết giữ ứng dụng không có chữ chuyên môn thì ghi rõ quyết định này |
+| G-SP-9 | Nếu giao diện hoặc nội dung có chữ mang tính chuyên môn: chuyên gia phù hợp đã review (OQ-04 chưa xác định) | Q-08, E-06 | [OPEN]; nếu Founder quyết giữ ứng dụng không có chữ chuyên môn thì ghi rõ quyết định này |
 | G-SP-10 | Xây dựng ứng dụng (code) được cho phép bằng quyết định riêng; hiện bị cấm | CEO 17:13, 17:17 | [OPEN]; ngoài phạm vi tài liệu |
 
 Hệ quả: nếu bất kỳ gate nào chưa đạt, Self-Pilot ứng dụng không bắt đầu; đây là trạng thái bình thường, không phải thất bại (Q-13, D-02).
@@ -77,7 +77,7 @@ Khung tùy chọn, không phải lịch bắt buộc. 28 ngày theo lịch. Ngà
 | Tuần 4 | Ngày 22–28 | Dùng khi muốn; chuẩn bị tự đánh giá | |
 | Kết thúc | Ngày 28 hoặc sau | Tự đánh giá cuối giai đoạn; viết giữ/sửa/bỏ (Charter §9) | Không ràng buộc đúng ngày (Q-13) |
 
-Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 bước": UNKNOWN (F-03 OPEN); kế hoạch không đặt tên bước.
+Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 bước": UNKNOWN (OQ-03 OPEN); kế hoạch không đặt tên bước.
 
 ## 5. Ghi nhận bằng chứng và dữ liệu [PROPOSED]
 
@@ -89,7 +89,7 @@ Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 
 
 ## 6. Cách đọc kết quả [PROPOSED]
 
-1. Không KPI, ngưỡng đạt/rớt hay điểm số (D-01). Chỉ số quan sát cụ thể: [OPEN] (F-06).
+1. Không KPI, ngưỡng đạt/rớt hay điểm số (D-01). Chỉ số quan sát cụ thể: [OPEN] (OQ-06).
 2. Câu hỏi học được dùng lại KT-08 §4 (nguyên [PROPOSED]); KT-10 không thêm câu hỏi chuyên môn.
 3. Thêm một nhóm câu hỏi riêng cho giai đoạn ứng dụng, ở dạng quan sát: ứng dụng có thật sự dễ dùng hơn bản thủ công không; phần nào của ứng dụng gây ma sát; việc xuất/khôi phục có làm Founder yên tâm hay lo lắng; có cảm giác bị theo dõi hoặc bị ép không. Nhóm này là [PROPOSED], Founder duyệt hoặc sửa (OPEN-10-04).
 4. Kết quả cuối là danh sách giữ / sửa / bỏ do Founder tự viết (Charter §9); Claude không viết kết luận thay Founder.
@@ -100,7 +100,7 @@ Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 
 
 - Founder tạm dừng hoặc dừng bất kỳ lúc nào, không cần lý do, không bị coi là thất bại (Q-05, E-03).
 - Tín hiệu dừng gợi ý (Founder tự nhận biết, không đo tự động): cảm giác bị ép, lo âu tăng khi dùng, né tránh ứng dụng, dùng ứng dụng thay cho việc cần hỗ trợ thật. Ghi vào nhật ký điều chỉnh và xem là dữ liệu quan sát.
-- Ứng dụng không thay thế tư vấn chuyên môn (E-01). Quy trình chuyển tiếp khi Founder gặp vấn đề vượt phạm vi một công cụ ghi chép: UNKNOWN, thuộc chuyên gia/quy trình chưa xác định (F-04 OPEN); tài liệu này không tự soạn, và không soạn chữ hỗ trợ khủng hoảng.
+- Ứng dụng không thay thế tư vấn chuyên môn (E-01). Quy trình chuyển tiếp khi Founder gặp vấn đề vượt phạm vi một công cụ ghi chép: UNKNOWN, thuộc chuyên gia/quy trình chưa xác định (OQ-04 OPEN); tài liệu này không tự soạn, và không soạn chữ hỗ trợ khủng hoảng.
 - Sự cố dữ liệu (mất dữ liệu, lỗi xuất/khôi phục, nghi lộ dữ liệu): dừng dùng bản ứng dụng, giữ bản sao hiện có, quay lại khung thủ công nếu Founder muốn; ghi nhận, không che giấu. Quy trình chi tiết gắn với phương án backup được duyệt ở G-SP-4.
 - Nếu nghi dữ liệu thật vào repo công khai: coi như đã lộ; thu hồi/xóa phía nguồn; báo CEO; viết lại lịch sử cần quyết định riêng (KT-12 §6).
 - Mọi thay đổi phạm vi trong kỳ (thêm tính năng, dịch vụ ngoài, chi phí) cần Founder duyệt riêng; không tự mở rộng (E-05).
@@ -119,8 +119,8 @@ Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 
 | R-03 | Founder cảm thấy bị ép hoặc bị theo dõi | §3, §7; không streak/nhắc nhở/telemetry |
 | R-04 | Kết luận sớm từ ít dữ liệu | §6 mục 5 |
 | R-05 | Dữ liệu thật vào repo công khai (repo hiện public, Readiness Report ghi private) | §5, §7; KT-12 O-06 |
-| R-06 | Chuyên gia thẩm định chưa xác định | G-SP-9; F-04 |
-| R-07 | Định nghĩa "7 bước" thiếu | F-03; không suy diễn |
+| R-06 | Chuyên gia thẩm định chưa xác định | G-SP-9; OQ-04 |
+| R-07 | Định nghĩa "7 bước" thiếu | OQ-03; không suy diễn |
 | R-08 | Phụ thuộc PR #3, #4, #5 chưa được merge/Verifier; ID tham chiếu có thể đổi | §0 |
 | R-09 | Kế hoạch bị đọc như cho phép bắt đầu hoặc bắt đầu code | Nhãn đầu tài liệu; §2 |
 | R-10 | Giai đoạn thủ công cho thấy giá trị thấp, nhưng kế hoạch ứng dụng vẫn bị tiếp tục theo quán tính | G-SP-2: quyết định rõ ràng của Founder; "dừng/sửa" là kết quả hợp lệ |
@@ -140,11 +140,11 @@ Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 
 
 | ID | Câu hỏi | Nhãn |
 |---|---|---|
-| OPEN-10-01 | Xác nhận mã KT-10 cho Self-Pilot ứng dụng 4 tuần (trùng F-09)? | [OPEN] |
+| OPEN-10-01 | Xác nhận mã KT-10 cho Self-Pilot ứng dụng 4 tuần (trùng OQ-09)? | [OPEN] |
 | OPEN-10-02 | Duyệt danh sách gate G-SP-1..G-SP-10: thêm, bớt, ai là người xác nhận từng gate (Founder hay CEO)? | [OPEN] |
 | OPEN-10-03 | Duyệt khung 28 ngày liên tiếp (§4), hay độ dài/khung khác? | [OPEN] |
 | OPEN-10-04 | Duyệt hoặc sửa nhóm câu hỏi học được riêng cho giai đoạn ứng dụng (§6 mục 3)? | [OPEN] |
 | OPEN-10-05 | Tiêu chí và quy trình quyết định chuyển từ thủ công sang ứng dụng (trùng OPEN-09-07), do ai? | [OPEN] |
-| OPEN-10-06 | Có cho phép Self-Pilot ứng dụng chạy mà không có chữ chuyên môn nào và không có chuyên gia thẩm định (G-SP-9), hay chờ F-04? | [OPEN] |
+| OPEN-10-06 | Có cho phép Self-Pilot ứng dụng chạy mà không có chữ chuyên môn nào và không có chuyên gia thẩm định (G-SP-9), hay chờ OQ-04? | [OPEN] |
 | OPEN-10-07 | Ai và khi nào cho phép bắt đầu xây ứng dụng (G-SP-10), vì hiện bị cấm? | [OPEN] |
-| OPEN-10-08 | Quy trình chuyển tiếp khi Founder gặp vấn đề vượt phạm vi (§7), do chuyên gia nào soạn (F-04)? | [OPEN] |
+| OPEN-10-08 | Quy trình chuyển tiếp khi Founder gặp vấn đề vượt phạm vi (§7), do chuyên gia nào soạn (OQ-04)? | [OPEN] |
