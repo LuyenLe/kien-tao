@@ -4,7 +4,7 @@
 
 CẢNH BÁO DỮ LIỆU: tệp này chỉ chứa mẫu rỗng. KHÔNG điền bản ghi thật vào tệp này, vào repo, issue hoặc PR (Q-04, C-03). Founder sao chép mẫu ra giấy hoặc tệp riêng ngoài repo rồi mới điền. Mọi ô đều tùy chọn; ô trống là hợp lệ (Q-05).
 
-Mọi chữ trong ngoặc vuông là chỗ giữ chỗ cấu trúc, không phải nội dung gợi ý. Chữ nhắc/hướng dẫn mang tính chuyên môn: UNKNOWN, do Founder cung cấp và, khi cần, chuyên gia thẩm định (F-04 [OPEN]). Cột chỉ định nghĩa các mục đã có trong nguồn hoặc là trường kỹ thuật trung tính.
+Mọi chữ trong ngoặc vuông là chỗ giữ chỗ cấu trúc, không phải nội dung gợi ý. Chữ nhắc/hướng dẫn mang tính chuyên môn: UNKNOWN, do Founder cung cấp và, khi cần, chuyên gia thẩm định (OQ-04 [OPEN]). Cột chỉ định nghĩa các mục đã có trong nguồn hoặc là trường kỹ thuật trung tính.
 
 ## T-01 Một mục ghi (dùng khi Founder muốn ghi)
 | Trường | Giá trị | Ghi chú |
@@ -14,7 +14,7 @@ Mọi chữ trong ngoặc vuông là chỗ giữ chỗ cấu trúc, không phả
 | Ghi chú tự do | [ ] | Nội dung do Founder tự viết (khớp PRD F-01) |
 | Gắn năng lực | [ ] CAP-1 [ ] CAP-2 [ ] CAP-3 [ ] CAP-4 [ ] CAP-5 [ ] CAP-6 [ ] không gắn | Tùy chọn; chỉ chọn mã, không thêm mô tả (khớp PRD F-02) |
 | Theo khung Creator Loop | [ ] có [ ] không | Tùy chọn |
-| Bước do Founder cung cấp (nếu theo khung) | Bước: [ ] Nội dung: [ ] | Số bước và tên bước UNKNOWN (F-03 [OPEN]); lặp hàng này theo nhu cầu |
+| Bước do Founder cung cấp (nếu theo khung) | Bước: [ ] Nội dung: [ ] | Số bước và tên bước UNKNOWN (OQ-03 [OPEN]); lặp hàng này theo nhu cầu |
 
 ## T-02 Danh sách ngày (đánh dấu hiện diện dữ liệu, không phải chuỗi)
 | Ngày | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
