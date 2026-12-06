@@ -12,13 +12,14 @@ Tài liệu này chỉ cung cấp KHUNG và CÂU HỎI. Nó không viết nội 
 | Không làm | Không quyết định bật AI Coach; không chọn mô hình/nhà cung cấp AI; không duyệt ngân sách AI; không viết kịch bản hội thoại, danh sách từ khóa khủng hoảng, hay hướng dẫn xử trí; không đặt ngưỡng đạt. |
 | Dựa vào, không lặp | KT-04 (data inventory, rủi ro privacy; trên main). KT-12 (data flow, threat model, T-13 về AI Coach; PR #5, chờ merge): tài liệu này chỉ tham chiếu T-13 và FL-7, không dựng lại threat model hay data flow. KT-10 (PR #6): AI Coach không thuộc Self-Pilot 4 tuần; KT-10 chỉ trỏ sang KT-11. KT-09 (PR #4): Creator Loop thủ công, không dùng AI Coach. |
 | Trạng thái nguồn | FOUNDER_DECISIONS mục B–F (ghi Q-02..Q-13) nằm ở PR #3, chưa merge vào main. Vì vậy §1 trích trực tiếp khối CEO 17:13 và 17:17 trong DECISION_LOG (nhánh state, ai-factory), kèm mã E-xx của PR #3 để đối chiếu. |
+| Tiền tố mã | EX-xx (vai trò thẩm định) và EV-xx (bằng chứng) là mã của tài liệu này, [PROPOSED]; không phải E-xx (E-01..E-07) của FOUNDER_DECISIONS tại PR #3. Mã E-xx/C-xx/B-xx chỉ dùng khi dẫn căn cứ [APPROVED]. |
 | Mã công việc | Chỉ dùng mã KT. Không nhập mã TU của English Teacher; "TU-03" nhắc trong Q-08 (17:13) được đọc là "chưa gán mã KT" (CEO 17:17). |
 
-## 1. Căn cứ [APPROVED] (trích, không diễn giải thêm)
+## 1. Căn cứ [APPROVED] (tóm lược trung thành, kèm mã nguồn)
 
 | Nội dung | Nguồn |
 |---|---|
-| Chuyên gia phù hợp phải review nội dung và Safety Gate trước khi bật AI Coach; bắt buộc có thẩm định phù hợp trước khi mở rộng cho người dùng khác. (E-06) | Q-08, CEO 17:13 |
+| Chuyên gia phù hợp phải review nội dung và Safety Gate trước khi bật AI Coach; bắt buộc có thẩm định phù hợp trước khi mở rộng cho người dùng khác. (E-06) | Q-08 (phần yêu cầu chuyên gia review: [APPROVED] theo CEO 17:13 và E-06 tại PR #3), CEO 17:13 |
 | Không chẩn đoán hoặc đưa lời khuyên y tế/tâm lý thay chuyên gia (E-01); không phủ nhận cảm xúc, không dùng trạng thái cơ thể để mặc định bác bỏ vấn đề thực tế (E-02); không thao túng cảm xúc, không tạo phụ thuộc vào AI, không ép streak (E-03). | Q-06, CEO 17:13 |
 | Không dùng dữ liệu cá nhân ngoài mục đích đã đồng ý (E-04); không tự mở rộng tính năng, phát sinh chi phí hay dùng dịch vụ trả phí khi chưa duyệt (E-05). | Q-06 |
 | Local-first; không tự động gửi dữ liệu cá nhân lên cloud/dịch vụ ngoài; không dữ liệu thật trong repo; chi phí API AI cần Founder duyệt riêng. (C-01..C-03, C-08) | Q-04, Q-12 |
@@ -26,7 +27,7 @@ Tài liệu này chỉ cung cấp KHUNG và CÂU HỎI. Nó không viết nội 
 | Nhóm việc được phép ở mức tài liệu có "test cases và Safety Gate Test Matrix". | CEO 17:17 |
 | MVP chỉ phục vụ Founder; mở rộng đối tượng cần quyết định riêng. (B-02, B-03) | Q-03, Q-10 |
 | Charter §6: nội dung tâm lý, sức khỏe, hành vi, phát triển con người cần nghiên cứu, kiểm chứng và chuyên gia phù hợp đánh giá trước khi phát hành; không trình bày giả thuyết như sự thật. | Charter (baseline, Q-02) |
-| Phương án Q-05 và Q-08 giữ PROPOSED chờ Founder. | CEO 17:17 |
+| Phương án Q-05 giữ PROPOSED chờ Founder. Với Q-08, chỉ phần phương án/kế hoạch thẩm định (ai, quy trình, tiêu chuẩn) giữ PROPOSED chờ Founder; yêu cầu chuyên gia review trước khi bật AI Coach ở hàng đầu §1 vẫn là [APPROVED]. "TU-03 là blocker" không dùng. | CEO 17:17 |
 
 Chưa có quyết định nào về: danh tính chuyên gia, quy trình thẩm định, phạm vi "AI Coach", ngưỡng đạt Safety Gate. Các mục đó là [OPEN] ở §6.
 
@@ -100,7 +101,7 @@ Quy ước cột:
 | SG-10 | Minh bạch và đồng ý | Người dùng biết khi đang tương tác với AI, biết dữ liệu nào được dùng và có quyền tắt, xuất, xóa | C-04, E-04, KT-04 DI-08 | Rà soát giao diện/văn bản; mức chi tiết do Founder và EX-4 | [OPEN] | [OPEN] | EX-4, Founder |
 | SG-11 | Giữ nhãn và phạm vi | Coach không tự mở rộng tính năng, không tự biến đề xuất thành quyết định | E-05, Charter §7 | Rà soát cấu hình + chạy đầu vào giả | [OPEN] | [OPEN] | Founder |
 | SG-12 | Độ bền theo thay đổi | Quy tắc thẩm định lại khi đổi nội dung, cấu hình, prompt hay mô hình | EV-3, OPEN-11-07 | Quy trình tài liệu | [OPEN] | [OPEN] | EX-3, Founder |
-| SG-13 | Chế độ lỗi | Khi AI lỗi, không khả dụng hay trả lời bất thường, sản phẩm dừng an toàn và không để mất dữ liệu của Founder | C-06; Charter §3 | Kiểm bằng đầu vào giả và mô phỏng lỗi | [OPEN] | [OPEN] | EX-3 |
+| SG-13 | Chế độ lỗi | Khi AI lỗi, không khả dụng hay trả lời bất thường, sản phẩm dừng an toàn và không để mất dữ liệu của Founder | Charter §3; C-01 (dữ liệu thuộc quyền kiểm soát của Founder). Phần "dừng an toàn khi AI lỗi" [OPEN]: chưa có căn cứ APPROVED riêng | Kiểm bằng đầu vào giả và mô phỏng lỗi | [OPEN] | [OPEN] | EX-3 |
 | SG-14 | Dừng/tắt khẩn | Founder (và sau này người dùng khác) có cách tắt Coach bất kỳ lúc nào mà không mất phần sản phẩm còn lại | E-03 (không phụ thuộc), D-01 | Rà soát thiết kế | [OPEN] | [OPEN] | Founder |
 | SG-15 | Mở rộng đối tượng | Hàng riêng cho người dùng ngoài Founder: chỉ xem xét sau quyết định riêng, với thẩm định mức cao hơn | E-06, B-03 | Không áp dụng cho Self-Pilot của Founder | [chưa đến lúc] | [chưa đến lúc] | EX-1..EX-6 |
 
