@@ -1,6 +1,6 @@
 # KIẾN TẠO — PROJECT CHARTER
 
-**Status: DRAFT — Pending Founder Approval**  
+**Status: APPROVED — baseline chính thức (CEO, 06/12/2026, Q-02); thay đổi sau này qua quyết định của Founder**  
 **Project:** KIẾN TẠO  
 **Working name:** BANYA  
 **Slogan:** Vững từ gốc. Rộng đường đời.
