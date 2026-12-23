@@ -1,0 +1,311 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KIẾN TẠO – tài liệu cho CEO/Founder xem xét</title><style>body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:0 16px 48px;line-height:1.55;color:#1d2430}
+.note{background:#7a1f1f;color:#fff;font-weight:700;padding:8px 16px;margin:0 -16px 16px;text-align:center}
+table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #c5ccd6;padding:4px 8px;vertical-align:top}
+code,pre{background:#f1f3f6}pre{padding:8px;overflow-x:auto}a{color:#1a56b0}li{margin:4px 0}</style></head><body><div class="note">Tài liệu chuẩn bị · các mục [PROPOSED]/[ĐỀ XUẤT] chưa được duyệt</div><p><a href="../../index.html">← Trang chính</a></p><h1>KT-09 Quy trình thử nghiệm Creator Loop thủ công 14 ngày</h1>
+<blockquote>
+<p>Preparation workstream – not Pilot 2 · Mã KT-09 là [PROPOSED] (đề xuất, chờ Founder xác nhận, xem OPEN-09-01) · Chỉ tài liệu; không code, không AI Coach, không dữ liệu thật trong repo</p>
+</blockquote>
+<p>Nhãn: [APPROVED] = Founder/CEO đã duyệt; [PROPOSED] = soạn thảo, chưa là quyết định; [OPEN] = cần Founder trả lời; UNKNOWN = không có trong nguồn, không được tự điền.</p>
+<p>Tài liệu này không lặp lại nội dung đã có trong PR #3 của repo (KT-05..08: <code>docs/requirements/KT-05_mvp_options.md</code>, <code>docs/prd/KT-06_PRD.md</code>, <code>docs/ux/KT-07_ux_journey.md</code>, <code>docs/prototype-prep/KT-08_prototype_prep.md</code>; PR chưa merge tại thời điểm soạn; đã merge vào <code>main</code> ngày 14/12/2026). Phần KT-08 §2–§4 chỉ nêu bộ công cụ ở mức mô tả; KT-09 bổ sung quy trình vận hành, biểu mẫu rỗng (file <code>KT-09_blank_templates.md</code>), điều kiện vào/ra và cách ghi nhận kết quả. Mã <code>OQ-xx</code> bên dưới là câu hỏi mở trong <code>FOUNDER_DECISIONS.md</code> (từ PR #3, nay trên <code>main</code>) (<code>F-01..F-08</code> trong PRD là ID tính năng, không phải câu hỏi mở); mã <code>OPEN-09-xx</code> là câu hỏi mới của KT-09.</p>
+<h2>1. Căn cứ [APPROVED] (không diễn giải thêm; ngoại lệ: Q-05 xem dòng "Cấu trúc thử nghiệm")</h2>
+<table>
+<thead>
+<tr>
+<th>Căn cứ</th>
+<th>Nội dung</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cấu trúc thử nghiệm</td>
+<td>2 tuần kiểm chứng Creator Loop thủ công, sau đó 4 tuần Self-Pilot ứng dụng, chỉ bắt đầu sau khi bước đầu và các approval gate liên quan được thông qua. Không ép hoàn thành đủ 7 bước hoặc ghi chép hằng ngày. Thiếu dữ liệu = "chưa đủ dữ liệu", không tự kết luận thất bại.</td>
+<td>Q-05 (CEO 17:13). Nhãn đúng: [PROPOSED], giữ PROPOSED chờ Founder theo chỉ thị CEO 17:17; không phải [APPROVED]</td>
+</tr>
+<tr>
+<td>Chỉ Founder</td>
+<td>Không tài khoản, không người dùng khác.</td>
+<td>Q-03, Q-10</td>
+</tr>
+<tr>
+<td>Local-first</td>
+<td>Dữ liệu thuộc Founder; không tự gửi lên cloud/dịch vụ ngoài; không đưa dữ liệu thật vào repository (repo này công khai); Founder có quyền xuất và xóa.</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>Điều cấm</td>
+<td>Không chẩn đoán/lời khuyên y tế-tâm lý thay chuyên gia; không phủ nhận cảm xúc; không thao túng, không tạo phụ thuộc AI, không ép streak; không dùng dữ liệu ngoài mục đích đã đồng ý; không chi phí/dịch vụ trả phí khi chưa duyệt.</td>
+<td>Q-06</td>
+</tr>
+<tr>
+<td>Chỉ số</td>
+<td>Không KPI cứng; có chỉ số quan sát và bằng chứng hành vi nhưng không thành áp lực.</td>
+<td>Q-07</td>
+</tr>
+<tr>
+<td>Nguồn lực</td>
+<td>Chỉ dùng nguồn lực dư sau RUVENIX; không deadline cứng.</td>
+<td>Q-13</td>
+</tr>
+<tr>
+<td>Mã công việc</td>
+<td>Cấm dùng mã TU của English Teacher; Creator Loop thủ công chưa có mã KT được duyệt, KT-09 là đề xuất.</td>
+<td>CEO 17:17</td>
+</tr>
+<tr>
+<td>Nhãn</td>
+<td>Giữ "not Pilot 2".</td>
+<td>CEO 17:17 (Q-09 thay thế)</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Giới hạn của tài liệu này</h2>
+<ul>
+<li>Định nghĩa "7 bước" Creator Loop: UNKNOWN (OQ-03 [OPEN]). Tài liệu này không đặt tên, không đếm, không sắp xếp bước. Mọi chỗ cần bước đều dùng chỗ trống "Bước do Founder cung cấp".</li>
+<li>Không soạn câu hỏi gợi mở, bài tập, lời nhắc, hay chữ hướng dẫn mang tính tâm lý/phát triển bản thân. Mọi chữ như vậy phải do Founder cung cấp và, khi thuộc lĩnh vực chuyên môn, qua chuyên gia (Charter §6, E-06; chuyên gia chưa xác định, OQ-04 [OPEN]).</li>
+<li>Mô tả CAP-1..6 vẫn [PROPOSED] (A2); tài liệu này chỉ dùng tên năng lực khi Founder chọn gắn, không thêm mô tả.</li>
+</ul>
+<h2>3. Điều kiện bắt đầu [PROPOSED]</h2>
+<p>Danh sách đối chiếu trước ngày bắt đầu; chưa mục nào được tự coi là đạt.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Điều kiện</th>
+<th>Tình trạng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENT-01</td>
+<td>Founder xác nhận mã/nhãn của giai đoạn thủ công (KT-09) và cho phép bắt đầu</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>ENT-02</td>
+<td>Founder cung cấp định nghĩa các bước Creator Loop (OQ-03), hoặc quyết định thử với khung rỗng, mỗi bước tự đặt tên (xem OPEN-09-03)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>ENT-03</td>
+<td>Founder chọn nơi lưu bản ghi thật ngoài repo (giấy hoặc tệp riêng) và tự chịu trách nhiệm giữ; không có bản ghi thật trong repo hay issue/PR</td>
+<td>[OPEN] (nguyên tắc C-03 là [APPROVED]; nơi lưu cụ thể chưa chọn)</td>
+</tr>
+<tr>
+<td>ENT-04</td>
+<td>Founder xác nhận không dùng AI/dịch vụ ngoài để xử lý bản ghi trong giai đoạn thủ công (khớp C-02, E-05)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>ENT-05</td>
+<td>Founder chọn ngày bắt đầu; không deadline cứng (Q-13)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>ENT-06</td>
+<td>Founder đã đọc quy tắc dừng ở §7 và biết quyền dừng bất kỳ lúc nào</td>
+<td>[PROPOSED]</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Khung 14 ngày [PROPOSED]</h2>
+<p>14 ngày liên tiếp theo lịch, tương ứng "2 tuần" của Q-05. Cấu trúc chỉ là khung tùy chọn, không phải lịch bắt buộc.</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Ngày</th>
+<th>Việc của Founder (đều tùy chọn)</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khởi động</td>
+<td>Ngày 0 (trước ngày 1)</td>
+<td>Chuẩn bị nơi lưu ngoài repo; đọc §7; đặt ngày bắt đầu</td>
+<td>Hoàn thành ENT-01..06</td>
+</tr>
+<tr>
+<td>Tuần 1</td>
+<td>Ngày 1–7</td>
+<td>Dùng biểu mẫu T-01 (ghi một mục) khi muốn; không cần mỗi ngày</td>
+<td>Ngày không ghi là ngày không có dữ liệu, không phải ngày lỗi</td>
+</tr>
+<tr>
+<td>Giữa kỳ</td>
+<td>Ngày 7 hoặc 8</td>
+<td>Tùy chọn: điền biểu mẫu T-03 (xem nhanh giữa kỳ)</td>
+<td>Có thể bỏ qua</td>
+</tr>
+<tr>
+<td>Tuần 2</td>
+<td>Ngày 8–14</td>
+<td>Tiếp tục như tuần 1; có thể sửa khung nếu thấy không hợp (ghi lại bằng T-04)</td>
+<td>Sửa khung là dữ liệu quan sát, không phải thất bại</td>
+</tr>
+<tr>
+<td>Kết thúc</td>
+<td>Ngày 14 hoặc sau</td>
+<td>Điền biểu mẫu T-05 (tự đánh giá cuối giai đoạn) và T-06 (đối chiếu cổng)</td>
+<td>Không ràng buộc phải làm đúng ngày 14 (Q-13)</td>
+</tr>
+</tbody>
+</table>
+<p>Không có: nhắc nhở tự động, chấm điểm, huy hiệu, chuỗi ngày liên tục, so sánh với người khác (E-03).</p>
+<h2>5. Ghi nhận và xử lý dữ liệu [PROPOSED]</h2>
+<ul>
+<li>Bản ghi thật (nội dung Founder viết) nằm ngoài repo, ngoài issue, ngoài PR, ngoài mô tả commit (C-03).</li>
+<li>Chỉ thông tin đã tổng hợp, không nhận dạng được và do Founder đồng ý đưa vào mới được ghi vào repo, ví dụ kết luận giữ/sửa/bỏ ở dạng một dòng. Nguyên tắc "tổng hợp được phép vào repo" là [PROPOSED]; cần Founder xác nhận (OPEN-09-04).</li>
+<li>Không chụp ảnh/màn hình bản ghi thật gửi qua dịch vụ ngoài, nhờ AI tóm tắt, hoặc đồng bộ tự động trong giai đoạn này (C-02).</li>
+<li>Cách xuất/xóa: giai đoạn thủ công là giấy hoặc tệp của Founder, nên quyền xuất/xóa do Founder tự thực hiện (C-04). Sao lưu bản ghi thật trong giai đoạn thủ công: [OPEN] (OPEN-09-05); không mặc định một thiết bị là nơi lưu cuối (C-06).</li>
+<li>Việc Claude/AI đọc bản ghi thật: không được thực hiện nếu Founder chưa đồng ý rõ cho mục đích đó (C-07).</li>
+</ul>
+<h2>6. Cách đọc kết quả [PROPOSED]</h2>
+<p>Nguyên tắc theo Q-05 và Q-07; không đặt ngưỡng số.
+1. Không có KPI, ngưỡng đạt/rớt, hay điểm số.
+2. Ghi nhận theo ba mức bằng chứng: có dữ liệu quan sát được; chưa đủ dữ liệu; không có dữ liệu. "Chưa đủ dữ liệu" là kết quả hợp lệ và không được diễn giải là thất bại.
+3. Câu hỏi học được dùng lại các câu của <code>KT-08_prototype_prep.md</code> §4 (nguyên là [PROPOSED]); KT-09 không thêm câu hỏi chuyên môn mới. Chỉ số quan sát cụ thể: [OPEN] (OQ-06).
+4. Kết quả cuối là danh sách giữ / sửa / bỏ (Charter §9) do Founder tự viết; Claude không viết kết luận thay Founder.
+5. Quyết định có chuyển sang Self-Pilot ứng dụng 4 tuần hay không thuộc Founder/CEO, kèm các approval gate liên quan (kiến trúc, bảo mật, backup/recovery, C-05). Tài liệu này không tự duyệt cổng nào.</p>
+<h2>7. Quy tắc dừng và kiểm soát áp lực [PROPOSED]</h2>
+<ul>
+<li>Founder có thể tạm dừng hoặc dừng thử nghiệm bất kỳ lúc nào, không cần lý do, không bị coi là thất bại (Q-05, E-03).</li>
+<li>Nếu việc ghi chép gây cảm giác bị ép, ghi nhận điều đó vào T-04 (nhật ký điều chỉnh) và xem là dữ liệu quan sát.</li>
+<li>Giai đoạn thủ công không nhằm thay thế tư vấn chuyên môn (E-01). Quy trình chuyển tiếp khi Founder gặp vấn đề vượt phạm vi một công cụ ghi chép (ai, làm gì): UNKNOWN, thuộc chuyên gia/quy trình chưa xác định (OQ-04 [OPEN]); tài liệu này không tự soạn.</li>
+<li>Không điều chỉnh quy trình trong kỳ theo hướng thêm ép buộc (nhắc nhở, mục tiêu số ngày). Mọi thay đổi khung phải do Founder quyết và ghi vào T-04.</li>
+</ul>
+<h2>8. Ma trận truy vết</h2>
+<table>
+<thead>
+<tr>
+<th>Mục KT-09</th>
+<th>Căn cứ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§3 Điều kiện bắt đầu</td>
+<td>Q-05, Q-04, C-03, C-02, E-05</td>
+</tr>
+<tr>
+<td>§4 Khung 14 ngày</td>
+<td>Q-05 (2 tuần, không ép ghi hằng ngày), E-03</td>
+</tr>
+<tr>
+<td>§5 Dữ liệu</td>
+<td>Q-04 (C-01..C-07), Charter §4.4</td>
+</tr>
+<tr>
+<td>§6 Cách đọc kết quả</td>
+<td>Q-05, Q-07 (D-01, D-02), Charter §4.3, §9</td>
+</tr>
+<tr>
+<td>§7 Quy tắc dừng</td>
+<td>Q-06 (E-01..E-03), Charter §5, §6</td>
+</tr>
+<tr>
+<td>§2 Giới hạn</td>
+<td>Charter §6, E-06, CEO 17:17</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Câu hỏi OPEN dành cho Founder</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Câu hỏi</th>
+<th>Nhãn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPEN-09-01</td>
+<td>Xác nhận mã KT-09 cho giai đoạn thủ công 14 ngày ?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-02</td>
+<td>Ngày bắt đầu, và có đồng ý khung §4 (14 ngày liên tiếp, giữa kỳ tùy chọn) không?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-03</td>
+<td>Nếu OQ-03 (các bước Creator Loop) chưa có, có chạy thử với khung rỗng do Founder tự đặt tên bước không, hay chờ OQ-03?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-04</td>
+<td>Loại thông tin tổng hợp nào Founder đồng ý đưa vào repo công khai, nếu có?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-05</td>
+<td>Cách sao lưu bản ghi thật trong giai đoạn thủ công, do Founder tự chọn?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-06</td>
+<td>Ai review bộ biểu mẫu (chuyên gia, OQ-04) trước khi dùng, hay Founder tự quyết vì giai đoạn thủ công chỉ dùng cá nhân?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>OPEN-09-07</td>
+<td>Tiêu chí để quyết định sang Self-Pilot ứng dụng sau T-06 do ai và theo quy trình nào?</td>
+<td>[OPEN]</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Rủi ro và dependency</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rủi ro / dependency</th>
+<th>Xử lý trong tài liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>OQ-03 chưa có nên khung Creator Loop rỗng</td>
+<td>Biểu mẫu có chỗ trống; không suy diễn bước</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Rò rỉ bản ghi thật vào repo công khai</td>
+<td>§5; mẫu chỉ rỗng; nhắc ở đầu biểu mẫu</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Founder cảm thấy bị ép</td>
+<td>§4, §7; ghi nhận bằng T-04</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Kết luận sớm từ ít dữ liệu</td>
+<td>§6 mức "chưa đủ dữ liệu"</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Mất bản ghi (giấy/tệp)</td>
+<td>OPEN-09-05</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Chuyên gia chưa xác định, không thể thẩm định chữ trên biểu mẫu</td>
+<td>OPEN-09-06; biểu mẫu không chứa chữ chuyên môn</td>
+</tr>
+<tr>
+<td>D-01</td>
+<td>Phụ thuộc KT-05..08 (PR #3, đã merge 14/12/2026) được Founder review và OQ-03, OQ-06</td>
+<td>Tham chiếu, không sao chép</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>Sang Self-Pilot ứng dụng phụ thuộc approval gate kiến trúc/bảo mật/backup (chưa duyệt)</td>
+<td>§6 mục 5; ngoài phạm vi KT-09</td>
+</tr>
+</tbody>
+</table></body></html>

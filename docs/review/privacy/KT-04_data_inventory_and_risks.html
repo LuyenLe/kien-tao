@@ -1,0 +1,170 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KIẾN TẠO – tài liệu cho CEO/Founder xem xét</title><style>body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:0 16px 48px;line-height:1.55;color:#1d2430}
+.note{background:#7a1f1f;color:#fff;font-weight:700;padding:8px 16px;margin:0 -16px 16px;text-align:center}
+table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #c5ccd6;padding:4px 8px;vertical-align:top}
+code,pre{background:#f1f3f6}pre{padding:8px;overflow-x:auto}a{color:#1a56b0}li{margin:4px 0}</style></head><body><div class="note">Tài liệu chuẩn bị · các mục [PROPOSED]/[ĐỀ XUẤT] chưa được duyệt</div><p><a href="../../index.html">← Trang chính</a></p><h1>KT-04 Data Inventory và Rủi ro Privacy</h1>
+<blockquote>
+<p>Preparation workstream – not Pilot 2 · Ghi chú 23/12/2026: ảnh chụp tại thời điểm soạn, trước quyết định CEO 06/12 17:13 và 17:17; trạng thái hiện hành xem <code>docs/source/FOUNDER_DECISIONS.md</code></p>
+</blockquote>
+<p>Phạm vi: chỉ discovery. Chính sách dữ liệu của Founder (FOUNDER_DECISIONS §C) chưa có dòng nào nên mọi loại dữ liệu cụ thể là UNKNOWN. Tài liệu này không đề xuất chính sách, không thiết kế tính năng.</p>
+<h2>1. Ràng buộc đã biết (Charter, DRAFT)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nội dung</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PV-K1</td>
+<td>Không mặc định là hệ thống thu thập dữ liệu cá nhân không cần thiết</td>
+<td>CHARTER §5</td>
+</tr>
+<tr>
+<td>PV-K2</td>
+<td>Chính sách dữ liệu phải xác định trong tài liệu quyết định riêng của Founder</td>
+<td>CHARTER §5</td>
+</tr>
+<tr>
+<td>PV-K3</td>
+<td>Hạn chế chi phí vận hành định kỳ; không triển khai hạ tầng trả phí thường xuyên nếu chưa cần</td>
+<td>CHARTER §4.4</td>
+</tr>
+<tr>
+<td>PV-K4</td>
+<td>Founder là người dùng thử nghiệm đầu tiên</td>
+<td>CHARTER §4.1</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Data inventory</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hạng mục</th>
+<th>Giá trị</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DI-01</td>
+<td>Loại dữ liệu người dùng được thu thập</td>
+<td>UNKNOWN</td>
+<td>FOUNDER_DECISIONS §C trống</td>
+</tr>
+<tr>
+<td>DI-02</td>
+<td>Dữ liệu định danh (tên, email, thiết bị...)</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-03</td>
+<td>Dữ liệu do người dùng nhập</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-04</td>
+<td>Dữ liệu sinh ra từ quá trình sử dụng</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-05</td>
+<td>Nơi lưu trữ / hạ tầng</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-06</td>
+<td>Thời hạn lưu giữ và quy trình xóa</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-07</td>
+<td>Bên xử lý thứ ba</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-08</td>
+<td>Cơ sở pháp lý / sự đồng ý</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-09</td>
+<td>Quyền truy cập nội bộ</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+<tr>
+<td>DI-10</td>
+<td>Dữ liệu Self-Pilot của Founder được dùng/lưu thế nào</td>
+<td>UNKNOWN</td>
+<td>không có nguồn</td>
+</tr>
+</tbody>
+</table>
+<p>Hiện chưa có tệp dữ liệu nào trong repo; repo là public.</p>
+<h2>3. Rủi ro privacy (mức discovery, chưa đánh giá mức độ)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rủi ro</th>
+<th>Căn cứ</th>
+<th>Giảm thiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR-01</td>
+<td>Thu thập dữ liệu vượt mức cần thiết khi chưa có chính sách dữ liệu</td>
+<td>CHARTER §5; GAP-08</td>
+<td>Chờ Q-04 [PENDING]</td>
+</tr>
+<tr>
+<td>PR-02</td>
+<td>Dữ liệu Founder/người dùng bị đưa vào repo public</td>
+<td>repo public</td>
+<td>Không commit dữ liệu thật, token; chỉ dùng dữ liệu giả khi cần</td>
+</tr>
+<tr>
+<td>PR-03</td>
+<td>Không rõ thời hạn lưu và quy trình xóa</td>
+<td>DI-06</td>
+<td>Chờ Q-04</td>
+</tr>
+<tr>
+<td>PR-04</td>
+<td>Bên thứ ba xử lý dữ liệu chưa được xác định</td>
+<td>DI-07</td>
+<td>Chờ Q-04, Q-12</td>
+</tr>
+<tr>
+<td>PR-05</td>
+<td>Không có cơ sở đồng ý/thông báo cho người dùng</td>
+<td>DI-08</td>
+<td>Chờ Q-04</td>
+</tr>
+<tr>
+<td>PR-06</td>
+<td>Nội dung do người dùng nhập có thể nhạy cảm (tâm lý/sức khỏe); mức nhạy cảm chưa được Founder xác nhận</td>
+<td>CHARTER §5, §6; DI-03 UNKNOWN</td>
+<td>Chờ Q-04, Q-08; đây là giả định cần xác nhận, không phải kết luận</td>
+</tr>
+<tr>
+<td>PR-07</td>
+<td>Chi phí hạ tầng lưu trữ/bảo mật mâu thuẫn nguyên tắc cost-conscious</td>
+<td>CHARTER §4.4</td>
+<td>Chờ Q-12</td>
+</tr>
+</tbody>
+</table>
+<p>Câu hỏi liên quan: Q-04, Q-08, Q-12 (xem KT-02).</p></body></html>

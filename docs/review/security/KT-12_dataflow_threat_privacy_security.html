@@ -1,0 +1,672 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KIẾN TẠO – tài liệu cho CEO/Founder xem xét</title><style>body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:0 16px 48px;line-height:1.55;color:#1d2430}
+.note{background:#7a1f1f;color:#fff;font-weight:700;padding:8px 16px;margin:0 -16px 16px;text-align:center}
+table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #c5ccd6;padding:4px 8px;vertical-align:top}
+code,pre{background:#f1f3f6}pre{padding:8px;overflow-x:auto}a{color:#1a56b0}li{margin:4px 0}</style></head><body><div class="note">Tài liệu chuẩn bị · các mục [PROPOSED]/[ĐỀ XUẤT] chưa được duyệt</div><p><a href="../../index.html">← Trang chính</a></p><h1>KT-12 Data Flow, Threat Model, Privacy và Security Design (đề xuất)</h1>
+<blockquote>
+<p>Preparation workstream – not Pilot 2 · Mức tài liệu, KHÔNG code · Mã KT-12 là [PROPOSED], chờ Founder xác nhận (OQ-09).
+Tài liệu này KHÔNG duyệt kiến trúc, bảo mật, hosting, ngân sách AI hay G1. Mọi mục [PROPOSED] chỉ là đề xuất để Founder/CEO xem xét và kiểm chứng.</p>
+</blockquote>
+<p>Nhãn: [APPROVED] = đã được CEO/Founder duyệt (ghi trong <code>docs/source/FOUNDER_DECISIONS.md</code>, mục C, E, B của PR #3 @134ff57); [PROPOSED] = đề xuất chưa là quyết định; [OPEN] = cần Founder trả lời; UNKNOWN = chưa có nguồn.</p>
+<h2>0. Phạm vi, phụ thuộc, tránh trùng lặp</h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phụ thuộc</td>
+<td>KT-04 (<code>docs/privacy/KT-04_data_inventory_and_risks.md</code>, trên main): DI-01..DI-10 và PR-01..PR-07</td>
+</tr>
+<tr>
+<td>Tham chiếu PR #3 @134ff57 (đã merge 14/12/2026)</td>
+<td><code>docs/prd/KT-06_PRD.md</code> §6 (F-01..F-08, [PROPOSED]) và §8 (các hướng lưu trữ/đồng bộ/backup/encryption/recovery cần so sánh); <code>docs/source/FOUNDER_DECISIONS.md</code> mục B..F</td>
+</tr>
+<tr>
+<td>Không lặp lại</td>
+<td>KT-04 (inventory dạng UNKNOWN) và PRD §8 (bảng hướng cần đánh giá). Tài liệu này chỉ thêm: luồng dữ liệu, mô hình đe dọa, nguyên tắc privacy/security, tiêu chí kiểm chứng. Không chọn phương án nào ở PRD §8</td>
+</tr>
+<tr>
+<td>Ngoài phạm vi</td>
+<td>Code, chọn công nghệ/hosting/VPN, AI Coach (bị chặn bởi E-06), dữ liệu thật, nội dung chuyên môn tâm lý/y tế</td>
+</tr>
+<tr>
+<td>Không áp dụng</td>
+<td>Khung công nghệ và mã TU của English Teacher</td>
+</tr>
+</tbody>
+</table>
+<p>Chú ý: khi soạn, PR #3 chưa merge nên các ID C-xx, E-xx, B-xx, F-xx, OQ-xx, X-xx trích từ PR #3 @134ff57 (nhánh <code>claude/kt-05-a1-prd-prep</code>); cần xác nhận lại sau khi PR #3 merge (đã merge 14/12/2026 đúng head 134ff57). Quy ước: F-xx = tính năng PRD (F-01..F-08), OQ-xx = câu hỏi mở (liên quan tài liệu này: OQ-02, OQ-05, OQ-09). Nếu tài liệu từ PR #3 đổi ID, tài liệu này cần cập nhật tham chiếu.</p>
+<h2>1. Ràng buộc đã duyệt dùng làm đầu vào [APPROVED]</h2>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Nội dung rút gọn</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Local-first, dữ liệu thuộc quyền kiểm soát của Founder</td>
+<td>CEO 17:13 Q-04</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>Không tự động gửi dữ liệu cá nhân lên cloud/dịch vụ ngoài</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>Không đưa dữ liệu thật vào repository, đặc biệt repo công khai</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>Founder có quyền xuất và xóa dữ liệu</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Đồng bộ, backup, encryption, recovery phải được thiết kế và kiểm chứng trước khi duyệt kiến trúc</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Không mặc định một thiết bị là nơi lưu cuối cùng</td>
+<td>Q-04</td>
+</tr>
+<tr>
+<td>C-07/E-04</td>
+<td>Không dùng dữ liệu cá nhân ngoài mục đích Founder đồng ý</td>
+<td>Q-06</td>
+</tr>
+<tr>
+<td>C-08/E-05</td>
+<td>Không chi phí định kỳ trong Self-Pilot; dịch vụ ngoài/API AI cần duyệt riêng</td>
+<td>Q-12, Q-06</td>
+</tr>
+<tr>
+<td>B-02, B-03</td>
+<td>MVP chỉ Founder; không tài khoản, đăng nhập, thu phí, phát hành</td>
+<td>Q-03, Q-10</td>
+</tr>
+<tr>
+<td>B-05</td>
+<td>Chưa duyệt công nghệ lưu trữ, hosting, VPN, đồng bộ cho tới khi kiểm chứng kỹ thuật và bảo mật xong</td>
+<td>Q-11</td>
+</tr>
+<tr>
+<td>E-06, E-07</td>
+<td>Chuyên gia review trước khi bật AI Coach; giai đoạn này không code, không AI Coach, không dữ liệu thật</td>
+<td>Q-08; CEO 17:13, 17:17</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Data inventory mở rộng theo tính năng đề xuất [PROPOSED]</h2>
+<p>KT-04 để mọi loại dữ liệu là UNKNOWN vì chưa có mô tả tính năng. PRD §6 [PROPOSED] cho phép suy ra các loại dữ liệu sau. Đây là suy ra có điều kiện: nếu Founder không duyệt F-01..F-08 thì bảng này vô hiệu.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Loại dữ liệu</th>
+<th>Phát sinh từ</th>
+<th>Mức nhạy cảm</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DF-D1</td>
+<td>Nội dung ghi chú tự do của Founder</td>
+<td>F-01</td>
+<td>[OPEN] giả định cao (có thể chứa nội dung tâm lý/sức khỏe, PR-06 của KT-04)</td>
+<td>Founder nhập; mức nhạy cảm cần Founder xác nhận</td>
+</tr>
+<tr>
+<td>DF-D2</td>
+<td>Nhãn gắn CAP-1..6</td>
+<td>F-02</td>
+<td>Trung bình (giả định)</td>
+<td>Siêu dữ liệu về nội dung</td>
+</tr>
+<tr>
+<td>DF-D3</td>
+<td>Nội dung từng bước Creator Loop</td>
+<td>F-03</td>
+<td>[OPEN]</td>
+<td>Số bước và tên bước UNKNOWN (OQ-03 OPEN)</td>
+</tr>
+<tr>
+<td>DF-D4</td>
+<td>Dấu thời gian tạo/sửa mục</td>
+<td>F-04</td>
+<td>Thấp đến trung bình</td>
+<td>Có thể suy ra thói quen sinh hoạt</td>
+</tr>
+<tr>
+<td>DF-D5</td>
+<td>Tệp xuất</td>
+<td>F-05</td>
+<td>Bằng DF-D1..D4 gộp lại</td>
+<td>Rời khỏi vùng kiểm soát của ứng dụng; rủi ro cao nhất khi lưu sai chỗ</td>
+</tr>
+<tr>
+<td>DF-D6</td>
+<td>Metadata kỹ thuật cục bộ (phiên bản dữ liệu, khóa mã hóa nếu có)</td>
+<td>F-08; PRD §8</td>
+<td>Cao nếu là khóa</td>
+<td>Mất khóa = mất dữ liệu</td>
+</tr>
+<tr>
+<td>DF-D7</td>
+<td>Dữ liệu định danh (tên, email, ID thiết bị)</td>
+<td>Không có</td>
+<td>Không thu thập</td>
+<td>Phù hợp B-02 (không tài khoản). Đề xuất giữ nguyên tắc "không thu"</td>
+</tr>
+<tr>
+<td>DF-D8</td>
+<td>Telemetry/analytics/crash report</td>
+<td>Không có</td>
+<td>Không thu thập</td>
+<td>Đề xuất [PROPOSED]: mặc định không có; thêm cần câu hỏi riêng (C-02)</td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát hành vi cho Self-Pilot (KT-08 §4, OQ-06 OPEN) chỉ là ghi chép thủ công của Founder, không phải telemetry tự động.</p>
+<h2>3. Data flow [PROPOSED]</h2>
+<p>Mô tả logic, không gắn công nghệ. Ranh giới tin cậy (TB) là nơi dữ liệu đổi mức kiểm soát.</p>
+<h3>3.1 Thành phần</h3>
+<ul>
+<li>Founder (người dùng duy nhất).</li>
+<li>Thiết bị Founder (điện thoại, máy tính) chạy vỏ PWA offline (F-08).</li>
+<li>Kho cục bộ trên thiết bị (hình thức UNKNOWN, PRD §8).</li>
+<li>Tệp xuất/backup do Founder giữ (F-05).</li>
+<li>Repo public <code>LuyenLe/kien-tao</code> (chỉ tài liệu, ranh giới dữ liệu thật bị cấm, C-03).</li>
+<li>Dịch vụ ngoài (đồng bộ, hosting, AI): [OPEN], chưa duyệt, mặc định không có.</li>
+</ul>
+<h3>3.2 Luồng</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Luồng</th>
+<th>Mặc định đề xuất</th>
+<th>Ranh giới</th>
+<th>Ràng buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FL-1</td>
+<td>Founder nhập → kho cục bộ</td>
+<td>Cho phép</td>
+<td>TB-1 (Founder ↔ thiết bị)</td>
+<td>C-01</td>
+</tr>
+<tr>
+<td>FL-2</td>
+<td>Kho cục bộ → hiển thị xem lại</td>
+<td>Cho phép, không tính điểm/streak</td>
+<td>Trong thiết bị</td>
+<td>E-03, D-01</td>
+</tr>
+<tr>
+<td>FL-3</td>
+<td>Kho cục bộ → tệp xuất</td>
+<td>Chỉ khi Founder chủ động</td>
+<td>TB-2 (thiết bị ↔ tệp ngoài ứng dụng)</td>
+<td>C-04; tệp có thể cần mã hóa [OPEN]</td>
+</tr>
+<tr>
+<td>FL-4</td>
+<td>Tệp xuất → thiết bị khác (đồng bộ thủ công)</td>
+<td>Chỉ khi Founder chủ động</td>
+<td>TB-2, TB-3 (thiết bị ↔ thiết bị)</td>
+<td>C-06; phương án [OPEN] (OQ-05)</td>
+</tr>
+<tr>
+<td>FL-5</td>
+<td>Tệp xuất → nhập lại/khôi phục</td>
+<td>Chỉ khi Founder chủ động; cần kiểm chứng trước Self-Pilot ứng dụng</td>
+<td>TB-2</td>
+<td>C-05</td>
+</tr>
+<tr>
+<td>FL-6</td>
+<td>Xóa mục/xóa toàn bộ</td>
+<td>Có xác nhận; phải xóa cả bản trong kho cục bộ; bản đã xuất không tự xóa được</td>
+<td>TB-1, TB-2</td>
+<td>C-04; rủi ro T-09</td>
+</tr>
+<tr>
+<td>FL-7</td>
+<td>Bất kỳ luồng ra ngoài tự động (cloud, API AI, analytics)</td>
+<td>CẤM (không có)</td>
+<td>TB-4 (thiết bị ↔ Internet)</td>
+<td>C-02, C-08, E-05, E-07</td>
+</tr>
+<tr>
+<td>FL-8</td>
+<td>Dữ liệu thật → repo/PR/issue/chat</td>
+<td>CẤM</td>
+<td>TB-5 (Founder/thiết bị ↔ repo public)</td>
+<td>C-03</td>
+</tr>
+</tbody>
+</table>
+<p>Sơ đồ (văn bản):</p>
+<pre><code>Founder --FL-1--&gt; [Thiết bị: PWA + kho cục bộ] --FL-3--&gt; [Tệp xuất/backup do Founder giữ]
+                          ^                                    |
+                          |------------- FL-5 (khôi phục) -----|
+                          \--FL-4--&gt; [Thiết bị khác] (thủ công, phương án OPEN)
+Không có đường tự động tới Internet/cloud/AI (FL-7 CẤM). Không có đường tới repo public (FL-8 CẤM).
+</code></pre>
+<p>Giai đoạn Creator Loop thủ công 14 ngày (KT-08): dữ liệu nằm trong biểu mẫu giấy/tệp riêng của Founder ngoài repo, không đi qua FL-1..FL-6; luồng duy nhất cần quan tâm là FL-8.</p>
+<h2>4. Threat model [PROPOSED]</h2>
+<p>Phương pháp: STRIDE rút gọn trên các ranh giới ở §3. Mức rủi ro (T/V/Cao) là đánh giá sơ bộ của tác giả tài liệu, chưa được Verifier hay chuyên gia bảo mật xác nhận; Founder/CEO quyết định mức chấp nhận.</p>
+<h3>4.1 Tài sản và đối tượng đe dọa</h3>
+<ul>
+<li>Tài sản: DF-D1..D6 (nội dung ghi chú, tệp xuất, khóa).</li>
+<li>Đối tượng/kịch bản: người khác dùng chung thiết bị; thiết bị mất/hỏng; sai sót của chính Founder; mã/dịch vụ bên thứ ba; kẻ tấn công từ xa (nếu sau này có mạng); AI/Builder vô tình đưa dữ liệu vào repo public.</li>
+<li>Ngoài mô hình (giả định, [OPEN]): kẻ tấn công cấp nhà nước; chiếm quyền root thiết bị.</li>
+</ul>
+<h3>4.2 Danh mục đe dọa</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Đe dọa</th>
+<th>Ranh giới</th>
+<th>Liên hệ KT-04</th>
+<th>Mức sơ bộ</th>
+<th>Giảm thiểu đề xuất [PROPOSED]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>Dữ liệu thật hoặc token bị commit/dán vào repo public, PR, issue, log</td>
+<td>TB-5</td>
+<td>PR-02</td>
+<td>Cao (repo public, không hoàn tác được lịch sử)</td>
+<td>Quy tắc C-03; chỉ dùng dữ liệu giả; kiểm tra mẫu bí mật trước khi push (xem §6); không gửi token qua chat</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>Mất dữ liệu cục bộ (xóa dữ liệu trình duyệt, hỏng/mất thiết bị)</td>
+<td>TB-1</td>
+<td>PR-03</td>
+<td>Cao (C-06 cấm mặc định 1 thiết bị)</td>
+<td>Backup do Founder chủ động; thử khôi phục (§5, V-03)</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>Mất khóa mã hóa dẫn tới mất vĩnh viễn dữ liệu</td>
+<td>TB-2</td>
+<td>PRD §8</td>
+<td>Cao nếu chọn mã hóa</td>
+<td>Đánh đổi mã hóa so với khả năng khôi phục phải được Founder quyết định (O-03)</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>Người khác truy cập thiết bị đang mở/mở khóa và đọc ghi chú</td>
+<td>TB-1</td>
+<td>PR-06</td>
+<td>Trung bình (giả định)</td>
+<td>Dựa vào khóa thiết bị; có cần khóa ứng dụng hay không: [OPEN] (O-04)</td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>Tệp xuất để ở nơi không an toàn (thư mục đồng bộ cloud cá nhân, email, ổ chia sẻ), vô tình vi phạm C-02</td>
+<td>TB-2</td>
+<td>PR-04</td>
+<td>Cao</td>
+<td>Hướng dẫn Founder nơi lưu; cảnh báo khi xuất; xuất là hành động thủ công (FL-3)</td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>Dịch vụ bên thứ ba (đồng bộ, hosting, AI) nhận dữ liệu cá nhân ngoài phạm vi</td>
+<td>TB-4</td>
+<td>PR-04, PR-07</td>
+<td>Cao nếu được thêm</td>
+<td>Mặc định không có (FL-7); mọi dịch vụ ngoài cần Founder duyệt riêng, kèm đánh giá riêng</td>
+</tr>
+<tr>
+<td>T-07</td>
+<td>Mã nguồn/thư viện của bên thứ ba có lỗ hổng hoặc gửi dữ liệu ra ngoài (chuỗi cung ứng)</td>
+<td>Trong thiết bị</td>
+<td>–</td>
+<td>Trung bình đến cao</td>
+<td>Giữ phụ thuộc tối thiểu; rà soát khi chọn công nghệ (sau G1 của KT); không tải tài nguyên từ máy chủ ngoài khi chạy, nếu có thể</td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>Mã độc hoặc tệp nhập (FL-5) bị chỉnh sửa gây lỗi/hỏng dữ liệu</td>
+<td>TB-2</td>
+<td>–</td>
+<td>Trung bình</td>
+<td>Kiểm tra định dạng và phiên bản khi nhập; không thực thi nội dung nhập; nhập là thao tác có xác nhận</td>
+</tr>
+<tr>
+<td>T-09</td>
+<td>"Xóa" không thực sự xóa (bản xuất, bản backup, bộ nhớ đệm trình duyệt còn lại)</td>
+<td>TB-1, TB-2</td>
+<td>PR-03</td>
+<td>Trung bình</td>
+<td>Nêu rõ cho Founder những nơi còn bản sao; quy trình xóa gồm cả tệp xuất do Founder tự xử lý</td>
+</tr>
+<tr>
+<td>T-10</td>
+<td>Rò rỉ qua metadata (dấu thời gian, nhãn CAP) khi chia sẻ ảnh chụp màn hình/tệp</td>
+<td>TB-2</td>
+<td>–</td>
+<td>Thấp đến trung bình</td>
+<td>Nhắc Founder khi xuất; không đưa vào báo cáo repo</td>
+</tr>
+<tr>
+<td>T-11</td>
+<td>Nội dung nhạy cảm Founder nhập bị diễn giải như lời khuyên chuyên môn/phán đoán</td>
+<td>Trong sản phẩm</td>
+<td>PR-06; E-01</td>
+<td>Trung bình</td>
+<td>Giao diện không chẩn đoán, không phán đoán (E-01, E-02); chuyên gia review khi có nội dung chuyên môn (E-06)</td>
+</tr>
+<tr>
+<td>T-12</td>
+<td>Streak/điểm/nhắc nhở tạo áp lực, thao túng hoặc phụ thuộc</td>
+<td>Trong sản phẩm</td>
+<td>–</td>
+<td>Trung bình</td>
+<td>Không có các cơ chế đó (E-03, D-01); đây là rủi ro privacy-dignity, không phải bảo mật kỹ thuật</td>
+</tr>
+<tr>
+<td>T-13</td>
+<td>AI Coach (tương lai) gửi nội dung nhạy cảm lên dịch vụ ngoài, hoặc đưa lời khuyên vượt phạm vi</td>
+<td>TB-4</td>
+<td>–</td>
+<td>Cao</td>
+<td>Bị chặn: E-06, E-07; chỉ xem xét sau khi có thẩm định chuyên môn và Safety Gate (KT-11 đề xuất) và duyệt ngân sách AI riêng</td>
+</tr>
+<tr>
+<td>T-14</td>
+<td>Builder/agent (AI) vô tình dùng dữ liệu thật trong tài liệu, ví dụ hoặc kiểm thử</td>
+<td>TB-5</td>
+<td>PR-02</td>
+<td>Trung bình</td>
+<td>Dữ liệu ví dụ luôn là giả và gắn nhãn "giả"; Verifier kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Mức chấp nhận rủi ro</h3>
+<p>Chưa có chuẩn nào từ Founder: [OPEN] (O-05). Không tự đặt ngưỡng.</p>
+<h2>5. Tiêu chí kiểm chứng trước khi duyệt kiến trúc [PROPOSED]</h2>
+<p>C-05 và B-05 yêu cầu kiểm chứng trước khi duyệt. Danh sách dưới đây là các việc cần chứng minh được; không chọn phương án, chỉ nêu "bằng chứng cần có". Kiểm chứng chạy ở giai đoạn sau, với dữ liệu giả.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cần chứng minh</th>
+<th>Gắn với</th>
+<th>Bằng chứng mong đợi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-01</td>
+<td>Ứng dụng hoạt động offline và không phát yêu cầu mạng chứa dữ liệu người dùng</td>
+<td>C-02, FL-7</td>
+<td>Quan sát lưu lượng mạng khi dùng với dữ liệu giả: không có gửi dữ liệu</td>
+</tr>
+<tr>
+<td>V-02</td>
+<td>Founder xuất được toàn bộ dữ liệu ra tệp mở được ngoài ứng dụng</td>
+<td>C-04, FL-3</td>
+<td>Đối chiếu số mục xuất với số mục trong kho</td>
+</tr>
+<tr>
+<td>V-03</td>
+<td>Khôi phục từ tệp xuất vào thiết bị sạch cho kết quả đúng</td>
+<td>C-05, FL-5, T-02</td>
+<td>Đối chiếu trước/sau; kể cả thiết bị thứ hai (C-06)</td>
+</tr>
+<tr>
+<td>V-04</td>
+<td>Xóa một mục và xóa toàn bộ loại bỏ dữ liệu khỏi kho cục bộ</td>
+<td>C-04, FL-6</td>
+<td>Kiểm tra kho sau xóa; liệt kê nơi còn bản sao (T-09)</td>
+</tr>
+<tr>
+<td>V-05</td>
+<td>Nếu dùng mã hóa: mất khóa/quên mật khẩu hậu quả là gì và Founder chấp nhận không</td>
+<td>T-03</td>
+<td>Thử nghiệm kịch bản mất khóa; Founder xác nhận (O-03)</td>
+</tr>
+<tr>
+<td>V-06</td>
+<td>Không có token/dữ liệu thật trong repo và lịch sử</td>
+<td>C-03, T-01</td>
+<td>Quét repo trước mỗi PR (§6)</td>
+</tr>
+<tr>
+<td>V-07</td>
+<td>Danh sách phụ thuộc bên thứ ba đã rà soát, không phụ thuộc phát dữ liệu ra ngoài</td>
+<td>T-07</td>
+<td>Danh sách phụ thuộc và kết quả rà soát</td>
+</tr>
+<tr>
+<td>V-08</td>
+<td>Đồng bộ thiết bị (nếu có) không vi phạm C-02, Q-12</td>
+<td>FL-4</td>
+<td>Mô tả luồng và chi phí; Founder duyệt riêng</td>
+</tr>
+</tbody>
+</table>
+<p>Không kiểm chứng nào trong bảng trên đã được thực hiện. Trạng thái: chưa chạy.</p>
+<h2>6. Quy tắc vận hành cho repo public và quy trình làm việc [PROPOSED]</h2>
+<p>Kế thừa C-03 và KT-04 PR-02; không phải quyết định mới về kiến trúc.</p>
+<ol>
+<li>Không commit, dán vào PR/issue/chat: dữ liệu thật của Founder, token, khóa, mật khẩu, tệp xuất thật, ảnh chụp màn hình chứa nội dung thật.</li>
+<li>Ví dụ trong tài liệu luôn là dữ liệu giả, gắn nhãn "giả".</li>
+<li>Trước khi push: rà <code>git diff</code> tìm chuỗi giống token/khóa/email/số điện thoại; nếu nghi ngờ, dừng và báo.</li>
+<li>Nếu bí mật lỡ vào repo public: coi là đã lộ (lịch sử công khai); thu hồi/đổi bí mật; báo CEO; việc viết lại lịch sử cần quyết định riêng.</li>
+<li>Không lưu secret trong repo sản phẩm (nguyên tắc chung của Factory, <code>AI_FACTORY_REVISION_2.3.md</code> mục "Không lưu bí mật").</li>
+<li>Khác biệt cần báo: Readiness Report ghi kien-tao là private nhưng repo hiện là public (X-06 trong PR #3 @134ff57); chưa có quyết định đổi hiển thị. [OPEN] (O-06).</li>
+</ol>
+<h2>7. Nguyên tắc privacy đề xuất [PROPOSED]</h2>
+<p>Đây là cách diễn đạt lại C-01..C-08 và E-01..E-07 thành nguyên tắc kiểm tra được, không thêm yêu cầu pháp lý nào.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nguyên tắc</th>
+<th>Cơ sở</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-1</td>
+<td>Thu tối thiểu: chỉ lưu nội dung Founder chủ động nhập; không tài khoản, không định danh</td>
+<td>Charter §5; B-02; DF-D7</td>
+</tr>
+<tr>
+<td>P-2</td>
+<td>Mục đích hẹp: dữ liệu chỉ dùng cho Founder tự xem lại và tự xuất; không dùng cho mục đích khác</td>
+<td>C-07/E-04</td>
+</tr>
+<tr>
+<td>P-3</td>
+<td>Không gửi ra ngoài theo mặc định; không telemetry</td>
+<td>C-02; DF-D8</td>
+</tr>
+<tr>
+<td>P-4</td>
+<td>Kiểm soát của Founder: xuất, xóa, từ chối nhập bất kỳ mục nào</td>
+<td>C-04; Q-05 (không ép ghi chép)</td>
+</tr>
+<tr>
+<td>P-5</td>
+<td>Minh bạch: giao diện nói rõ dữ liệu nằm ở đâu và xóa gồm những gì</td>
+<td>T-09</td>
+</tr>
+<tr>
+<td>P-6</td>
+<td>Không dùng dữ liệu để gây áp lực: không streak, không điểm, không kết luận khi thiếu dữ liệu</td>
+<td>E-03, D-01, D-02</td>
+</tr>
+<tr>
+<td>P-7</td>
+<td>Mở rộng người dùng khác là quyết định riêng và đòi hỏi đánh giá privacy/đồng ý/thẩm định mới; phân tích hiện tại không áp dụng cho họ</td>
+<td>B-03, E-06</td>
+</tr>
+</tbody>
+</table>
+<p>Căn cứ pháp lý, đồng ý, quyền người dùng khác: UNKNOWN; không đánh giá vì MVP chỉ có Founder. Cần luật sư/chuyên gia nếu mở rộng.</p>
+<h2>8. Nguyên tắc security đề xuất [PROPOSED]</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nguyên tắc</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>Bề mặt tấn công tối thiểu: không máy chủ, không tài khoản, không API do dự án vận hành trong MVP</td>
+<td>Phù hợp B-02, C-08; chưa phải quyết định kiến trúc</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Phụ thuộc tối thiểu và rà soát (T-07)</td>
+<td>Khi có công nghệ được duyệt</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>Mặc định từ chối kết nối ra ngoài; thêm kết nối ra ngoài cần duyệt riêng</td>
+<td>FL-7</td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>Mã hóa tệp xuất/lưu trữ là một phương án cần đánh giá cùng rủi ro mất khóa, không mặc định</td>
+<td>PRD §8; T-03</td>
+</tr>
+<tr>
+<td>S-5</td>
+<td>Bí mật không bao giờ nằm trong repo</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>Mọi thay đổi bảo mật/kiến trúc qua cổng duyệt của Founder/CEO; agent không tự duyệt</td>
+<td>Chỉ thị CEO 17:13, 17:17</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Truy vết sang KT-04</h2>
+<table>
+<thead>
+<tr>
+<th>KT-04</th>
+<th>Xử lý trong tài liệu này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DI-01..DI-04</td>
+<td>Đề xuất có điều kiện ở §2 (DF-D1..D8); vẫn chờ Founder duyệt tính năng</td>
+</tr>
+<tr>
+<td>DI-05 (lưu trữ)</td>
+<td>Chưa chọn; luồng ở §3, kiểm chứng ở §5</td>
+</tr>
+<tr>
+<td>DI-06 (lưu giữ/xóa)</td>
+<td>FL-6, V-04, T-09; thời hạn lưu giữ [OPEN] (O-02)</td>
+</tr>
+<tr>
+<td>DI-07 (bên thứ ba)</td>
+<td>Mặc định không có (FL-7, T-06)</td>
+</tr>
+<tr>
+<td>DI-08 (đồng ý/pháp lý)</td>
+<td>Chỉ Founder; mở rộng cần đánh giá riêng (P-7)</td>
+</tr>
+<tr>
+<td>DI-09 (truy cập nội bộ)</td>
+<td>Chỉ Founder; không vai trò khác (B-02)</td>
+</tr>
+<tr>
+<td>DI-10 (dữ liệu Self-Pilot)</td>
+<td>Thủ công ngoài repo ở giai đoạn 14 ngày; giai đoạn ứng dụng theo §3</td>
+</tr>
+<tr>
+<td>PR-01..PR-07</td>
+<td>PR-01→P-1; PR-02→T-01, T-14, §6; PR-03→T-02, T-09; PR-04→T-05, T-06; PR-05→P-7; PR-06→T-04, T-11; PR-07→P-3, S-1</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Câu hỏi còn OPEN cho Founder/CEO</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Câu hỏi</th>
+<th>Nhãn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-01</td>
+<td>Xác nhận mã KT-12 (và KT-09..KT-11) trong registry; trùng OQ-09 ở PR #3 @134ff57</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-02</td>
+<td>Thời hạn lưu giữ dữ liệu và quy trình xóa chi tiết (gồm bản xuất/backup)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>Có mã hóa tệp xuất/lưu trữ không; chấp nhận rủi ro mất khóa ở mức nào? (liên quan OQ-05 ở PR #3 @134ff57)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-04</td>
+<td>Có cần khóa riêng cho ứng dụng (ngoài khóa thiết bị) không?</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-05</td>
+<td>Mức chấp nhận rủi ro và phạm vi kẻ tấn công cần xét (§4.1, §4.3)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-06</td>
+<td>Repo <code>kien-tao</code> là public trong khi Readiness Report ghi private: giữ public hay chuyển private? (không agent nào đổi)</td>
+<td>[OPEN]</td>
+</tr>
+<tr>
+<td>O-07</td>
+<td>Có cho phép đồng bộ giữa thiết bị không, và nếu có thì cơ chế nào (thủ công hay dịch vụ do Founder kiểm soát)?</td>
+<td>[OPEN] (OQ-05)</td>
+</tr>
+<tr>
+<td>O-08</td>
+<td>Mức nhạy cảm của nội dung Founder nhập (giả định cao ở DF-D1); có cần chuyên gia privacy/bảo mật xem xét độc lập không?</td>
+<td>[OPEN]</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Giới hạn của tài liệu</h2>
+<ul>
+<li>Không có xác minh thực nghiệm; mọi mức rủi ro là đánh giá sơ bộ.</li>
+<li>Phụ thuộc vào tính năng PRD §6 đang [PROPOSED] chưa được Founder duyệt.</li>
+<li>Không phải tư vấn pháp lý.</li>
+<li>Không thay thế Verifier hay chuyên gia bảo mật độc lập.</li>
+</ul></body></html>

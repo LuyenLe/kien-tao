@@ -1,0 +1,181 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KIẾN TẠO – tài liệu cho CEO/Founder xem xét</title><style>body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:0 16px 48px;line-height:1.55;color:#1d2430}
+.note{background:#7a1f1f;color:#fff;font-weight:700;padding:8px 16px;margin:0 -16px 16px;text-align:center}
+table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #c5ccd6;padding:4px 8px;vertical-align:top}
+code,pre{background:#f1f3f6}pre{padding:8px;overflow-x:auto}a{color:#1a56b0}li{margin:4px 0}</style></head><body><div class="note">Tài liệu chuẩn bị · các mục [PROPOSED]/[ĐỀ XUẤT] chưa được duyệt</div><p><a href="../../index.html">← Trang chính</a></p><h1>Kiểm tra nhất quán tài liệu KIẾN TẠO – 23/12/2026</h1>
+<blockquote>
+<p>Preparation workstream – not Pilot 2 · Đối chiếu toàn bộ <code>docs/</code>, <code>README.md</code>, <code>DECISION_LOG.md</code> (repo ai-factory, nhánh <code>state</code>, bản cuối 14/12 22:24), nhánh PR #8 và hai tài liệu nền của ai-factory (Readiness Report v1.2.1, Revision 2.3). Đường dẫn dưới đây tính từ <code>docs/</code>. Số dòng theo bản sau khi sửa (số dòng cũ không đổi).</p>
+</blockquote>
+<h2>1. Mâu thuẫn và thiếu sót nội dung (CHƯA sửa – cần người có thẩm quyền)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Mức</th>
+<th>Vị trí</th>
+<th>Phát hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-01</td>
+<td>Cao</td>
+<td><code>self-pilot/KT-10_self_pilot_plan.md:43,49</code>; <code>security/KT-12_dataflow_threat_privacy_security.md:123,127-130</code></td>
+<td>Vòng phụ thuộc: cổng G-SP-4 đòi kiểm chứng V-01..V-08 (cần ứng dụng chạy được) trước khi duyệt kiến trúc, trong khi code đang bị cấm (G-SP-10). Chưa có lối cho prototype dùng dữ liệu giả.</td>
+</tr>
+<tr>
+<td>N-02</td>
+<td>Cao</td>
+<td><code>prd/KT-06_PRD.md:34-35</code>; <code>security/...:129</code>; <code>self-pilot/...:44</code>; <code>source/FOUNDER_DECISIONS.md:58</code></td>
+<td>PRD có xuất (F-05) và xóa (F-06) nhưng không có tính năng nhập/khôi phục, trong khi C-05, V-03, G-SP-5 đòi khôi phục được.</td>
+</tr>
+<tr>
+<td>N-03</td>
+<td>Trung bình</td>
+<td><code>source/FOUNDER_DECISIONS.md:97</code>; <code>prd/KT-06_PRD.md</code> X-05</td>
+<td>OQ-07 và X-05 chỉ nêu tên CAP-4, CAP-6 khác; CAP-5 cũng khác ("Học hỏi và phát triển bản thân liên tục" ở mục A, bỏ chữ "bản thân" ở A2).</td>
+</tr>
+<tr>
+<td>N-04</td>
+<td>Trung bình</td>
+<td><code>prototype-prep/KT-08_prototype_prep.md:16</code>; <code>creator-loop-manual/KT-09_manual_trial_protocol.md</code> §3</td>
+<td>KT-08 đòi OQ-01..OQ-03 trước thử thủ công; điều kiện vào của KT-09 (ENT-01..06) không đòi OQ-01, OQ-02.</td>
+</tr>
+<tr>
+<td>N-05</td>
+<td>Trung bình</td>
+<td>DECISION_LOG 06/12 17:13 (Q-05) so với 17:17</td>
+<td>17:13 ghi "Chọn cấu trúc thử nghiệm 6 tuần" trong khối [APPROVED]; 17:17 ghi "phương án Q-05 và Q-08 giữ PROPOSED". Tài liệu đang theo 17:17 (B-07a, B-10). Founder nên xác nhận một lần.</td>
+</tr>
+<tr>
+<td>N-06</td>
+<td>Trung bình</td>
+<td>Nhánh PR #8, <code>source/CHARTER.md:3</code></td>
+<td>PR #8 ghi "thay đổi sau này qua quyết định của Founder"; câu được cho phép (DECISION_LOG 20:55, FD OQ-08) và B-01 ghi "theo change control".</td>
+</tr>
+<tr>
+<td>N-07</td>
+<td>Trung bình</td>
+<td><code>source/FOUNDER_DECISIONS.md:38</code></td>
+<td>"Change control" được dẫn nhưng không tài liệu nào định nghĩa quy trình.</td>
+</tr>
+<tr>
+<td>N-08</td>
+<td>Thấp</td>
+<td><code>creator-loop-manual/KT-09_manual_trial_protocol.md:106-107</code></td>
+<td>ID D-01, D-02 (dependency) trùng D-01, D-02 của FOUNDER_DECISIONS, mà chính KT-09 cũng dẫn (§8). Tương tự, T-xx và R-xx dùng nhiều nghĩa giữa KT-09, KT-10, KT-12.</td>
+</tr>
+<tr>
+<td>N-09</td>
+<td>Thấp</td>
+<td><code>discovery/KT-02_gap_log.md</code></td>
+<td>Mã Q-01..Q-13 vừa là câu hỏi KT-02 vừa là câu trả lời CEO; nội dung Q-05 của hai bên không cùng phạm vi (tiêu chí học được so với cấu trúc thử nghiệm).</td>
+</tr>
+<tr>
+<td>N-10</td>
+<td>Thấp</td>
+<td><code>prd/KT-06_PRD.md:30</code> và bảng §6</td>
+<td>CAP-2, CAP-3 chỉ có nhãn gắn tùy chọn (F-02), không tính năng riêng; Charter §9 đòi sản phẩm phản ánh sáu năng lực.</td>
+</tr>
+<tr>
+<td>N-11</td>
+<td>Thấp</td>
+<td><code>ux/KT-07_ux_journey.md</code> §5; <code>prd/KT-06_PRD.md</code> §2, §7</td>
+<td>Còn UNKNOWN chưa có mã câu hỏi: ngôn ngữ giao diện, vấn đề người dùng, khả năng truy cập, hiệu năng.</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Nhãn [APPROVED] và căn cứ</h2>
+<ul>
+<li><strong>Không thấy</strong> nhãn [APPROVED] nào ở mục B–E của FOUNDER_DECISIONS thiếu căn cứ trong DECISION_LOG (khối 06/12 17:13, 17:17). Riêng N-05 về phạm vi Q-05.</li>
+<li>Mục A (tên CAP-1..6 [APPROVED]): DECISION_LOG không có khối phê duyệt riêng; chỉ có ghi nhận heartbeat 06/12. Căn cứ nằm ở Readiness Report §6.1 (CEO cung cấp tên ngày 06/12) và Charter §2 (Q-02). Nên coi là đủ nhưng gián tiếp.</li>
+<li>OQ-08 (FD dòng 98) gắn [APPROVED]: căn cứ Q-02 và khối 20:55 (làm rõ của phiên điều phối), được CEO xác nhận thêm 14/12 22:24.</li>
+<li><strong>Chiều ngược lại – đã duyệt nhưng tài liệu vẫn ghi chờ:</strong> CEO 14/12 22:24 duyệt có điều kiện mã KT-09..KT-12. Vẫn ghi chờ xác nhận tại: <code>source/FOUNDER_DECISIONS.md:99</code> (OQ-09); <code>prd/KT-06_PRD.md:82</code>; <code>creator-loop-manual/...:3,19,32,88</code>; <code>self-pilot/...:3,143</code>; <code>safety/...:3,144,168</code>; <code>security/...:3,193</code>. Không sửa vì đây là nhãn và quyết định; CEO/Founder xác nhận cách ghi.</li>
+</ul>
+<h2>3. Tham chiếu ngoài repo và trạng thái ở nơi khác (không sửa)</h2>
+<ul>
+<li>"Readiness Report 6.1/6.4" (<code>requirements/KT-05_mvp_options.md:5</code>, <code>prd/KT-06_PRD.md:85,88</code>) và "AI_FACTORY_REVISION_2.3.md" (<code>security/...</code> §6 mục 5): nằm ở repo ai-factory (<code>docs/policy/</code>, <code>docs/source/</code>), người đọc repo này không mở được. Nội dung dẫn có tồn tại.</li>
+<li>Readiness Report ghi <code>kien-tao</code> private, thực tế công khai (đã nêu ở X-06, O-06).</li>
+<li>Readiness Report §6.1 đòi Charter có dòng "approved" mới làm cơ sở PRD; trên <code>main</code> vẫn ghi DRAFT cho đến khi PR #8 được merge (X-04).</li>
+<li>ai-factory nhánh <code>state</code>: <code>PROJECT_REGISTRY.md</code> còn ghi "Charter chưa approved", "Discovery only"; <code>TASK_REGISTRY.csv</code> còn ghi KT-* là <code>verified_pr_open</code> dù PR #2..#7 đã merge.</li>
+<li><code>source/CHARTER.md:3</code> còn DRAFT: thuộc PR #8, không đụng.</li>
+</ul>
+<h2>4. Các dòng đã sửa (chỉ trạng thái cũ và tham chiếu sai; không đổi ý nghĩa, nhãn, quyết định)</h2>
+<table>
+<thead>
+<tr>
+<th>Tệp:dòng</th>
+<th>Thay đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discovery/KT-01_known_info_index.md:3</code></td>
+<td>Thêm ghi chú "ảnh chụp tại thời điểm soạn", dẫn sang FOUNDER_DECISIONS</td>
+</tr>
+<tr>
+<td><code>discovery/KT-02_gap_log.md:3</code></td>
+<td>Như trên (các câu [PENDING] đã được trả lời)</td>
+</tr>
+<tr>
+<td><code>privacy/KT-04_data_inventory_and_risks.md:3</code></td>
+<td>Như trên (mục C nay đã có nội dung)</td>
+</tr>
+<tr>
+<td><code>creator-loop-manual/KT-09_manual_trial_protocol.md:7</code></td>
+<td>Ghi PR #3 đã merge 14/12; "nhánh PR #3" thành "nay trên main"</td>
+</tr>
+<tr>
+<td><code>creator-loop-manual/KT-09_manual_trial_protocol.md:106</code></td>
+<td>PR #3 đã merge; phần còn chờ là Founder review, OQ-03, OQ-06</td>
+</tr>
+<tr>
+<td><code>self-pilot/KT-10_self_pilot_plan.md:13</code></td>
+<td>PR #3..#5 đã merge 14/12; "các PR đó" thành "các tài liệu đó"</td>
+</tr>
+<tr>
+<td><code>self-pilot/KT-10_self_pilot_plan.md:124</code></td>
+<td>R-08: đã Verifier PASS và merge</td>
+</tr>
+<tr>
+<td><code>safety/KT-11_expert_review_and_safety_gate_matrix.md:13</code></td>
+<td>PR #5 "chờ merge" thành đã merge</td>
+</tr>
+<tr>
+<td><code>safety/KT-11_expert_review_and_safety_gate_matrix.md:14</code></td>
+<td>PR #3 đã merge 14/12</td>
+</tr>
+<tr>
+<td><code>safety/KT-11_expert_review_and_safety_gate_matrix.md:176</code></td>
+<td>Thêm "đã merge 14/12"</td>
+</tr>
+<tr>
+<td><code>security/KT-12_dataflow_threat_privacy_security.md:13</code></td>
+<td>"(chưa merge)" thành "(đã merge 14/12/2026)"</td>
+</tr>
+<tr>
+<td><code>security/KT-12_dataflow_threat_privacy_security.md:18</code></td>
+<td>PR #3 đã merge đúng head 134ff57</td>
+</tr>
+<tr>
+<td><code>prd/KT-06_PRD.md:5</code></td>
+<td>Sửa tham chiếu mã: F-xx là tính năng ở §6, Q-xx ở KT-02, câu hỏi mở là OQ-xx</td>
+</tr>
+<tr>
+<td><code>prd/KT-06_PRD.md:82</code></td>
+<td>"ở registry trạng thái todo" thành "đã soạn và merge 14/12/2026" (giữ nguyên phần chờ xác nhận)</td>
+</tr>
+<tr>
+<td><code>source/FOUNDER_DECISIONS.md:98</code></td>
+<td>"chưa thực hiện trong PR này" thành "chưa vào main (PR #8 chờ Founder merge)"</td>
+</tr>
+<tr>
+<td><code>source/SOURCE_INDEX.md:10</code></td>
+<td>Ghi số PR #8 đang chờ merge</td>
+</tr>
+<tr>
+<td><code>source/SOURCE_INDEX.md:14-16</code></td>
+<td>Thêm 3 dòng cho các thư mục còn thiếu trong chỉ mục</td>
+</tr>
+</tbody>
+</table>
+<p>Không commit, không push, không merge.</p></body></html>

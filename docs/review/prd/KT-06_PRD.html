@@ -1,0 +1,258 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KIẾN TẠO – tài liệu cho CEO/Founder xem xét</title><style>body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:0 16px 48px;line-height:1.55;color:#1d2430}
+.note{background:#7a1f1f;color:#fff;font-weight:700;padding:8px 16px;margin:0 -16px 16px;text-align:center}
+table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #c5ccd6;padding:4px 8px;vertical-align:top}
+code,pre{background:#f1f3f6}pre{padding:8px;overflow-x:auto}a{color:#1a56b0}li{margin:4px 0}</style></head><body><div class="note">Tài liệu chuẩn bị · các mục [PROPOSED]/[ĐỀ XUẤT] chưa được duyệt</div><p><a href="../../index.html">← Trang chính</a></p><h1>KT-06 PRD – KIẾN TẠO (BANYA) – bản nháp</h1>
+<blockquote>
+<p>Preparation workstream – not Pilot 2 · Toàn bộ tài liệu là [PROPOSED] chờ Founder review. Không phải quyết định, không phải thiết kế kiến trúc.</p>
+</blockquote>
+<p>Nhãn dùng: [APPROVED] (CEO duyệt, FOUNDER_DECISIONS), [PROPOSED], [OPEN], UNKNOWN. Mã B-xx/C-xx/E-xx/OQ-xx tham chiếu <code>docs/source/FOUNDER_DECISIONS.md</code>; Q-xx là câu hỏi trong <code>docs/discovery/KT-02_gap_log.md</code>; F-xx là tính năng ở §6.</p>
+<h2>1. Mục tiêu và phạm vi</h2>
+<ul>
+<li>Mục tiêu: chuẩn bị PRD để Founder duyệt trước khi triển khai (Q-03). Truy vết: Charter §1, §2, §4.1–4.2.</li>
+<li>Phạm vi MVP [APPROVED]: chỉ Founder; không tài khoản/đăng nhập/thu phí/phát hành (B-02, B-03).</li>
+<li>Ngoài phạm vi: AI Coach, nội dung chuyên môn tâm lý/y tế, người dùng khác, hosting/VPN, thanh toán.</li>
+</ul>
+<h2>2. Vấn đề và giả thuyết</h2>
+<p>User problem: UNKNOWN (Charter không nêu cụ thể). Giả thuyết cần kiểm chứng trong Self-Pilot, không phải sự thật: một quy trình có cấu trúc giúp Founder chuyển nhận thức thành lựa chọn và hành động (Charter §1, §3). Truy vết: Charter §4.3.</p>
+<h2>3. Người dùng</h2>
+<p>Founder duy nhất (Q-03, Q-10, Charter §4.1). Mở rộng cần quyết định riêng.</p>
+<h2>4. Sáu năng lực</h2>
+<p>Tên [APPROVED] (mục A); mô tả [PROPOSED] (mục A2). PRD không viết thêm mô tả. Ánh xạ năng lực – tính năng ở §6.</p>
+<h2>5. Nguyên tắc sản phẩm (từ Charter §3, §5 và E-01..E-07)</h2>
+<p>Chủ động; thực tế, không hứa hẹn tức thì; phát triển từ gốc; hành động có chủ đích; không tạo phụ thuộc. Không streak ép buộc, không thao túng cảm xúc, không dùng chỉ số làm áp lực (E-03, D-01).</p>
+<h2>6. Tính năng Core MVP đề xuất [PROPOSED] – Founder duyệt (câu hỏi OQ-02)</h2>
+<p>Mọi tính năng không chứa nội dung chuyên môn; nhập liệu hoàn toàn do Founder. Mọi nhập liệu là tùy chọn, không bắt buộc hằng ngày (Q-05).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tính năng</th>
+<th>Mô tả ngắn</th>
+<th>Truy vết</th>
+<th>Năng lực liên quan (tham khảo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-01</td>
+<td>Ghi chú tự do</td>
+<td>Founder tự viết một mục ghi chú, lưu cục bộ</td>
+<td>Charter §4.1; C-01</td>
+<td>CAP-1</td>
+</tr>
+<tr>
+<td>F-02</td>
+<td>Gắn nhãn năng lực (tùy chọn)</td>
+<td>Founder tự gắn mục ghi chú với CAP-1..6 hoặc không gắn</td>
+<td>Charter §2</td>
+<td>CAP-1..6</td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>Khung Creator Loop thủ công</td>
+<td>Biểu mẫu theo các bước Creator Loop; số bước và tên bước UNKNOWN (câu hỏi OQ-03 OPEN) nên chỉ là khung rỗng, mỗi bước bỏ qua được</td>
+<td>Q-05; Charter §3</td>
+<td>CAP-4, CAP-6</td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>Xem lại</td>
+<td>Danh sách và xem lại các mục theo thời gian; không điểm số, không streak</td>
+<td>Charter §4.3; E-03</td>
+<td>CAP-5</td>
+</tr>
+<tr>
+<td>F-05</td>
+<td>Xuất dữ liệu</td>
+<td>Xuất toàn bộ dữ liệu của Founder ra tệp do Founder giữ</td>
+<td>C-04</td>
+<td>–</td>
+</tr>
+<tr>
+<td>F-06</td>
+<td>Xóa dữ liệu</td>
+<td>Xóa từng mục và xóa toàn bộ, có xác nhận</td>
+<td>C-04</td>
+<td>–</td>
+</tr>
+<tr>
+<td>F-07</td>
+<td>Trạng thái "chưa đủ dữ liệu"</td>
+<td>Khi thiếu dữ liệu chỉ hiển thị trung tính, không kết luận</td>
+<td>Q-05; D-02</td>
+<td>–</td>
+</tr>
+<tr>
+<td>F-08</td>
+<td>Vỏ PWA offline</td>
+<td>Dùng được trên điện thoại và máy tính, hoạt động không cần mạng</td>
+<td>Q-11; C-02</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Không đề xuất: nhắc nhở, thông báo đẩy, gợi ý tự động, AI Coach, phân tích cảm xúc, chia sẻ. Nếu Founder muốn nhắc nhở, cần câu hỏi riêng (mặc định không, E-03, E-05). Phần "AI MVP" (AI Coach) chưa mô tả: bị chặn bởi E-06 và OQ-04; chỉ ghi nhận là mục tương lai.</p>
+<h2>7. Yêu cầu phi chức năng [PROPOSED]</h2>
+<p>Mobile-first, dùng được trên máy tính (Q-11); offline; chi phí định kỳ 0 (Q-12); không gửi dữ liệu ra ngoài (C-02); ngôn ngữ giao diện: UNKNOWN (chưa có quyết định, không giả định); khả năng truy cập và hiệu năng: UNKNOWN (chỉ tiêu của English Teacher không áp dụng).</p>
+<h2>8. Dữ liệu, đồng bộ, backup, encryption, recovery [PROPOSED – cần kiểm chứng, KHÔNG chọn phương án]</h2>
+<p>Yêu cầu [APPROVED]: C-01..C-06. Dưới đây là các hướng cần so sánh trong tài liệu thiết kế/kiểm chứng (KT-12 đề xuất); không phương án nào được duyệt.</p>
+<table>
+<thead>
+<tr>
+<th>Chủ đề</th>
+<th>Hướng cần đánh giá</th>
+<th>Tiêu chí đánh giá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lưu cục bộ</td>
+<td>Lưu trong trình duyệt/thiết bị; hoặc tệp do Founder giữ</td>
+<td>Mất dữ liệu khi xóa dữ liệu trình duyệt; dung lượng; C-06</td>
+</tr>
+<tr>
+<td>Đồng bộ thiết bị</td>
+<td>Không đồng bộ (chỉ xuất/nhập thủ công); hoặc trao đổi tệp thủ công; hoặc dịch vụ bên ngoài do Founder kiểm soát</td>
+<td>C-02 (không tự gửi ra ngoài), Q-12 (không chi phí), bảo mật</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Xuất định kỳ do Founder chủ động</td>
+<td>Founder kiểm soát; phục hồi thử được</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Mã hóa tệp xuất/lưu trữ; cách quản lý khóa</td>
+<td>Rủi ro mất khóa = mất dữ liệu</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Quy trình khôi phục từ bản xuất và thử khôi phục</td>
+<td>Kiểm chứng trước khi duyệt kiến trúc (C-05)</td>
+</tr>
+</tbody>
+</table>
+<p>Mục "kiến trúc/bảo mật" chưa được duyệt; mọi quyết định thuộc Founder/CEO (không tự duyệt G1).</p>
+<h2>9. Tiêu chí học được và đo lường</h2>
+<p>KPI cứng: không (D-01). Chỉ số quan sát: OPEN (OQ-06). Câu hỏi học được dạng đề xuất tại <code>docs/prototype-prep/KT-08_prototype_prep.md</code> §4.</p>
+<h2>10. Bảng truy vết Charter → PRD</h2>
+<table>
+<thead>
+<tr>
+<th>Charter</th>
+<th>PRD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Tầm nhìn</td>
+<td>§1, §2</td>
+</tr>
+<tr>
+<td>§2 Sáu năng lực</td>
+<td>§4, §6 (cột năng lực)</td>
+</tr>
+<tr>
+<td>§3 Triết lý</td>
+<td>§5</td>
+</tr>
+<tr>
+<td>§4.1 Self-Pilot First</td>
+<td>§3; KT-08</td>
+</tr>
+<tr>
+<td>§4.2 MVP-first</td>
+<td>§6 (tối giản), <code>KT-05</code></td>
+</tr>
+<tr>
+<td>§4.3 Evidence-based</td>
+<td>§2, §9</td>
+</tr>
+<tr>
+<td>§4.4 Cost-conscious</td>
+<td>§7; C-08</td>
+</tr>
+<tr>
+<td>§5 Ranh giới</td>
+<td>§5, §6 "Không đề xuất"; E-01..E-07</td>
+</tr>
+<tr>
+<td>§6 Nội dung chuyên môn</td>
+<td>§6 (không có nội dung chuyên môn); E-06</td>
+</tr>
+<tr>
+<td>§7 Quản trị</td>
+<td>PROPOSED/APPROVED labels</td>
+</tr>
+<tr>
+<td>§8 Ưu tiên nguồn lực</td>
+<td>B-06</td>
+</tr>
+<tr>
+<td>§9 Tiêu chí thành công</td>
+<td>§9</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Mâu thuẫn và dependency cần báo CEO</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vấn đề</th>
+<th>Xử lý trong tài liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-01</td>
+<td>Khối 17:13 (Q-05, Q-08) nhắc "TU-07" và "TU-03" – là mã English Teacher, không thuộc KT; theo 17:17 phải đọc là "chưa gán mã KT". Q-08 nói "TU-03 vẫn là blocker" không có định nghĩa trong KT</td>
+<td>Không dùng mã TU; dependency ghi dạng mô tả; mã KT-09..KT-12 (Creator Loop 14 ngày, Self-Pilot 4 tuần, Safety Gate, Threat/Privacy) đã soạn và merge 14/12/2026, chờ Founder xác nhận (OQ-09)</td>
+</tr>
+<tr>
+<td>X-02</td>
+<td>Q-09 (17:13) nói BANYA là "Pilot 2 của Factory", 17:17 thay bằng: giữ nhãn "Preparation workstream – not Pilot 2"</td>
+<td>Đã giữ nhãn trong mọi tài liệu</td>
+</tr>
+<tr>
+<td>X-03</td>
+<td>Q-05 nêu "7 bước" của Creator Loop; không có định nghĩa trong nguồn</td>
+<td>Không tự suy diễn; OQ-03 OPEN; khung rỗng</td>
+</tr>
+<tr>
+<td>X-04</td>
+<td>Q-02 chấp nhận Charter làm baseline nhưng Charter ghi DRAFT; Readiness Report 6.1 yêu cầu "approved" mới làm cơ sở PRD</td>
+<td>PRD dựa Charter theo Q-02; không sửa Charter; OQ-08</td>
+</tr>
+<tr>
+<td>X-05</td>
+<td>Mô tả CAP (17:17) PROPOSED; tên CAP-4, CAP-6 khác mục A [APPROVED]</td>
+<td>Giữ cả hai, OQ-07</td>
+</tr>
+<tr>
+<td>X-06</td>
+<td>Readiness Report nói repo kien-tao Private; thực tế repo công khai; mục KT-04 PR-02 đã cảnh báo</td>
+<td>Không có dữ liệu thật; báo CEO</td>
+</tr>
+<tr>
+<td>X-07</td>
+<td>Readiness Report 6.1 yêu cầu KT-05..08 chạy chỉ cho mục [APPROVED]; PRD này chủ yếu là PROPOSED theo chỉ thị 17:13/17:17</td>
+<td>Mọi mục PROPOSED được gắn nhãn</td>
+</tr>
+<tr>
+<td>X-08</td>
+<td>Q-11 chọn PWA nhưng chưa duyệt công nghệ lưu trữ; Q-04 cấm một thiết bị là phương án cuối nhưng chưa có phương án đồng bộ được duyệt</td>
+<td>§8 chỉ liệt kê hướng; không chọn</td>
+</tr>
+<tr>
+<td>X-09</td>
+<td>Chuyên gia thẩm định (Q-08) chưa xác định</td>
+<td>OQ-04 OPEN; AI Coach bị chặn</td>
+</tr>
+<tr>
+<td>X-10</td>
+<td>Chỉ thị 17:17 cho phép KT-09..KT-12 độc lập; KT-05..08 hiện dừng chờ Founder review theo 17:13</td>
+<td>KT-05..08 dừng sau PR này</td>
+</tr>
+</tbody>
+</table></body></html>
