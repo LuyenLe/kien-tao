@@ -10,8 +10,8 @@ Tài liệu này chỉ cung cấp KHUNG và CÂU HỎI. Nó không viết nội 
 |---|---|
 | Mục đích | Xác định (a) ai cần thẩm định và cần bằng chứng gì, (b) ma trận Safety Gate Test Matrix dạng khung, để chuẩn bị cho điều kiện "chuyên gia review nội dung và Safety Gate trước khi bật AI Coach" (E-06). |
 | Không làm | Không quyết định bật AI Coach; không chọn mô hình/nhà cung cấp AI; không duyệt ngân sách AI; không viết kịch bản hội thoại, danh sách từ khóa khủng hoảng, hay hướng dẫn xử trí; không đặt ngưỡng đạt. |
-| Dựa vào, không lặp | KT-04 (data inventory, rủi ro privacy; trên main). KT-12 (data flow, threat model, T-13 về AI Coach; PR #5, chờ merge): tài liệu này chỉ tham chiếu T-13 và FL-7, không dựng lại threat model hay data flow. KT-10 (PR #6): AI Coach không thuộc Self-Pilot 4 tuần; KT-10 chỉ trỏ sang KT-11. KT-09 (PR #4): Creator Loop thủ công, không dùng AI Coach. |
-| Trạng thái nguồn | FOUNDER_DECISIONS mục B–F (ghi Q-02..Q-13) nằm ở PR #3, chưa merge vào main. Vì vậy §1 trích trực tiếp khối CEO 17:13 và 17:17 trong DECISION_LOG (nhánh state, ai-factory), kèm mã E-xx của PR #3 để đối chiếu. |
+| Dựa vào, không lặp | KT-04 (data inventory, rủi ro privacy; trên main). KT-12 (data flow, threat model, T-13 về AI Coach; PR #5, đã merge 14/12/2026): tài liệu này chỉ tham chiếu T-13 và FL-7, không dựng lại threat model hay data flow. KT-10 (PR #6): AI Coach không thuộc Self-Pilot 4 tuần; KT-10 chỉ trỏ sang KT-11. KT-09 (PR #4): Creator Loop thủ công, không dùng AI Coach. |
+| Trạng thái nguồn | FOUNDER_DECISIONS mục B–F (ghi Q-02..Q-13) thuộc PR #3 (chưa merge tại thời điểm soạn; đã merge vào main 14/12/2026). Vì vậy §1 trích trực tiếp khối CEO 17:13 và 17:17 trong DECISION_LOG (nhánh state, ai-factory), kèm mã E-xx của PR #3 để đối chiếu. |
 | Tiền tố mã | EX-xx (vai trò thẩm định) và EV-xx (bằng chứng) là mã của tài liệu này, [PROPOSED]; không phải E-xx (E-01..E-07) của FOUNDER_DECISIONS tại PR #3. Mã E-xx/C-xx/B-xx chỉ dùng khi dẫn căn cứ [APPROVED]. |
 | Mã công việc | Chỉ dùng mã KT. Không nhập mã TU của English Teacher; "TU-03" nhắc trong Q-08 (17:13) được đọc là "chưa gán mã KT" (CEO 17:17). |
 
@@ -173,4 +173,4 @@ Mọi câu dưới đây là [OPEN]. Claude không đề xuất đáp án thay F
 - Không xác minh năng lực hay chứng chỉ của bất kỳ ai; EV-1 do người liên quan tự xác nhận.
 - Không xác minh quy định pháp luật; không nêu điều luật.
 - Không thực thi bất kỳ kiểm thử nào trên hệ thống AI vì chưa có và chưa được phép.
-- Tham chiếu tới KT-09, KT-10, KT-12, PR #3 dựa trên các nhánh PR chưa merge tại thời điểm viết; có thể lệch sau khi các PR đó được sửa.
+- Tham chiếu tới KT-09, KT-10, KT-12, PR #3 dựa trên các nhánh PR chưa merge tại thời điểm viết (đã merge 14/12/2026); có thể lệch sau khi các tài liệu đó được sửa.

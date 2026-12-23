@@ -1,6 +1,6 @@
 # KT-02 Gap Log và Câu hỏi cho Founder
 
-> Preparation workstream – not Pilot 2
+> Preparation workstream – not Pilot 2 · Ghi chú 23/12/2026: ảnh chụp tại thời điểm soạn, trước quyết định CEO 06/12 17:13 và 17:17; trạng thái hiện hành xem `docs/source/FOUNDER_DECISIONS.md`
 
 Mọi câu hỏi dưới đây ở trạng thái [PENDING]; chờ Founder, Claude không tự trả lời. Không có đề xuất đáp án.
 

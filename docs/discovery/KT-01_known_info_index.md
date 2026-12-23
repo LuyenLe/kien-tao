@@ -1,6 +1,6 @@
 # KT-01 Known-Info Index
 
-> Preparation workstream – not Pilot 2
+> Preparation workstream – not Pilot 2 · Ghi chú 23/12/2026: ảnh chụp tại thời điểm soạn, trước quyết định CEO 06/12 17:13 và 17:17; trạng thái hiện hành xem `docs/source/FOUNDER_DECISIONS.md`
 
 Nguồn: `docs/source/CHARTER.md` (Status: DRAFT – Pending Founder Approval; chỉ dùng cho discovery, KHÔNG là cơ sở PRD) và `docs/source/FOUNDER_DECISIONS.md` (chỉ mục A là [APPROVED]). Chỉ trích dẫn, không diễn giải. Trường hợp thiếu: UNKNOWN.
 

@@ -4,7 +4,7 @@
 
 Nhãn: [APPROVED] = Founder/CEO đã duyệt; [PROPOSED] = soạn thảo, chưa là quyết định; [OPEN] = cần Founder trả lời; UNKNOWN = không có trong nguồn, không được tự điền.
 
-Tài liệu này không lặp lại nội dung đã có trong PR #3 của repo (KT-05..08: `docs/requirements/KT-05_mvp_options.md`, `docs/prd/KT-06_PRD.md`, `docs/ux/KT-07_ux_journey.md`, `docs/prototype-prep/KT-08_prototype_prep.md`; PR chưa merge tại thời điểm soạn). Phần KT-08 §2–§4 chỉ nêu bộ công cụ ở mức mô tả; KT-09 bổ sung quy trình vận hành, biểu mẫu rỗng (file `KT-09_blank_templates.md`), điều kiện vào/ra và cách ghi nhận kết quả. Mã `OQ-xx` bên dưới là câu hỏi mở trong `FOUNDER_DECISIONS.md` nhánh PR #3 (`F-01..F-08` trong PRD là ID tính năng, không phải câu hỏi mở); mã `OPEN-09-xx` là câu hỏi mới của KT-09.
+Tài liệu này không lặp lại nội dung đã có trong PR #3 của repo (KT-05..08: `docs/requirements/KT-05_mvp_options.md`, `docs/prd/KT-06_PRD.md`, `docs/ux/KT-07_ux_journey.md`, `docs/prototype-prep/KT-08_prototype_prep.md`; PR chưa merge tại thời điểm soạn; đã merge vào `main` ngày 14/12/2026). Phần KT-08 §2–§4 chỉ nêu bộ công cụ ở mức mô tả; KT-09 bổ sung quy trình vận hành, biểu mẫu rỗng (file `KT-09_blank_templates.md`), điều kiện vào/ra và cách ghi nhận kết quả. Mã `OQ-xx` bên dưới là câu hỏi mở trong `FOUNDER_DECISIONS.md` (từ PR #3, nay trên `main`) (`F-01..F-08` trong PRD là ID tính năng, không phải câu hỏi mở); mã `OPEN-09-xx` là câu hỏi mới của KT-09.
 
 ## 1. Căn cứ [APPROVED] (không diễn giải thêm; ngoại lệ: Q-05 xem dòng "Cấu trúc thử nghiệm")
 
@@ -103,5 +103,5 @@ Nguyên tắc theo Q-05 và Q-07; không đặt ngưỡng số.
 | R-04 | Kết luận sớm từ ít dữ liệu | §6 mức "chưa đủ dữ liệu" |
 | R-05 | Mất bản ghi (giấy/tệp) | OPEN-09-05 |
 | R-06 | Chuyên gia chưa xác định, không thể thẩm định chữ trên biểu mẫu | OPEN-09-06; biểu mẫu không chứa chữ chuyên môn |
-| D-01 | Phụ thuộc PR #3 (KT-05..08) được review/merge và OQ-03, OQ-06 | Tham chiếu, không sao chép |
+| D-01 | Phụ thuộc KT-05..08 (PR #3, đã merge 14/12/2026) được Founder review và OQ-03, OQ-06 | Tham chiếu, không sao chép |
 | D-02 | Sang Self-Pilot ứng dụng phụ thuộc approval gate kiến trúc/bảo mật/backup (chưa duyệt) | §6 mục 5; ngoài phạm vi KT-09 |

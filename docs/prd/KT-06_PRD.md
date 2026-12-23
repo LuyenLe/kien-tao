@@ -2,7 +2,7 @@
 
 > Preparation workstream – not Pilot 2 · Toàn bộ tài liệu là [PROPOSED] chờ Founder review. Không phải quyết định, không phải thiết kế kiến trúc.
 
-Nhãn dùng: [APPROVED] (CEO duyệt, FOUNDER_DECISIONS), [PROPOSED], [OPEN], UNKNOWN. Mã Q-xx/B-xx/C-xx/E-xx/F-xx tham chiếu `docs/source/FOUNDER_DECISIONS.md`.
+Nhãn dùng: [APPROVED] (CEO duyệt, FOUNDER_DECISIONS), [PROPOSED], [OPEN], UNKNOWN. Mã B-xx/C-xx/E-xx/OQ-xx tham chiếu `docs/source/FOUNDER_DECISIONS.md`; Q-xx là câu hỏi trong `docs/discovery/KT-02_gap_log.md`; F-xx là tính năng ở §6.
 
 ## 1. Mục tiêu và phạm vi
 - Mục tiêu: chuẩn bị PRD để Founder duyệt trước khi triển khai (Q-03). Truy vết: Charter §1, §2, §4.1–4.2.
@@ -79,7 +79,7 @@ KPI cứng: không (D-01). Chỉ số quan sát: OPEN (OQ-06). Câu hỏi học 
 
 | ID | Vấn đề | Xử lý trong tài liệu |
 |---|---|---|
-| X-01 | Khối 17:13 (Q-05, Q-08) nhắc "TU-07" và "TU-03" – là mã English Teacher, không thuộc KT; theo 17:17 phải đọc là "chưa gán mã KT". Q-08 nói "TU-03 vẫn là blocker" không có định nghĩa trong KT | Không dùng mã TU; dependency ghi dạng mô tả; mã KT-09..KT-12 (Creator Loop 14 ngày, Self-Pilot 4 tuần, Safety Gate, Threat/Privacy) mới ở registry trạng thái todo, chờ Founder xác nhận (OQ-09) |
+| X-01 | Khối 17:13 (Q-05, Q-08) nhắc "TU-07" và "TU-03" – là mã English Teacher, không thuộc KT; theo 17:17 phải đọc là "chưa gán mã KT". Q-08 nói "TU-03 vẫn là blocker" không có định nghĩa trong KT | Không dùng mã TU; dependency ghi dạng mô tả; mã KT-09..KT-12 (Creator Loop 14 ngày, Self-Pilot 4 tuần, Safety Gate, Threat/Privacy) đã soạn và merge 14/12/2026, chờ Founder xác nhận (OQ-09) |
 | X-02 | Q-09 (17:13) nói BANYA là "Pilot 2 của Factory", 17:17 thay bằng: giữ nhãn "Preparation workstream – not Pilot 2" | Đã giữ nhãn trong mọi tài liệu |
 | X-03 | Q-05 nêu "7 bước" của Creator Loop; không có định nghĩa trong nguồn | Không tự suy diễn; OQ-03 OPEN; khung rỗng |
 | X-04 | Q-02 chấp nhận Charter làm baseline nhưng Charter ghi DRAFT; Readiness Report 6.1 yêu cầu "approved" mới làm cơ sở PRD | PRD dựa Charter theo Q-02; không sửa Charter; OQ-08 |

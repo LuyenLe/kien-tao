@@ -1,6 +1,6 @@
 # KT-04 Data Inventory và Rủi ro Privacy
 
-> Preparation workstream – not Pilot 2
+> Preparation workstream – not Pilot 2 · Ghi chú 23/12/2026: ảnh chụp tại thời điểm soạn, trước quyết định CEO 06/12 17:13 và 17:17; trạng thái hiện hành xem `docs/source/FOUNDER_DECISIONS.md`
 
 Phạm vi: chỉ discovery. Chính sách dữ liệu của Founder (FOUNDER_DECISIONS §C) chưa có dòng nào nên mọi loại dữ liệu cụ thể là UNKNOWN. Tài liệu này không đề xuất chính sách, không thiết kế tính năng.
 

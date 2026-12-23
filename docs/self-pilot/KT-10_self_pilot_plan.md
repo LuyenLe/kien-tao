@@ -10,7 +10,7 @@ Nhãn: [APPROVED] = Founder/CEO đã duyệt; [PROPOSED] = soạn thảo, chưa 
 |---|---|
 | Mục đích | Chuẩn bị (không kích hoạt) giai đoạn 4 của cấu trúc 6 tuần Q-05: Self-Pilot ứng dụng 4 tuần. Đây là tài liệu kế hoạch để Founder duyệt; không phải lệnh bắt đầu. |
 | depends_on | KT-01, KT-02 (đã trên `main` qua PR #2): Known-Info, gap log, nguồn. |
-| Liên quan, chưa merge (tại thời điểm soạn) | PR #3 (KT-05..08: PRD, UX, `KT-08_prototype_prep.md` §3–§5), PR #4 (KT-09: giai đoạn thủ công 14 ngày), PR #5 (KT-12: data flow, threat model, privacy). Chỉ tham chiếu, không sao chép; ID `C-xx`, `E-xx`, `D-xx` và câu hỏi mở `OQ-xx` lấy từ `docs/source/FOUNDER_DECISIONS.md` của PR #3 (`F-xx` ở PRD §6 là ID tính năng, không phải câu hỏi mở); ID `V-xx`, `O-xx` và `T-xx` (mối đe dọa) từ KT-12; `OPEN-09-xx` và `T-01..T-06` (biểu mẫu, dùng kèm tiền tố "KT-09 T-xx") từ KT-09. Khi viết `T-xx`, luôn ghi kèm nguồn (KT-09 hoặc KT-12). Nếu các PR đó đổi ID, tài liệu này cần cập nhật. |
+| Liên quan (chưa merge tại thời điểm soạn; đã merge 14/12/2026) | PR #3 (KT-05..08: PRD, UX, `KT-08_prototype_prep.md` §3–§5), PR #4 (KT-09: giai đoạn thủ công 14 ngày), PR #5 (KT-12: data flow, threat model, privacy). Chỉ tham chiếu, không sao chép; ID `C-xx`, `E-xx`, `D-xx` và câu hỏi mở `OQ-xx` lấy từ `docs/source/FOUNDER_DECISIONS.md` của PR #3 (`F-xx` ở PRD §6 là ID tính năng, không phải câu hỏi mở); ID `V-xx`, `O-xx` và `T-xx` (mối đe dọa) từ KT-12; `OPEN-09-xx` và `T-01..T-06` (biểu mẫu, dùng kèm tiền tố "KT-09 T-xx") từ KT-09. Khi viết `T-xx`, luôn ghi kèm nguồn (KT-09 hoặc KT-12). Nếu các tài liệu đó đổi ID, tài liệu này cần cập nhật. |
 | Không lặp lại | Câu hỏi học được (KT-08 §4); khung và biểu mẫu thử nghiệm thủ công (KT-09); tiêu chí kiểm chứng kỹ thuật/bảo mật V-01..V-08 (KT-12 §5). KT-10 chỉ thêm: điều kiện vào (gate), khung 4 tuần, quy tắc vận hành, kiểm soát áp lực/an toàn, đọc kết quả, kết thúc/dừng. |
 | Ngoài phạm vi | Chọn công nghệ/hosting/đồng bộ, thiết kế kiến trúc, code, AI Coach, nội dung chuyên môn tâm lý/y tế, chỉ số cụ thể, người dùng khác. |
 | Không dùng | Mã TU của English Teacher (cấm theo CEO 17:17). Dependency gate được mô tả bằng lời. |
@@ -121,7 +121,7 @@ Không ép đủ 7 bước hay ghi chép hằng ngày (Q-05). Định nghĩa "7 
 | R-05 | Dữ liệu thật vào repo công khai (repo hiện public, Readiness Report ghi private) | §5, §7; KT-12 O-06 |
 | R-06 | Chuyên gia thẩm định chưa xác định | G-SP-9; OQ-04 |
 | R-07 | Định nghĩa "7 bước" thiếu | OQ-03; không suy diễn |
-| R-08 | Phụ thuộc PR #3, #4, #5 chưa được merge/Verifier; ID tham chiếu có thể đổi | §0 |
+| R-08 | Phụ thuộc PR #3, #4, #5 (đã Verifier PASS và merge 14/12/2026); ID tham chiếu có thể đổi khi tài liệu được sửa | §0 |
 | R-09 | Kế hoạch bị đọc như cho phép bắt đầu hoặc bắt đầu code | Nhãn đầu tài liệu; §2 |
 | R-10 | Giai đoạn thủ công cho thấy giá trị thấp, nhưng kế hoạch ứng dụng vẫn bị tiếp tục theo quán tính | G-SP-2: quyết định rõ ràng của Founder; "dừng/sửa" là kết quả hợp lệ |
 

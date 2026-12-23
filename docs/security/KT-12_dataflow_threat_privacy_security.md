@@ -10,12 +10,12 @@ Nhãn: [APPROVED] = đã được CEO/Founder duyệt (ghi trong `docs/source/FO
 | Hạng mục | Nội dung |
 |---|---|
 | Phụ thuộc | KT-04 (`docs/privacy/KT-04_data_inventory_and_risks.md`, trên main): DI-01..DI-10 và PR-01..PR-07 |
-| Tham chiếu PR #3 @134ff57 (chưa merge) | `docs/prd/KT-06_PRD.md` §6 (F-01..F-08, [PROPOSED]) và §8 (các hướng lưu trữ/đồng bộ/backup/encryption/recovery cần so sánh); `docs/source/FOUNDER_DECISIONS.md` mục B..F |
+| Tham chiếu PR #3 @134ff57 (đã merge 14/12/2026) | `docs/prd/KT-06_PRD.md` §6 (F-01..F-08, [PROPOSED]) và §8 (các hướng lưu trữ/đồng bộ/backup/encryption/recovery cần so sánh); `docs/source/FOUNDER_DECISIONS.md` mục B..F |
 | Không lặp lại | KT-04 (inventory dạng UNKNOWN) và PRD §8 (bảng hướng cần đánh giá). Tài liệu này chỉ thêm: luồng dữ liệu, mô hình đe dọa, nguyên tắc privacy/security, tiêu chí kiểm chứng. Không chọn phương án nào ở PRD §8 |
 | Ngoài phạm vi | Code, chọn công nghệ/hosting/VPN, AI Coach (bị chặn bởi E-06), dữ liệu thật, nội dung chuyên môn tâm lý/y tế |
 | Không áp dụng | Khung công nghệ và mã TU của English Teacher |
 
-Chú ý: PR #3 chưa merge nên các ID C-xx, E-xx, B-xx, F-xx, OQ-xx, X-xx trích từ PR #3 @134ff57 (nhánh `claude/kt-05-a1-prd-prep`); cần xác nhận lại sau khi PR #3 merge. Quy ước: F-xx = tính năng PRD (F-01..F-08), OQ-xx = câu hỏi mở (liên quan tài liệu này: OQ-02, OQ-05, OQ-09). Nếu PR #3 đổi ID, tài liệu này cần cập nhật tham chiếu.
+Chú ý: khi soạn, PR #3 chưa merge nên các ID C-xx, E-xx, B-xx, F-xx, OQ-xx, X-xx trích từ PR #3 @134ff57 (nhánh `claude/kt-05-a1-prd-prep`); cần xác nhận lại sau khi PR #3 merge (đã merge 14/12/2026 đúng head 134ff57). Quy ước: F-xx = tính năng PRD (F-01..F-08), OQ-xx = câu hỏi mở (liên quan tài liệu này: OQ-02, OQ-05, OQ-09). Nếu tài liệu từ PR #3 đổi ID, tài liệu này cần cập nhật tham chiếu.
 
 ## 1. Ràng buộc đã duyệt dùng làm đầu vào [APPROVED]
 
