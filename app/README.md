@@ -23,6 +23,7 @@ Không có: AI Coach, nhắc nhở, điểm số, chuỗi ngày, tài khoản, �
 | V-02 xuất đủ | Đạt, đối chiếu từng mục |
 | V-03 khôi phục trên máy sạch | Đạt, cả tệp thường và tệp có mật khẩu |
 | V-04 xóa | Đạt trong kho của ứng dụng. Tệp sao lưu đã tải về phải tự xóa. Chưa kiểm dấu vết ở mức ổ đĩa |
+| Nhiều cửa sổ cùng lúc | Đạt: 3 cửa sổ lưu dồn dập, đặt mật khẩu giữa chừng, không mất mẩu nào và không còn chữ đọc được trong kho. Bản đầu tiên từng hỏng ở đây, đã sửa |
 | V-05 quên mật khẩu | Mất dữ liệu, không lấy lại được. Founder cần xác nhận chấp nhận |
 
 Trên 60 bộ ghi chép ngẫu nhiên không có quy luật nào, ứng dụng báo nhầm "Có lặp lại" ở khoảng 4 bộ.
