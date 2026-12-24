@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Từ hiểu mình đến kiến tạo</title>
+<meta name="claude:search" content="Thiết kế trải nghiệm để Founder đánh giá: làm thế nào Kiến Tạo giúp một người tạo ra thay đổi trong đời sống thay vì chỉ ghi và phân tích. Gồm chu trình tám bước không bắt buộc, vai trò AI Coach ở từng bước, cách đọc kết quả thử nghiệm và phác thảo sáu màn hình prototype với số liệu giả.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;1,500&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f19);--ink:light-dark(#14251f,#e7f0ea);--soft:light-dark(#e6f0ea,#173128);--line:light-dark(#bfd3c9,#2c4a3f);--leaf:#0f3d2e;--leaf2:#1d5a45;--go:light-dark(#b93c14,#ff9168);--hot:#ff7a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(34px,4.5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);max-width:26ch}h2{font-size:clamp(28px,3.8vw,40px);max-width:26ch}
+h3{font-size:18px;line-height:1.35;margin:30px 0 6px}p{margin:10px 0;max-width:68ch}li{margin:6px 0;max-width:68ch}ul,ol{padding-left:22px}a{color:inherit}
+.leaf{background:var(--leaf);color:#eef6f0}.soft{background:var(--soft)}
+.small{font-size:14px}.lead{font-size:19px;line-height:1.5}
+.scroll{overflow-x:auto;display:flex;gap:8px;margin-top:18px;padding-bottom:4px}.scroll a{flex:none;border:1px solid #ffffff66;border-radius:99px;padding:9px 16px;text-decoration:none;font-size:15px}
+#life{display:block;width:100%;height:250px;margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:16px 0 8px;font-size:15px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:600}td:first-child{font-weight:600}
+.leaf th,.leaf td{border-color:#ffffff33}
+.t{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:5px;padding:0 6px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 48px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:26px 0 0;border-radius:18px;overflow:hidden}
+.flow div{padding:20px 16px;background:var(--leaf2);border-right:1px solid #ffffff2e}.flow b{display:block;font:700 23px/1.15 Alegreya,Georgia,serif;margin-bottom:6px}.flow p{margin:0;font-size:14.5px;line-height:1.45}
+.coach{background:#ffffff1a;border-radius:18px;padding:16px;margin-top:8px;max-width:none}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:40px 30px;margin-top:30px}.g>div{max-width:340px;width:100%;margin-inline:auto}.g h3{margin:14px 0 2px}.g>div>p{font-size:15px;margin:2px 0}
+.ph{height:560px;border-radius:34px;border:8px solid #08110d;background:light-dark(#f7fbf8,#12271f);color:var(--ink);padding:24px 18px;overflow:hidden;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:10px}
+.ph p{margin:0}.ph .q{font:700 23px/1.15 Alegreya,Georgia,serif}.me{font:italic 500 19px/1.35 Alegreya,Georgia,serif}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}.row span:last-child{text-align:right;flex:none;max-width:55%}
+.bt{display:flex;gap:6px;margin-top:auto}.bt span{flex:1;border:1.5px solid currentColor;border-radius:99px;padding:8px 4px;text-align:center;font-size:13.5px;line-height:1.25;display:grid;place-items:center}.bt .on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--go)}.dots .f{background:var(--go)}
+.say{border-radius:16px;padding:10px 13px}.say.c{background:var(--soft);margin-right:22px}.say.u{background:var(--leaf);color:#fff;margin-left:34px}
+.bar{height:16px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
+.ask{counter-reset:a;list-style:none;padding:0;margin:20px 0 0}.ask li{border-top:1px solid #ffffff40;padding:18px 0;margin:0;max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 36px}.ask b{font-size:18px;line-height:1.4}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid #ffffff2e;padding:14px 16px}.ask li{grid-template-columns:1fr}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.leaf .stack tr{border-color:#ffffff33}.stack td{display:block;border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 36px;margin-top:22px}.four b{display:block;font:700 25px/1.15 Alegreya,Georgia,serif;margin-bottom:4px}.four p{margin:0}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:22px 0 6px}.chain div{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:14.5px;line-height:1.4;background:var(--bg)}.chain div:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:11px;height:11px;border:solid var(--go);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}.chain b{display:block}
+.q4{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}.q4 div{padding:18px;border:solid var(--line);border-width:0 1px 1px 0;font-size:15px;line-height:1.5}.q4 b{display:block;font:700 22px/1.2 Alegreya,Georgia,serif}.q4 .y{background:var(--leaf);color:#fff}
+.sent{font:italic 500 clamp(21px,2.6vw,27px)/1.4 Alegreya,Georgia,serif;max-width:38ch}
+.opt{border:1.5px solid var(--line);border-radius:13px;padding:8px 11px;font-size:14px;line-height:1.35}.opt.on{border-color:var(--go);border-width:2px}
+.src a{overflow-wrap:anywhere}
+@media(max-width:760px){.chain{grid-template-columns:1fr}.chain div:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%) rotate(135deg)}}
+@media(max-width:480px){.q4{grid-template-columns:1fr}}
+</style></head><body>
+<header class="band leaf"><div class="in">
+<h1>Kiến tạo là khi đời sống có thêm một điều vì chính mình đã chọn</h1>
+<p class="lead">Ghi nhận và phân tích chỉ cho ta một tấm gương. Muốn thành kiến tạo, điều vừa hiểu phải đi tiếp ba chặng: thành một lựa chọn, được thử trong đời thật, rồi trở thành cách của mình ở những chuyện khác.</p>
+<svg id="life" role="img" aria-label="Một năm của Lam. Ba tháng đầu Lam dời 10 trong 14 việc phải gửi cho người khác xem. Trong bốn tuần thử một cách mới, dời 3 trong 6. Phần còn lại của năm, dời 9 trong 36. Từ tháng 8, Lam dùng cùng cách đó cho chuyện khó nói trong nhà: từ tránh 6 trong 8 lần thành 2 trong 7 lần."></svg>
+<p class="small">Một năm của Lam, nhân vật giả, số liệu giả. Chấm đặc là né, chấm rỗng là làm. Dòng dưới mới là phần đáng giá nhất: Lam tự mang cách đó sang chuyện gia đình.</p>
+<p class="small">Bản để Founder đánh giá, 24/12/2026. Preparation workstream – not Pilot 2. Toàn bộ là <span class="t">PROPOSED</span>. Phần này nối tiếp hồ sơ “Hiểu lại Kiến Tạo”.</p>
+<nav class="scroll" aria-label="Các phần"><a href="#khac">1. Khác tấm gương</a><a href="#chutrinh">2. Chu trình</a><a href="#kho">3. Bốn chỗ khó</a><a href="#coach">4. Coach</a><a href="#thu">5. Prototype</a><a href="#duyet">6. Cần Founder</a></nav>
+</div></header>
+
+<section class="band" id="khac"><div class="in">
+<h2>1. Hiểu ra thôi chưa đủ để đổi</h2>
+<p>Một tổng hợp 47 thử nghiệm cho thấy khi ý định thay đổi khá mạnh, hành vi chỉ thay đổi ở mức nhỏ đến vừa <a href="#s1">[1]</a>. Nghiên cứu khác cũng tách riêng việc hay suy ngẫm với việc thật sự hiểu mình: người ta có thể ngẫm rất nhiều mà không sáng ra <a href="#s2">[2]</a>. Một ứng dụng dừng ở ghi và phân tích sẽ kẹt đúng chỗ này.</p>
+<p>Bốn điều sau biến tấm gương thành nơi kiến tạo:</p>
+<div class="four">
+<div><b>Có hướng</b><p>Bắt đầu từ điều mình muốn sống, không chỉ từ điều đang sai. Thiếu hướng, khuôn mẫu chỉ là một thông tin thú vị.</p></div>
+<div><b>Có quyền chọn</b><p>Với mỗi điều thấy ra, người dùng có thể <strong>bớt</strong>, <strong>thêm</strong>, <strong>giữ</strong> hoặc <strong>để yên</strong>. Để yên là một lựa chọn trọn vẹn.</p></div>
+<div><b>Có phép thử</b><p>Đoán trước, làm nhỏ, xem điều gì thật sự xảy ra. Không hứa với bản thân, chỉ thử.</p></div>
+<div><b>Có mang theo</b><p>Bài học viết thành cách của mình, rồi dùng được ở chỗ khác mà không cần ứng dụng nhắc.</p></div>
+</div>
+<h3>Cách kiểm tra đơn giản nhất</h3>
+<p>Sau một thời gian dùng, người dùng có chỉ ra được <strong>một điều đang có mặt trong đời sống vì chính mình đã chọn nó</strong> không? Nếu chỉ kể được “tôi hiểu mình hơn”, Kiến Tạo vẫn mới là tấm gương.</p>
+</div></section>
+
+<section class="band soft" id="chutrinh"><div class="in">
+<h2>2. Tám bước là bản đồ cho người thiết kế, không phải đường bắt người dùng đi</h2>
+<p>Người dùng không thấy số bước, không thấy “đã xong 3/8”, không có việc dang dở bị nhắc lại. Vào từ đâu cũng được:</p>
+<table class="stack"><thead><tr><th>Người dùng đến với</th><th>Vào ở đâu</th><th>Có thể dừng ở đâu</th></tr></thead><tbody><tr><td>“Sao mình cứ thế này mãi?”</td><td>Nhận diện, từ khuôn mẫu trong dữ liệu</td><td>Hiểu ra là đủ</td></tr><tr><td>“Tôi muốn có một bữa cơm gia đình mỗi tuần”</td><td>Muốn gì. Không cần có vấn đề nào</td><td>Thử một lần rồi thôi</td></tr><tr><td>“Tuần trước tôi đã bỏ cà phê”</td><td>Xem kết quả. Dữ liệu trước đó đã có sẵn</td><td>Giữ, không phân tích gì thêm</td></tr><tr><td>“Hôm nay cãi nhau, bực quá”</td><td>Hiểu, hoặc chỉ ghi lại</td><td>Ghi xong là xong</td></tr><tr><td>Không có câu hỏi nào</td><td>Chỉ ghi nhận đời sống</td><td>Không vào chu trình. Vẫn là dùng đúng cách</td></tr></tbody></table>
+<h3>Từng bước: ai làm gì, và thường gãy ở đâu</h3>
+<table class="stack"><thead><tr><th>Bước</th><th>Người dùng làm</th><th>Sản phẩm giúp</th><th>Coach giúp (khi được phép bật)</th><th>Hay gãy ở đâu</th></tr></thead><tbody><tr><td>1. Nhận diện</td><td>Thấy một điều cản trở, hoặc một điều đang tốt đáng nhân lên</td><td>Đưa ra tối đa một khuôn mẫu mỗi tuần, kèm bằng chứng</td><td>Mời người dùng <em>đoán trước</em> rồi mới cho xem dữ liệu</td><td>Chỉ săn lỗi. Người dùng thấy mình là một danh sách khuyết điểm</td></tr><tr><td>2. Hiểu</td><td>Nêu vài cách giải thích, tìm cách nào khớp nhất</td><td>Dựng chuỗi việc xảy ra; mở cả những lần khuôn mẫu <em>không</em> lặp lại</td><td>Thêm một cách giải thích người dùng chưa nghĩ tới; hỏi điều gì sẽ chứng tỏ mình sai</td><td>Vội tin lời giải thích đầu tiên, hoặc nghĩ mãi không dứt</td></tr><tr><td>3. Muốn gì</td><td>Nói điều mình thật sự muốn; chọn bớt, thêm, giữ hay để yên</td><td>Đặt điều muốn cạnh thời gian và tiền thực dùng</td><td>Hỏi: đây là điều bạn muốn hay điều bạn thấy mình phải muốn?</td><td>Mục tiêu vay mượn từ người khác</td></tr><tr><td>4. Chọn cách thử</td><td>Chọn một chỗ trong chuỗi để đổi, thật nhỏ, và đoán kết quả</td><td>Ghép thành một câu “khi… thì…”; chọn sẵn dữ liệu để so</td><td>Phản biện: có nhỏ hơn được không, đổi hoàn cảnh thay vì cố hơn được không</td><td>Quyết tâm lớn, không gắn với lúc nào, ở đâu</td></tr><tr><td>5. Làm trong đời sống</td><td>Sống bình thường, ghi như mọi khi</td><td>Nối mẩu ghi vào điều đang thử. Không thêm ô đánh dấu</td><td>Im lặng. Chỉ hỏi về vướng mắc khi người dùng mở ra</td><td>Một lần lỡ thành “thế là hỏng”</td></tr><tr><td>6. Xem kết quả</td><td>So điều đã đoán với điều xảy ra</td><td>Tách hai câu: có làm không, và có khác không. Nêu cả cái giá ở lĩnh vực khác</td><td>Nói rõ khi chưa đủ căn cứ, kể cả khi người dùng muốn nghe tin vui</td><td>Thấy khá hơn là tin ngay do mình đổi</td></tr><tr><td>7. Điều chỉnh</td><td>Giữ, sửa, bỏ, hoặc đổi cách hiểu</td><td>Giữ lại những gì đã thử, kể cả lần không ăn thua</td><td>Chỉ ra khi đang sửa cách làm mà chỗ sai là cách hiểu</td><td>Lặp lại cách cũ, cố gắng hơn</td></tr><tr><td>8. Thành của mình</td><td>Viết thành “cách của mình”; dùng ở chỗ khác</td><td>Khi có chuyện tương tự, để người dùng tự nhận ra trước</td><td>Hỏi: chuyện này giống chuyện nào trước đây? Nói ít dần</td><td>Đạt kết quả xong thì quên, lần sau lại bắt đầu từ đầu</td></tr></tbody></table>
+<p class="small">Liên hệ với Creator Loop: Event và Awareness ứng với bước 1; Understanding với bước 2; Choice với bước 3 và 4; Action với bước 5; Reflection với bước 6 và 7; Evolution với bước 8. Đây là cách ghép đề xuất. OQ-03 vẫn OPEN.</p>
+</div></section>
+
+<section class="band" id="kho"><div class="in">
+<h2>3. Bốn chỗ quyết định sản phẩm có giúp được thật hay không</h2>
+<h3>Hiểu nguyên nhân: so các cách giải thích, không đi tìm một đáp án</h3>
+<p>Dữ liệu không nói được “vì sao”. Nhưng nó giúp loại bớt cách giải thích không khớp. Lam tin rằng mình dời việc vì buổi tối mệt. Dữ liệu ba tháng, 31 việc đã định làm:</p>
+<table class="stack"><thead><tr><th>Cách giải thích</th><th>Nếu đúng thì phải thấy</th><th>Thực tế</th><th>Còn đứng vững?</th></tr></thead><tbody><tr><td>Vì mệt</td><td>Ngày mệt dời nhiều hơn hẳn</td><td>Ngày mệt: 7 trong 15. Ngày không mệt: 7 trong 16</td><td>Yếu đi</td></tr><tr><td>Vì ngại người khác xem</td><td>Việc phải gửi cho ai đó bị dời nhiều hơn</td><td>Việc phải gửi: 10 trong 14. Việc khác: 4 trong 17</td><td>Mạnh lên, cần thử</td></tr><tr><td>Vì chưa rõ bước đầu</td><td>Việc mơ hồ bị dời nhiều hơn</td><td>Chưa ghi đủ để biết</td><td>Để ngỏ</td></tr></tbody></table>
+<p>Khi nhìn vào chuyện khó, cách nhìn lại từ một khoảng cách giúp người ta suy xét mà ít bị cuốn vào dằn vặt <a href="#s3">[3]</a>. Vì vậy sản phẩm dựng sự việc thành một chuỗi để nhìn từ ngoài vào:</p>
+<div class="chain"><div><b>Hoàn cảnh</b>Nhận việc phải gửi cho người khác</div><div><b>Suy nghĩ</b>“Phải thật tốt mới gửi”</div><div><b>Trạng thái</b>Ngại, căng</div><div><b>Hành động</b>Mở điện thoại, dời sang mai</div><div><b>Kết quả</b>Sát hạn, càng ngại hơn</div></div>
+<p>Mỗi ô là một chỗ có thể đổi. Thấy được nhiều chỗ để chọn chính là lúc “tôi là người hay trì hoãn” trở thành “tôi có vài cách để thử”.</p>
+
+<h3>Chọn hành động: gắn vào một lúc cụ thể</h3>
+<p>Kế hoạch dạng “khi gặp tình huống này, tôi sẽ làm việc kia” giúp đạt mục tiêu ở mức vừa đến lớn trong tổng hợp 94 thử nghiệm <a href="#s4">[4]</a>. Lam viết một câu, không điền form:</p>
+<p class="sent">Khi nhận việc phải gửi cho ai, hôm sau mình gửi luôn một bản nháp còn xấu. Thử bốn tuần. Mình đoán sẽ dời ít đi.</p>
+<p>Mỗi lúc chỉ nên thử một điều, để biết điều gì có tác dụng. Đây là lời gợi ý, không phải giới hạn cứng.</p>
+
+<h3>Đọc kết quả: tách “có làm không” khỏi “có khác không”</h3>
+<p>Theo dõi tiến triển giúp đạt mục tiêu tốt hơn, theo tổng hợp 138 nghiên cứu. Nhưng theo dõi hành động thì chủ yếu hành động đổi, theo dõi kết quả thì chủ yếu kết quả đổi <a href="#s5">[5]</a>. Nên phải nhìn cả hai:</p>
+<div class="q4">
+<div class="y"><b>Có làm, có khác</b>Đáng giữ thêm. Chưa chắc là nhờ nó: người ta hay bắt đầu thử lúc tệ nhất, rồi mọi thứ tự khá lên. Vì thế phải so với quãng dài trước đó.</div>
+<div><b>Có làm, không khác</b>Cách hiểu có thể sai. Quay lại tìm lời giải thích khác. Đây là một phát hiện, không phải thất bại.</div>
+<div><b>Không làm, không khác</b>Cách thử chưa hợp với đời sống thật. Làm nhỏ lại hoặc đổi lúc khác. Không kết luận là thiếu ý chí.</div>
+<div><b>Không làm mà vẫn khác</b>Có điều khác đang tác động. Đáng tò mò hơn là đáng mừng.</div>
+</div>
+<p>Khi hình thành thói quen, lỡ một lần không ảnh hưởng đáng kể <a href="#s6">[6]</a>. Vì vậy không streak vừa đúng nguyên tắc E-03, vừa hợp với nghiên cứu.</p>
+
+<h3>Năng lực: khác với kết quả và thói quen</h3>
+<table class="stack"><thead><tr><th></th><th>Nghĩa là</th><th>Ví dụ ở Lam</th></tr></thead><tbody><tr><td>Kết quả</td><td>Lần này ổn</td><td>Hồ sơ tháng Tư gửi đúng hạn</td></tr><tr><td>Thói quen</td><td>Làm mà không phải nghĩ</td><td>Hay gửi bản nháp vào sáng hôm sau</td></tr><tr><td>Năng lực</td><td>Gặp chuyện mới vẫn tự tìm được cách</td><td>Nhận ra mình cũng đang né một chuyện với mẹ, và mở lời bằng “con chưa nghĩ xong”</td></tr></tbody></table>
+<p>Kiến Tạo không chấm điểm năng lực. Nó cho người dùng xem bốn dấu vết trong chính dữ liệu của họ: <strong>nhận ra sớm hơn</strong>, <strong>tự làm không cần nhắc</strong>, <strong>dùng được ở lĩnh vực khác</strong>, <strong>lệch rồi quay lại được</strong>. Người dùng tự kết luận.</p>
+</div></section>
+
+<section class="band leaf" id="coach"><div class="in">
+<h2>4. AI Coach: càng về sau càng nói ít</h2>
+<p>Coach phải giúp người dùng giỏi việc tự nhìn, nên thứ tự nói rất quan trọng. Lần đầu, Coach chỉ ra. Vài lần sau, Coach mời đoán trước. Sau nữa, Coach chờ người dùng tự nêu. Nếu người dùng đoán ngày càng sát dữ liệu, đó có thể là dấu hiệu tự nhận thức đang lớn.</p>
+<p>Vai trò trong bảng tám bước là <strong>thiết kế cho tương lai</strong>. Không phần nào được bật bằng AI thật trước khi qua E-06 và E-07. Mức cần thận trọng cũng khác nhau:</p>
+<table class="stack"><thead><tr><th>Việc của Coach</th><th>Trong prototype</th><th>Trước khi dùng AI thật</th></tr></thead><tbody><tr><td>Nhắc lại con số và bằng chứng</td><td>Tính thật từ dữ liệu giả</td><td>Kiểm tra độ đúng</td></tr><tr><td>Hỏi câu mở, mời đoán trước</td><td>Câu soạn sẵn</td><td>Chuyên gia xem câu hỏi</td></tr><tr><td>Thêm cách giải thích, gợi ý cách thử</td><td>Vài lựa chọn soạn sẵn, ghi rõ là ví dụ</td><td>Chuyên gia thẩm định nội dung</td></tr><tr><td>Phản biện niềm tin về bản thân</td><td>Một đoạn mẫu để Founder nghe giọng</td><td>Cần thẩm định kỹ nhất, có bài thử an toàn</td></tr><tr><td>Gặp dấu hiệu đáng lo về sức khỏe, tinh thần</td><td>Không có</td><td>UNKNOWN. Chuyên gia quyết định (OQ-04)</td></tr></tbody></table>
+<p><strong>Coach không bao giờ</strong> chọn thay, chấm điểm con người, gọi lần lỡ là thất bại, chẩn đoán, hay dùng một con số để gạt cảm xúc của người dùng (E-01, E-02, E-03).</p>
+</div></section>
+
+<section class="band soft" id="thu"><div class="in">
+<h2>5. Prototype: Founder tự chọn, và lựa chọn dẫn tới kết quả khác nhau</h2>
+<p>Founder đi qua một năm của Lam trong khoảng 15 phút, và phải tự đoán, tự chọn, tự kết luận. Phác thảo dưới đây chưa bấm được, số liệu giả.</p>
+<div class="g">
+<div><div class="ph"><p class="q">Có gì vừa xảy ra?</p><p class="me">Hứa gửi chị Hương bản hồ sơ trước thứ Sáu. Ngại quá, mai làm.</p><p class="small">Mình hiểu thế này, chạm để sửa:</p><div class="row"><span>Dự định</span><span>Làm hồ sơ</span></div><div class="row"><span>Gửi cho</span><span>Chị Hương</span></div><div class="row"><span>Hạn</span><span>Thứ Sáu</span></div><div class="row"><span>Trạng thái</span><span>Ngại</span></div><div class="bt"><span>Sửa</span><span class="on">Giữ lại</span></div></div><h3>Ghi nhận tự nhiên</h3><p>Tuần đầu. Founder ghi thử vài mẩu tự nghĩ ra, thuộc nhiều lĩnh vực.</p></div>
+<div><div class="ph"><p class="q">Ba tháng qua bạn định làm 31 việc, dời 14 việc</p><p>Trước khi xem, bạn đoán vì sao?</p><p class="opt on">Tối tôi hay mệt</p><p class="opt">Việc quá nhiều</p><p class="opt">Có loại việc tôi hay né</p><p class="opt">Tự viết…</p><p class="small">Đoán sai cũng không sao. Chỗ lệch thường là chỗ đáng xem nhất.</p><div class="bt"><span>Xem luôn</span><span class="on">So với dữ liệu</span></div></div><h3>Phân tích dữ liệu tích lũy</h3><p>Tháng thứ ba. Đoán trước rồi mới xem, để luyện cách tự nhìn.</p></div>
+<div><div class="ph"><p class="q">Việc phải gửi cho người khác xem bị dời nhiều hơn</p><p class="small">Việc phải gửi: 10 trong 14</p><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div><p class="small">Việc khác: 4 trong 17</p><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small">Còn mệt thì sao? Ngày mệt dời 7 trong 15, ngày không mệt 7 trong 16. Gần như nhau.</p><p class="small"><strong>Có lặp lại.</strong> Chưa biết vì sao.</p><p class="small"><u>Xem 4 lần không bị dời</u></p><div class="bt"><span class="on">Đúng với tôi</span><span>Không hẳn</span></div></div><h3>Khuôn mẫu có bằng chứng</h3><p>Dữ liệu làm yếu lời đoán ban đầu, và cho xem cả những lần ngược lại.</p></div>
+<div><div class="ph"><p class="q">Bạn muốn làm gì với điều này?</p><p class="opt on"><strong>Gửi bản nháp xấu</strong> ngay hôm sau</p><p class="opt"><strong>Để điện thoại</strong> ngoài phòng làm việc</p><p class="opt"><strong>Dành sáng Chủ nhật</strong> cho việc phải gửi</p><p class="opt"><strong>Tự nghĩ</strong> một cách khác</p><p class="opt"><strong>Để yên.</strong> Tôi hiểu là đủ</p><p class="small">Bạn đoán điều gì sẽ khác sau bốn tuần?</p><div class="bt"><span class="on">Thử điều này</span></div></div><h3>Chủ động chọn thay đổi</h3><p>Để yên nằm ngang hàng với các cách khác. Không có nút “đề xuất cho bạn”.</p></div>
+<div><div class="ph"><p class="q">Bốn tuần: gửi bản nháp xấu</p><p class="small"><strong>Có làm không?</strong> 4 trong 6 lần</p><p class="small"><strong>Có khác không?</strong></p><p class="small">Khi làm: dời 1 trong 4</p><div class="dots"><i class="f"></i><i></i><i></i><i></i></div><p class="small">Khi không làm: dời 2 trong 2</p><div class="dots"><i class="f"></i><i class="f"></i></div><p class="small">Ba tháng trước đó: dời 10 trong 14</p><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div><p class="small"><strong>Mới thoáng thấy.</strong> Còn ít lần quá, và có thể bạn chỉ làm khi việc dễ.</p><div class="bt"><span class="on">Giữ</span><span>Sửa</span><span>Bỏ</span></div></div><h3>Theo dõi kết quả thật</h3><p>Nói rõ điều chưa biết, kể cả khi kết quả trông đẹp.</p></div>
+<div><div class="ph"><p class="q">Một năm của Lam</p><p class="small">Có mặt vì mình đã chọn</p><p class="me">Gửi bản nháp sớm. Cơm với mẹ mỗi thứ Năm.</p><p class="small">Chọn để yên</p><p class="me">Phong vẫn trễ hạn. Không phải việc mình sửa.</p><p class="small">Đã thử rồi bỏ</p><p class="me">Viết mỗi sáng. Ba tuần, không khác gì.</p><p class="small">Cách của mình, viết tháng Năm, dùng lại tháng Tám với mẹ</p><p class="me">Đưa ra lúc còn dở thì nhẹ hơn.</p><div class="bt"><span class="on">Mình đang thành người thế nào?</span></div></div><h3>Nhìn lại sự phát triển</h3><p>Những điều do Lam tạo ra, thay cho bảng thống kê.</p></div>
+</div>
+<h3>Bốn lựa chọn, bốn diễn biến</h3>
+<table class="stack"><thead><tr><th>Founder chọn</th><th>Bốn tuần sau</th><th>Prototype muốn cho thấy</th></tr></thead><tbody><tr><td>Gửi bản nháp xấu</td><td>Có làm, có khác một chút</td><td>Tin tốt vẫn phải kiểm chứng</td></tr><tr><td>Để điện thoại ngoài phòng</td><td>Làm đều, việc vẫn bị dời, nhưng ngủ sớm hơn</td><td>Hiểu sai chỗ này, được lợi chỗ khác. Quay lại tìm lời giải thích</td></tr><tr><td>Dành sáng Chủ nhật</td><td>Chỉ làm được một trong bốn tuần</td><td>Cách thử chưa hợp, không phải người kém</td></tr><tr><td>Để yên</td><td>Đời sống tiếp tục như cũ, không ai trách</td><td>Hiểu mà chưa đổi vẫn là một lựa chọn</td></tr></tbody></table>
+<p>Khi Founder tự nghĩ một cách khác, prototype ghi lại nhưng <strong>không bịa kết quả</strong>, và nói thẳng rằng chỉ đời thật mới trả lời được. Đường thứ hai bắt đầu từ điều tốt: những ngày Lam vui thường có bữa cơm với mẹ, nên Lam chọn giữ mỗi thứ Năm.</p>
+<p>Đến tháng Tám, một mẩu ghi về chuyện khó nói với mẹ xuất hiện. Sản phẩm không chỉ ra điểm giống. Founder được hỏi: <em>chuyện này có làm bạn nhớ tới chuyện nào không?</em> Đây là khoảnh khắc quan trọng nhất của bản thử.</p>
+<h3>Bản thử đạt hay chưa</h3>
+<table class="stack"><thead><tr><th>Đạt khi</th><th>Chưa đạt khi</th></tr></thead><tbody><tr><td>Founder kể được Lam đã <em>tạo ra</em> điều gì, không chỉ Lam đã hiểu gì</td><td>Chỉ nhớ các con số</td></tr><tr><td>Founder tự nối chuyện tháng Tám với chuyện tháng Ba</td><td>Phải có Coach nói hộ</td></tr><tr><td>Ít nhất một lần dữ liệu làm Founder đổi ý</td><td>Mọi thứ đúng như đoán</td></tr><tr><td>Founder thấy được phép dừng hoặc để yên</td><td>Thấy bị dắt đi, hoặc thấy đang điền form</td></tr></tbody></table>
+<p><strong>Giới hạn:</strong> kết quả của Lam do bộ dữ liệu giả quy định. Bản thử chứng minh được trải nghiệm có rõ và có sức gợi hay không. Nó không chứng minh Kiến Tạo giúp người thật thay đổi. Điều đó chỉ Self-Pilot với dữ liệu thật mới trả lời, và cần Founder mở quyết định riêng (E-07, C-05).</p>
+</div></section>
+
+<section class="band leaf" id="duyet"><div class="in">
+<h2>6. Cần Founder đánh giá</h2>
+<p>Founder đã xác nhận hướng nghiên cứu cốt lõi. Kiến trúc và triển khai chưa được duyệt. Prototype mới chỉ bắt đầu khi Founder cho phép.</p>
+<ol class="ask">
+<li><b>1. Có cho làm prototype theo mục 5 không?</b><span>Trang độc lập, dữ liệu giả, lời Coach soạn sẵn, không lưu và không gửi gì đi.</span></li>
+<li><b>2. “Một điều có mặt vì mình đã chọn” có phải là thước đo đúng của kiến tạo?</b><span>Nếu Founder có cách nói khác, bản thử sẽ theo cách đó.</span></li>
+<li><b>3. “Để yên” có được coi là một lựa chọn ngang hàng?</b><span>Đề xuất: có, vì gắn với năng lực chấp nhận thực tại. Rủi ro: có thể thành cớ để né. Coach được hỏi lại một lần, không hỏi mãi.</span></li>
+<li><b>4. Creator Loop có nhận cách ghép ở mục 2 không?</b><span>Đề xuất: để OPEN cho tới khi Founder thử xong prototype.</span></li>
+</ol>
+<h3>Rủi ro cần theo dõi</h3>
+<ul><li><strong>Coi con người là thứ phải sửa.</strong> Vì vậy cơ hội và điều đang tốt có chỗ ngang với vấn đề.</li><li><strong>Phân tích thay cho sống.</strong> Vì vậy tối đa một khuôn mẫu mỗi tuần, và phần “làm” nằm ngoài ứng dụng.</li><li><strong>Dữ liệu về người khác.</strong> Lam ghi về mẹ, Phong, chị Hương. Cách bảo vệ họ còn OPEN.</li></ul>
+</div></section>
+
+<section class="band src"><div class="in">
+<h2>Nguồn nghiên cứu</h2>
+<p>Claude đọc phần tóm tắt và bản giới thiệu, chưa đọc toàn văn. Các con số là trung bình của nhiều người, không dự báo được cho một người. Theo Charter §6, chuyên gia cần xem lại trước khi phát hành bất kỳ nội dung nào dựa trên đây.</p>
+<ol>
+<li id="s1">Webb và Sheeran, 2006. Ý định và hành vi: ý định đổi d = 0,66, hành vi đổi d = 0,36. <a href="https://pubmed.ncbi.nlm.nih.gov/16536643/">pubmed.ncbi.nlm.nih.gov/16536643</a></li>
+<li id="s2">Grant, Franklin và Langford, 2002. Thang đo Self-Reflection và Insight. <a href="https://researchers.mq.edu.au/en/publications/the-self-reflection-and-insight-scale-a-new-measure-of-private-se/">researchers.mq.edu.au</a></li>
+<li id="s3">Kross, Ayduk và Mischel, 2005. When asking “why” does not hurt. <a href="https://pubmed.ncbi.nlm.nih.gov/16137257/">pubmed.ncbi.nlm.nih.gov/16137257</a></li>
+<li id="s4">Gollwitzer và Sheeran, 2006. Kế hoạch “khi… thì…”, 94 thử nghiệm, d = 0,65. <a href="https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes">socmot.uni-konstanz.de</a></li>
+<li id="s5">Harkin và cộng sự, 2016. Theo dõi tiến triển, 138 nghiên cứu, d = 0,40. <a href="https://eprints.whiterose.ac.uk/id/eprint/87431/">eprints.whiterose.ac.uk/87431</a>. Phần tách hành động và kết quả: <a href="https://www.apa.org/news/press/releases/2015/10/progress-goals">apa.org</a></li>
+<li id="s6">Lally và cộng sự, 2010. Hình thành thói quen trong đời thật. <a href="https://openresearch.surrey.ac.uk/esploro/outputs/99783513802346">openresearch.surrey.ac.uk</a></li>
+<li>Về lỗi thường gặp khi tự thử nghiệm trên mình: Daskalova và cộng sự, 2017. <a href="https://jeffhuang.com/papers/SelfExperiments_UbiComp17.pdf">jeffhuang.com</a></li>
+</ol>
+</div></section>
+<script>
+{const s=document.getElementById('life');const mix=(n,f,r)=>{const a=Array.from({length:n},(_,i)=>i<f);for(let i=n-1;i>0;i--){r=(r*16807)%2147483647;const j=r%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const A=[[0,12,14,10,11],[12,16,6,3,5],[16,52,36,9,7]],B=[[0,30,8,6,3],[30,52,7,2,9]];
+const draw=()=>{const w=s.clientWidth,X=k=>4+k/52*(w-8),m=w<560,R=m?2.7:6.5,f=m?13:15;let o='';
+const row=(G,y)=>G.forEach(([a,b,n,k,r])=>mix(n,k,r).forEach((d,i)=>{const x=X(a+(i+.5)*(b-a)/n);o+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="${G===B&&m?4:R}" fill="${d?'#ff7a4a':'none'}" stroke="${d?'#ff7a4a':'#a9d6bf'}" stroke-width="${m?1.3:2}"/>`}));
+const t=(x,y,c,a='start',b=400)=>o+=`<text x="${x}" y="${y}" text-anchor="${a}" fill="#eef6f0" font-size="${f}" font-weight="${b}">${c}</text>`;
+o+=`<rect x="${X(12)}" y="28" width="${X(16)-X(12)}" height="56" rx="8" fill="#ffffff1f"/>`;
+t(0,18,'Việc phải gửi cho người khác xem','start',600);row(A,56);
+t(0,106,m?'Dời 10/14':'Dời 10 trong 14');t(X(14),106,m?'Thử':'Bốn tuần thử','middle');t(w,106,m?'Dời 9/36':'Sau đó: dời 9 trong 36','end');
+t(0,154,'Chuyện khó nói trong nhà','start',600);o+=`<line x1="${X(30)}" x2="${X(30)}" y1="166" y2="212" stroke="#eef6f0" stroke-dasharray="3 4"/>`;row(B,188);
+t(0,234,m?'Né 6/8':'Né 6 trong 8');t(w,234,m?'Tự áp dụng: né 2/7':'Tự mang cách cũ sang: né 2 trong 7','end');s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+document.querySelectorAll('.stack').forEach(t=>{const hd=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(tr=>[...tr.cells].forEach((c,i)=>{if(hd[i])c.dataset.l=hd[i]}))})}
+</script></body></html>
