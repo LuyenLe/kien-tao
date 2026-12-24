@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Gộp ứng dụng thành một tệp HTML tự chứa, mở được bằng cách bấm đúp.
+python3 app/build.py RA.html [--demo]   --demo: chỉ có dữ liệu giả của Lam, không lưu gì."""
+import base64, re, sys, pathlib
+R = pathlib.Path(__file__).parent; demo = '--demo' in sys.argv; out = [a for a in sys.argv[1:] if a[0] != '-'][0]
+h = (R / 'index.html').read_text()
+css = re.sub(r'url\((fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((R / m[1]).read_bytes()).decode() + ')', (R / 'style.css').read_text())
+h = h.replace('<link rel="stylesheet" href="style.css">', '<style>' + css + '</style>')
+h = re.sub(r'<link rel="manifest"[^>]*>|<link rel="apple-touch-icon"[^>]*>', '', h)
+h = h.replace('href="icon.svg"', 'href="data:image/svg+xml;base64,' + base64.b64encode((R / 'icon.svg').read_bytes()).decode() + '"')
+h = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (R / m[1]).read_text().replace('</script', '<\\/script') + '</script>', h)
+if demo:
+    h = re.sub(r'<meta http-equiv[^>]*>\n', '', h).replace('<title>Kiến Tạo</title>', '<title>Kiến Tạo, xem thử</title>\n<meta name="claude:search" content="Bản xem thử của ứng dụng Kiến Tạo với một năm đời sống giả của nhân vật Lam. Ghi đời sống bằng câu tự nhiên, xem dòng đời theo ngày, tuần, tháng, năm, xem khuôn mẫu do ứng dụng tự tìm và ghi lại lựa chọn đổi hoặc giữ nguyên. Không lưu, không có AI.">').replace('<body>', '<body><script>window.KT_DEMO=1</script>')
+pathlib.Path(out).write_text(h); print(out, len(h) // 1024, 'KB')

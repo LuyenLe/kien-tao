@@ -1,6 +1,6 @@
 # Checkpoint Kiến Tạo
 
-**Trạng thái 24/12/2026: đã bàn giao bản thử `prototype-lam/`, dừng chờ Founder đánh giá.** Founder đồng ý có điều kiện cho bản thử độc lập, không phải cho kiến trúc, Creator Loop hay triển khai chính thức.
+**Trạng thái 25/12/2026:** CEO yêu cầu không dừng chờ duyệt, tự làm tới khi hoàn thành sản phẩm. Đã có ứng dụng dùng được cho riêng Founder tại `app/` [PROPOSED]: chạy trên máy, không mạng, không AI, không chi phí, chưa merge, chưa phát hành. Bản thử `docs/concept/prototype-lam/` giữ nguyên.
 
 **Điều kiện Founder đặt ra:** thước đo kiến tạo gồm cả hiểu điều mình muốn, thấy phần mình tác động được, chủ động chọn, và học từ kết quả không như dự kiến. "Để yên" ngang hàng với thay đổi; phân biệt giữ nguyên chủ động, chưa đủ thông tin và né tránh, không phán xét. Không mặc định lựa chọn chủ động luôn cho kết quả tốt. (Ghi nhận cho bản thử, chưa ghi vào FOUNDER_DECISIONS.)
 
@@ -13,8 +13,8 @@
 | `vision-reconciliation.html` | Nền [PROPOSED]: nguồn, đối chiếu, kiến trúc, dữ liệu đời sống |
 | `prototype/`, `visual-concept.html`, `creator-loop-concept.svg`, `FOUNDER_REVIEW.md` | Hướng cũ, đã dừng. Giữ để đối chiếu, không sửa, không dùng làm căn cứ |
 
-**Bước tiếp:** Founder dùng thử và trả lời sáu câu hỏi trong mục Đánh giá. Chưa làm gì thêm trước đó.
+**Còn chờ Founder:** nơi đặt ứng dụng để cài lên điện thoại; chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `app/README.md`.
 
 **Còn thiếu nguồn:** trao đổi gốc ngày 14/11 và 22/11/2026 không truy cập được.
 
-**Không làm:** sửa Charter, FOUNDER_DECISIONS, PRD, trang công khai; merge PR; code ứng dụng chính thức; bật AI Coach; dùng dữ liệu thật.
+**Không làm:** sửa Charter, FOUNDER_DECISIONS, PRD, trang công khai; merge PR; phát hành; bật AI Coach; đưa dữ liệu thật vào repo hay lên mạng.
