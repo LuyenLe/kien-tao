@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kiến Tạo, bản trải nghiệm</title>
+<meta name="claude:search" content="Prototype tương tác của Kiến Tạo: người xem nói một điều đang quan trọng, tự gỡ điều đã xảy ra khỏi điều mình thêm vào, đặt từng điều lên núi hoặc xuống đường, xem các ngả, chọn một bước rồi quay lại nhìn. Toàn màn hình là một phong cảnh có núi, sương, đường và lớp đất. Không lưu, không gửi dữ liệu.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<!-- Nguyên mẫu độc lập để Founder đánh giá, [PROPOSED]. Không phải mã ứng dụng chính thức.
+     Mọi thứ người dùng gõ chỉ nằm trong biến JS của trang: không storage, không cookie, không gọi mạng. -->
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage" class="v-home w-clear">
+  <div id="world" aria-hidden="false">
+    <svg id="mounts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 39) scale(1 .61)">
+      <path fill="var(--far)" d="M-5 100V72L8 50l9 13L30 38l13 22 10-15 14 24 12-31 13 29 6-9 9 20v28z"/>
+      <path fill="var(--mid)" d="M-5 104V84L14 60l12 20L43 48l17 34 12-17 16 22 9-12 9 16v18z"/>
+      <path fill="var(--near)" opacity=".5" d="M43 48l17 34-7 20-6-30zM72 65l16 22-10 10zM14 60l12 20-6 14z"/>
+    </g></svg>
+    <svg id="land" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--field)" d="M-5 101Q22 95 50 98.500T105 97V156H-5z"/>
+      <g fill="none" stroke="var(--way)" stroke-width="7" stroke-linecap="round"><path vector-effect="non-scaling-stroke" class="way go" d="M50 112C57 106 70 104 84 97.500"/></g>
+      <path fill="var(--e1)" d="M-5 152Q25 148 50 151T105 149V240H-5z"/>
+    </svg>
+    <div id="fog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="man" aria-hidden="true"><svg viewBox="0 0 30 60"><ellipse cx="16" cy="57" rx="13" ry="3" fill="#0003"/><circle cx="15" cy="9" r="6.5" fill="var(--body)"/><path d="M8 18q7-4 14 0l2 20h-4l-1 19h-4l-.5-16-.5 16h-4L9 38H6z" fill="var(--body)"/><path d="M8 18q3-2 7-2v22H6z" fill="var(--go)"/></svg></div>
+    <div id="zones"></div>
+    <div id="layers"></div>
+  </div>
+  <div id="sun" aria-hidden="true"></div><div id="clouds" aria-hidden="true"><i></i><i></i></div>
+  <svg id="rain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="wind" viewBox="-30 0 460 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M-20 60H180q28 0 28-20t-22-18M40 100H300q26 0 26 22t-22 18M-20 140H140"/></svg>
+  <main id="say" aria-live="polite"></main>
+  <button id="about" type="button">Về bản này</button>
+</div>
+<dialog id="dlg"><h2>Về bản này</h2>
+<p>Đây là nguyên mẫu để Founder trải nghiệm và đánh giá, chưa phải ứng dụng. Cách thể hiện, câu chữ và các câu hỏi đều là [PROPOSED]. Các chuyện mẫu là giả.</p>
+<p><b>Dữ liệu:</b> những gì bạn gõ chỉ nằm trong trang đang mở. Đóng hoặc tải lại trang là mất hết. Trang không lưu và không gửi đi đâu. Giai đoạn này chưa dùng dữ liệu thật (E-07), nên hãy thử bằng chuyện mẫu hoặc một chuyện giả định.</p>
+<p>Kiến Tạo không chẩn đoán, không đưa lời khuyên và không thay cho bác sĩ hay chuyên gia tâm lý.</p>
+<form method="dialog"><button class="btn main">Đóng</button></form></dialog>
+<script src="app.js"></script></body></html>
