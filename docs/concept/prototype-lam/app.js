@@ -265,5 +265,8 @@ document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]
 document.addEventListener('input', ev => { const m = ev.target.dataset.m; if (m) { const k = m.split('.'), v = ev.target.value; if (k[1]) S[k[0]][k[1]] = v; else S[m] = v; if (m === 'draft') { S.drop = []; $('#chips').innerHTML = chips(readLine(v)); } } });
 document.addEventListener('change', ev => { const k = ev.target.dataset.s; if (k) { S[k] = ev.target.value; draw(); } });
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; if ($('#strip')) strip(); } });
-draw();
+/* Nếu trang được cập nhật trong lúc đang mở, giữ lại chỗ người thử đang đứng. */
+const hot = window.claude?.hot, start = d => { if (d?.S) S = { ...fresh(), ...d.S }; draw(); };
+hot?.snapshot?.(() => ({ S }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
 }
