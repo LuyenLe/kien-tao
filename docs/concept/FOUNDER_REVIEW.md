@@ -1,5 +1,7 @@
 # Kiến Tạo: hồ sơ để Founder đánh giá
 
+> **ĐÃ DỪNG, 24/12/2026.** Founder xác định hướng trong tài liệu này lệch ý tưởng gốc. Không dùng làm căn cứ. Xem `vision-reconciliation.html`.
+
 > Preparation workstream – not Pilot 2 · 24/12/2026 · Toàn bộ nội dung là [PROPOSED], trừ các dòng dẫn mã đã duyệt. Tài liệu này không sửa Charter, FOUNDER_DECISIONS hay PRD.
 
 **Kết luận.** Sản phẩm đang được mô tả là một ứng dụng ghi chú an toàn, chưa phải Kiến Tạo. Ranh giới đã đúng; phần lõi thì trống. Đề xuất đổi lõi từ *ghi lại cuộc sống* sang *nhìn rõ một điều, rồi tự chọn bước tiếp*. Đã có prototype để thử ngay.

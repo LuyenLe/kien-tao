@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Hiểu lại Kiến Tạo</title>
+<meta name="claude:search" content="Hồ sơ để Founder duyệt cách hiểu lại sản phẩm Kiến Tạo: phục hồi nguồn, đối chiếu prototype cũ với tầm nhìn, kiến trúc trải nghiệm từ ghi nhận đời sống đến nhìn lại một năm, vai trò AI Coach, phác thảo sáu màn hình và đề xuất prototype mới. Trang đọc, có hình vẽ minh họa với số liệu giả.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;1,500&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f19);--ink:light-dark(#14251f,#e7f0ea);--soft:light-dark(#e6f0ea,#173128);--line:light-dark(#bfd3c9,#2c4a3f);--leaf:#0f3d2e;--leaf2:#1d5a45;--go:light-dark(#b93c14,#ff9168);--hot:#ff7a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(34px,4.5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);max-width:26ch}h2{font-size:clamp(28px,3.8vw,40px);max-width:26ch}
+h3{font-size:18px;line-height:1.35;margin:30px 0 6px}p{margin:10px 0;max-width:68ch}li{margin:6px 0;max-width:68ch}ul,ol{padding-left:22px}a{color:inherit}
+.leaf{background:var(--leaf);color:#eef6f0}.soft{background:var(--soft)}
+.small{font-size:14px}.lead{font-size:19px;line-height:1.5}
+.scroll{overflow-x:auto;display:flex;gap:8px;margin-top:18px;padding-bottom:4px}.scroll a{flex:none;border:1px solid #ffffff66;border-radius:99px;padding:9px 16px;text-decoration:none;font-size:15px}
+#life{display:block;width:100%;height:330px;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:16px 0 8px;font-size:15px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:600}td:first-child{font-weight:600}
+.leaf th,.leaf td{border-color:#ffffff33}
+.t{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:5px;padding:0 6px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 48px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:26px 0 0;border-radius:18px;overflow:hidden}
+.flow div{padding:20px 16px;background:var(--leaf2);border-right:1px solid #ffffff2e}.flow b{display:block;font:700 23px/1.15 Alegreya,Georgia,serif;margin-bottom:6px}.flow p{margin:0;font-size:14.5px;line-height:1.45}
+.coach{background:#ffffff1a;border-radius:18px;padding:16px;margin-top:8px;max-width:none}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:40px 30px;margin-top:30px}.g>div{max-width:340px;width:100%;margin-inline:auto}.g h3{margin:14px 0 2px}.g>div>p{font-size:15px;margin:2px 0}
+.ph{height:560px;border-radius:34px;border:8px solid #08110d;background:light-dark(#f7fbf8,#12271f);color:var(--ink);padding:24px 18px;overflow:hidden;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:10px}
+.ph p{margin:0}.ph .q{font:700 23px/1.15 Alegreya,Georgia,serif}.me{font:italic 500 19px/1.35 Alegreya,Georgia,serif}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}.row span:last-child{text-align:right;flex:none;max-width:55%}
+.bt{display:flex;gap:6px;margin-top:auto}.bt span{flex:1;border:1.5px solid currentColor;border-radius:99px;padding:8px 4px;text-align:center;font-size:13.5px;line-height:1.25;display:grid;place-items:center}.bt .on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--go)}.dots .f{background:var(--go)}
+.say{border-radius:16px;padding:10px 13px}.say.c{background:var(--soft);margin-right:22px}.say.u{background:var(--leaf);color:#fff;margin-left:34px}
+.bar{height:16px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
+.ask{counter-reset:a;list-style:none;padding:0;margin:20px 0 0}.ask li{border-top:1px solid #ffffff40;padding:18px 0;margin:0;max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 36px}.ask b{font-size:18px;line-height:1.4}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid #ffffff2e;padding:14px 16px}.ask li{grid-template-columns:1fr}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.leaf .stack tr{border-color:#ffffff33}.stack td{display:block;border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}}
+</style></head><body>
+
+<header class="band leaf"><div class="in">
+<h1>Kiến Tạo giúp một người hiểu chính đời sống của mình, rồi chủ động thay đổi</h1>
+<p class="lead">Prototype trước chỉ gỡ từng chuyện bất như ý. Đó là một phần rất nhỏ. Sản phẩm thật bắt đầu từ đời sống được ghi lại, và giá trị nằm ở những mối liên hệ chỉ thấy được khi nhìn nhiều tháng cùng lúc.</p>
+<svg id="life" role="img" aria-label="Minh họa một năm đời sống gồm bảy nhóm dữ liệu. Ba lần trong năm, ngủ ít, cáu gắt và mua sắm xuất hiện cùng tuần."></svg>
+<p class="small">Minh họa bằng số liệu giả. Nhìn từng dòng thì không thấy gì. Nhìn cả năm mới thấy ba lần ngủ ít, cáu gắt và mua sắm đi cùng nhau.</p>
+<p class="small">Bản để Founder duyệt, 24/12/2026. Preparation workstream – not Pilot 2. Mọi đề xuất ở đây là <span class="t">PROPOSED</span>. Charter, Founder Decisions, prototype cũ và trang công khai không bị sửa.</p>
+<nav class="scroll" aria-label="Các phần"><a href="#nguon">1. Nguồn</a><a href="#doichieu">2. Đối chiếu</a><a href="#kientruc">3. Kiến trúc</a><a href="#prototype">4. Prototype mới</a><a href="#duyet">5. Cần Founder duyệt</a></nav>
+</div></header>
+
+<section class="band" id="nguon"><div class="in">
+<h2>1. Ý tưởng gốc chưa từng được ghi vào repo</h2>
+<p>Tài liệu sớm nhất trong repo là ngày 06/12/2026. Trao đổi ngày 14/11 và 22/11 không có ở bất kỳ nơi nào Claude truy cập được. Vì vậy dữ liệu đời sống, vai trò AI Coach, năm lĩnh vực và việc nhìn lại một năm đều không có trong bộ tài liệu dự án. AI đã tự lấp chỗ trống đó hai lần: lần đầu thành ứng dụng ghi chú, lần sau thành công cụ gỡ một sự việc.</p>
+<table class="stack"><thead><tr><th>Nội dung</th><th>Ai xác lập</th><th>Trạng thái</th></tr></thead><tbody>
+<tr><td>Tầm nhìn, sứ mệnh, triết lý, ranh giới, khẩu hiệu</td><td>Founder, trong Charter</td><td>APPROVED (B-01)</td></tr>
+<tr><td>Tên sáu năng lực</td><td>Founder</td><td>APPROVED (mục A)</td></tr>
+<tr><td>Chỉ Founder dùng; dữ liệu ở máy mình; được xuất và xóa; không ép ghi, không streak; không chi phí định kỳ; AI Coach chờ chuyên gia</td><td>Founder, 06/12</td><td>APPROVED (B, C, E)</td></tr>
+<tr><td>Định nghĩa sản phẩm, bảy nhóm dữ liệu A–G, tám việc của AI Coach, năm lĩnh vực, nhìn lại một năm</td><td>Founder, chỉ thị 24/12</td><td>Founder đã nói rõ, chưa được ghi vào FOUNDER_DECISIONS</td></tr>
+<tr><td>Bảy bước Creator Loop</td><td>Từng được thảo luận</td><td>OPEN (OQ-03)</td></tr>
+<tr><td>Câu mô tả sáu năng lực</td><td>AI soạn, Founder đưa vào để xem xét</td><td>PROPOSED (A2)</td></tr>
+<tr><td>Tám tính năng F-01..F-08, phương án A/B/C, biểu mẫu 14 ngày</td><td>AI soạn</td><td>PROPOSED, cần viết lại</td></tr>
+<tr><td>“Nhìn rõ một điều”, mặc định không lưu, “ba điều quan trọng”, cất câu hỏi, hình ảnh núi và sương</td><td>Claude tự phát triển, 24/12</td><td>Rút lại, không còn là đề xuất</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band soft" id="doichieu"><div class="in">
+<h2>2. Prototype cũ mâu thuẫn với chính Charter</h2>
+<p>Charter §1 muốn người dùng chủ động, <em>“thay vì… chỉ phản ứng với những gì xảy ra”</em>. Prototype cũ lại chỉ bắt đầu khi có chuyện xảy ra. Charter §3 cần <em>“sự tiến bộ có thể quan sát”</em>, và C-04 cho quyền xuất, xóa dữ liệu. Cả hai đều vô nghĩa nếu sản phẩm không giữ lại gì.</p>
+<div class="two">
+<div><h3>Phần đúng, nên giữ</h3><ul><li>Tách điều đã xảy ra khỏi điều mình suy diễn.</li><li>Phân biệt điều trong và ngoài tầm kiểm soát.</li><li>So điều đã đoán với điều thật sự xảy ra.</li><li>Không phán xét, không gây áp lực khi vắng nhiều ngày.</li></ul><p>Bốn điều này trở thành cách soi sâu một sự kiện, tức một góc nhỏ của sản phẩm.</p></div>
+<div><h3>Phần bị thiếu</h3><ul><li>Ghi nhận thời gian, thói quen, sức khỏe, tiền, quan hệ, niềm vui và lòng biết ơn.</li><li>Dòng đời tích lũy qua nhiều tháng.</li><li>Nhận ra khuôn mẫu và mối liên hệ giữa các lĩnh vực.</li><li>AI Coach.</li><li>Theo dõi một thay đổi, và nhìn lại một năm.</li></ul></div>
+<div><h3>Phần bị hiểu sai</h3><ul><li>“Không phải nhật ký, habit tracker hay dashboard” bị hiểu thành “không ghi, không phân tích”. Ý đúng là: không <em>dừng lại</em> ở đó.</li><li>Câu hỏi kiểm tra “nếu chỉ mở khi có vấn đề thì có ích không” bị biến thành cách dùng mặc định.</li><li>“Không phụ thuộc AI” bị hiểu thành bỏ AI ra khỏi ý tưởng.</li></ul></div>
+<div><h3>Giả định Claude tự đặt ra</h3><ul><li>Dữ liệu đời sống chỉ là bối cảnh.</li><li>Không lưu là nguyên tắc sản phẩm.</li><li>Mở ít đi là dấu hiệu tốt. Dấu hiệu đúng hơn là hiểu mình sớm hơn và tự điều chỉnh được.</li><li>Một câu chuyện mẫu đủ chứng minh giá trị.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band leaf" id="kientruc"><div class="in">
+<h2>3. Kiến trúc: một dòng chảy, không phải bảy module</h2>
+<div class="flow">
+<div><b>Ghi nhận</b><p>Một câu, một chạm, một tấm ảnh. Ngay lúc đó hoặc bù sau.</p></div>
+<div><b>Dòng đời</b><p>Mọi thứ nằm trên cùng một trục thời gian, xem theo ngày đến năm.</p></div>
+<div><b>Nhận ra</b><p>Điều lặp lại, điều đi cùng nhau, điều đã đổi. Luôn mở được bằng chứng.</p></div>
+<div><b>Điều chỉnh</b><p>Tự chọn một điều để thử, rồi xem trước và sau có khác không.</p></div>
+<div><b>Nhìn lại</b><p>Tháng, giai đoạn, một năm. Mình đang trở thành người thế nào?</p></div>
+</div>
+<p class="coach"><strong>AI Coach đi suốt dòng chảy:</strong> tổng hợp, chỉ ra điều người dùng chưa thấy, hỏi lại, phản biện, rồi theo dõi kết quả. Kết luận cuối cùng luôn là của người dùng.</p>
+<p>Điều nhìn ra được sẽ làm cho lần ghi sau có chủ ý hơn, nên dòng chảy quay lại từ đầu. Bảy hướng trong chỉ thị đều nằm trong đó: “Dòng đời” là Personal Data Timeline, “Nhận ra” gồm Pattern Insights và Self-Discovery, “Điều chỉnh” là Personal Development.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Dữ liệu đời sống: ghi một lần, nhìn được theo ba chiều</h2>
+<p>Người dùng chỉ kể chuyện đã xảy ra. Hệ thống gợi ý phần còn lại, người dùng sửa nếu sai.</p>
+<table class="stack"><thead><tr><th>Chiều</th><th>Trả lời câu hỏi</th><th>Gồm</th></tr></thead><tbody>
+<tr><td>Nội dung</td><td>Chuyện gì đã xảy ra?</td><td>Bảy nhóm A–G của Founder</td></tr>
+<tr><td>Lĩnh vực</td><td>Ở phần nào của cuộc sống?</td><td>Tài chính, Công việc và dự án, Gia đình và quan hệ, Sức khỏe, Phát triển bản thân</td></tr>
+<tr><td>Năng lực</td><td>Mình đang lớn lên thế nào?</td><td>Sáu năng lực. Không bắt gắn nhãn, chỉ hiện ra khi nhìn lại</td></tr>
+</tbody></table>
+<h3>Bảy nhóm không cùng một loại, nên không ghi cùng một cách</h3>
+<table class="stack"><thead><tr><th>Loại dữ liệu</th><th>Ví dụ</th><th>Cách ghi nhẹ nhất</th></tr></thead><tbody>
+<tr><td>Việc diễn ra (A, E, F)</td><td>Họp 2 tiếng, chi 185.000 đ, cãi nhau, bữa cơm vui</td><td>Một câu có giờ, tiền, tên người</td></tr>
+<tr><td>Trạng thái (C, D)</td><td>Mệt, bực, ngủ 5 tiếng, đau lưng</td><td>Một chạm</td></tr>
+<tr><td>Suy nghĩ và lựa chọn (C, G)</td><td>“Mình nghĩ anh ấy coi thường mình”, “quyết định từ chối”</td><td>Viết hoặc nói, nối vào sự việc</td></tr>
+<tr><td>Hướng đi (A, G)</td><td>Mục tiêu, dự định chưa làm, điều đang thử đổi</td><td>Đặt một lần, dữ liệu sau tự nối vào</td></tr>
+<tr><td>Thói quen (B)</td><td>Lướt điện thoại sau 23 giờ</td><td>Phần lớn <em>hiện ra</em> từ các mẩu ghi. Người dùng cũng có thể tự nêu</td></tr>
+</tbody></table>
+<h3>Các mẩu ghi nối với nhau bằng bốn cách</h3>
+<ul><li><strong>Cùng lúc:</strong> hệ thống tự thấy theo thời gian.</li><li><strong>Dẫn tới:</strong> người dùng tự nối, ví dụ quyết định với kết quả.</li><li><strong>Lặp lại:</strong> cùng người, cùng nơi, cùng kiểu phản ứng.</li><li><strong>Thuộc về:</strong> một mục tiêu, một thay đổi, một giai đoạn sống.</li></ul>
+<p><strong>Giữ cho nhẹ:</strong> không ô nào bắt buộc. Có thể ghi bù. Hệ thống phân biệt “không có” với “không ghi”, và để trống là để trống. Mỗi loại dữ liệu phải giúp trả lời ít nhất một câu hỏi về bản thân, nếu không thì không thu thập (Charter §5).</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Nhận ra: dữ liệu trả lời được gì cho tám câu “vì sao”</h2>
+<p>Hệ thống chỉ thấy điều gì <em>đi cùng</em> điều gì. “Vì sao” là phần người dùng kiểm chứng, bằng cách nhìn bằng chứng và thử đổi một điều.</p>
+<table class="stack"><thead><tr><th>Câu hỏi của Founder</th><th>Cần dữ liệu</th><th>Hệ thống có thể chỉ ra</th></tr></thead><tbody>
+<tr><td>Thiếu ngủ và cáu gắt</td><td>Giấc ngủ, cảm xúc</td><td>Tỷ lệ ngày cáu sau đêm ngủ ít, so với các ngày khác</td></tr>
+<tr><td>Căng thẳng và mua sắm</td><td>Cảm xúc, chi tiêu, hoàn cảnh chi</td><td>Khoản chi nào rơi vào ngày căng, mua gì, lúc nào</td></tr>
+<tr><td>Trì hoãn việc quan trọng</td><td>Dự định, việc đã làm, năng lượng</td><td>Loại việc nào hay bị dời, lúc đó đã làm gì thay vào</td></tr>
+<tr><td>Phản ứng tiêu cực trong quan hệ</td><td>Sự việc, người, suy nghĩ, phản ứng</td><td>Kiểu tình huống lặp lại và câu mình hay tự nói lúc đó</td></tr>
+<tr><td>Thu nhập tăng, tài chính không khá hơn</td><td>Thu, chi, lý do chi</td><td>Khoản nào tăng theo thu nhập, từ tháng nào</td></tr>
+<tr><td>Đặt mục tiêu nhưng không duy trì</td><td>Mục tiêu, thời gian thực dùng</td><td>Thường dừng ở tuần thứ mấy, ngay trước đó có gì</td></tr>
+<tr><td>Điều giúp mình khỏe, vui, phát triển</td><td>Ngày tốt và mọi thứ quanh nó</td><td>Điều hay có mặt trong những ngày tốt</td></tr>
+<tr><td>Khuôn mẫu đang cản trở</td><td>Tất cả các nhóm</td><td>Mẫu lặp lại ở từ hai lĩnh vực trở lên</td></tr>
+</tbody></table>
+<h3>Mỗi nhận định đều nói rõ mình chắc đến đâu</h3>
+<table class="stack"><thead><tr><th>Mức</th><th>Nghĩa là</th><th>Người dùng làm được gì</th></tr></thead><tbody>
+<tr><td>Mới thoáng thấy</td><td>Vài lần, có thể là trùng hợp</td><td>Để đó, theo dõi thêm</td></tr>
+<tr><td>Có lặp lại</td><td>Đủ số lần và có ngày khác để so</td><td>Mở từng lần, kể cả những lần không đúng</td></tr>
+<tr><td>Đúng với tôi</td><td>Người dùng xem bằng chứng và xác nhận</td><td>Viết lại bằng lời của mình</td></tr>
+<tr><td>Đã thử đổi</td><td>Đổi một điều, điều kia đổi theo</td><td>Giữ, sửa hoặc bỏ. Vẫn chưa phải bằng chứng tuyệt đối</td></tr>
+</tbody></table>
+<p>Ba cái bẫy phải tránh: người ta hay ghi vào ngày xấu nên dữ liệu bị lệch; so quá nhiều cặp thì luôn có cặp trùng ngẫu nhiên; và không được nói “bạn chỉ thiếu ngủ thôi” để gạt đi một vấn đề có thật (E-02). Số lần tối thiểu cho từng mức còn <span class="t">OPEN</span>.</p>
+<h3>Càng nhìn dài, câu hỏi càng lớn</h3>
+<table class="stack"><thead><tr><th>Khoảng</th><th>Câu hỏi</th><th>Hiện gì</th></tr></thead><tbody>
+<tr><td>Ngày</td><td>Hôm nay đã sống thế nào?</td><td>Dòng đời trong ngày. Không kết luận</td></tr>
+<tr><td>Tuần</td><td>Tuần này khác gì?</td><td>Thời gian, tiền, năng lượng đã đi đâu, so với điều mình muốn</td></tr>
+<tr><td>Tháng</td><td>Điều gì đang lặp lại?</td><td>Một hoặc hai khuôn mẫu đáng xem nhất, không liệt kê hết</td></tr>
+<tr><td>Giai đoạn</td><td>Trước và sau có gì khác?</td><td>So hai quãng do người dùng đặt tên, như “từ khi đổi việc”</td></tr>
+<tr><td>Năm</td><td>Mình đang trở thành người thế nào?</td><td>Lời mình viết đầu năm đặt cạnh cuối năm; điều đã khá hơn, sai lầm còn lặp lại, mục tiêu cần sửa, ở cả năm lĩnh vực</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>AI Coach: quan trọng trong ý tưởng, chưa được bật lúc này</h2>
+<div class="two"><div><h3>Coach phải như thế nào</h3><ul><li>Chủ động nêu điều đáng chú ý, không chỉ chờ được hỏi.</li><li>Nói kèm bằng chứng và mức chắc chắn.</li><li>Phản biện khi lời nói và dữ liệu không khớp.</li><li>Không tâng bốc, không phán xét, không chẩn đoán.</li><li>Hỏi trước, gợi ý sau. Dần dần để người dùng tự nhận ra trước khi Coach nói.</li></ul></div>
+<div><h3>Vì sao chưa bật được</h3><ul><li>E-06 cần chuyên gia thẩm định trước. E-07 cấm bật ở giai đoạn này.</li><li>AI mạnh thường chạy trên cloud. Nghĩa là dữ liệu rời khỏi máy (đụng C-02) và phát sinh chi phí (cần duyệt theo C-08).</li><li>AI chạy ngay trên máy thì riêng tư, nhưng chất lượng tiếng Việt và sức máy hiện <span class="t">UNKNOWN</span>.</li></ul></div></div>
+<table class="stack"><thead><tr><th>Cách làm Coach</th><th>Làm tốt</th><th>Đánh đổi</th></tr></thead><tbody>
+<tr><td>1. Phép đếm và câu soạn sẵn, trên máy</td><td>Tổng hợp, tìm điều lặp lại, theo dõi trước và sau</td><td>Phản biện và hiểu lời kể rất hạn chế. Riêng tư, không tốn phí</td></tr>
+<tr><td>2. AI nhỏ chạy trên máy</td><td>Đọc được lời kể, hỏi lại tự nhiên hơn</td><td>Chất lượng chưa kiểm chứng. Riêng tư</td></tr>
+<tr><td>3. AI trên cloud, chỉ gửi khi bấm và xem trước nội dung gửi</td><td>Phản biện và tổng hợp tốt nhất</td><td>Dữ liệu rời máy, có phí, cần Founder mở quyết định riêng</td></tr>
+</tbody></table>
+<p><strong>Đề xuất:</strong> prototype dùng lời Coach soạn sẵn trên dữ liệu giả, ghi rõ không phải AI thật, để Founder đánh giá <em>vai trò và giọng nói</em> trước. Chọn cách 1, 2 hay 3 là quyết định sau.</p>
+<h2 style="margin-top:56px">Sáu năng lực lớn lên ở đâu</h2>
+<p>Không chấm điểm năng lực. Khi nhìn lại, sản phẩm chỉ đưa ra ví dụ thật từ đời sống để người dùng tự đánh giá.</p>
+<table class="stack"><thead><tr><th>Năng lực</th><th>Được luyện khi</th><th>Dấu hiệu sau một năm</th></tr></thead><tbody>
+<tr><td>Tự nhận thức</td><td>Gọi tên trạng thái, xác nhận một khuôn mẫu</td><td>Tự nêu ra khuôn mẫu trước khi hệ thống chỉ</td></tr>
+<tr><td>Chấp nhận thực tại</td><td>Nhìn dữ liệu của mình như nó vốn có; tách sự việc với suy diễn</td><td>Bớt chống lại điều không đổi được</td></tr>
+<tr><td>Tự điều chỉnh</td><td>Thấy tín hiệu sớm và đổi cách làm</td><td>Hồi lại nhanh hơn sau chuyện khó</td></tr>
+<tr><td>Chịu trách nhiệm với lựa chọn trong phạm vi kiểm soát</td><td>Nối quyết định với kết quả; chọn phần của mình</td><td>Lời kể có nhiều “mình đã chọn” hơn</td></tr>
+<tr><td>Học hỏi và phát triển bản thân liên tục</td><td>Thử đổi, rồi giữ, sửa hoặc bỏ</td><td>Sai lầm cũ thưa dần, bài học được dùng lại</td></tr>
+<tr><td>Kiến tạo cuộc sống có chủ đích</td><td>Đặt điều mình muốn cạnh thời gian và tiền thực dùng</td><td>Khoảng cách giữa muốn và sống hẹp lại</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band soft" id="prototype"><div class="in">
+<h2>4. Prototype mới: một năm đời sống, không phải một câu chuyện</h2>
+<p>Founder bước vào đời sống của Lam, một nhân vật giả, và tự ghi thêm được. Có thể nhảy tới tuần đầu, tháng thứ ba, tháng thứ sáu và một năm, để cảm nhận sản phẩm biết rất ít lúc đầu và hữu ích dần lên. Sáu hình dưới là phác thảo, chưa bấm được, số liệu giả.</p>
+<div class="g">
+<div><div class="ph"><p class="q">Có gì vừa xảy ra?</p><p class="me">Họp tới 8 rưỡi tối, mệt. Cãi nhau với Phong chuyện hạn nộp. Về đặt gà rán 185k.</p><p class="small">Mình hiểu thế này, chạm để sửa:</p><div class="row"><span>Việc</span><span>Họp, xong lúc 20:30</span></div><div class="row"><span>Trạng thái</span><span>Mệt</span></div><div class="row"><span>Người</span><span>Phong, bất đồng</span></div><div class="row"><span>Tiền</span><span>185.000 đ, ăn uống</span></div><div class="bt"><span>Nói</span><span>Ảnh</span><span class="on">Giữ lại</span></div></div><h3>Ghi nhận</h3><p>Một câu, bốn loại dữ liệu. Không phải điền bốn form.</p></div>
+<div><div class="ph"><p class="q">Thứ Tư</p><div class="row"><span>Ngủ</span><span>5 tiếng 10</span></div><div class="row"><span>08:00 Viết hồ sơ dự án</span><span>dự định, chưa làm</span></div><div class="row"><span>12:15 Ăn trưa với mẹ</span><span>vui</span></div><div class="row"><span>18:00 Họp</span><span>2 tiếng 30</span></div><div class="row"><span>20:30 Cãi nhau với Phong</span><span>bực, mệt</span></div><div class="row"><span>21:20 Gà rán</span><span>185.000 đ</span></div><div class="row"><span>Sau đó</span><span>không ghi</span></div><div class="bt"><span class="on">Ngày</span><span>Tuần</span><span>Tháng</span><span>Năm</span></div></div><h3>Dòng đời</h3><p>Tiền, giấc ngủ, công việc và con người nằm cạnh nhau. Lọc theo lĩnh vực hoặc theo người.</p></div>
+<div><div class="ph"><p class="q">Sau đêm ngủ dưới 6 tiếng, bạn hay ghi “cáu”</p><p>9 trong 14 ngày</p><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></div><p>Những ngày khác: 11 trong 52 ngày</p><div class="bar"><i style="width:21%"></i></div><p class="small"><strong>Có lặp lại.</strong> 24 ngày không đủ dữ liệu nên không tính. Đi cùng nhau, chưa chắc cái này gây ra cái kia.</p><p class="small"><u>Xem 5 ngày không đúng</u></p><div class="bt"><span class="on">Đúng với tôi</span><span>Không hẳn</span><span>Để xem thêm</span></div></div><h3>Nhận ra</h3><p>Nói rõ số lần, ngày để so, và cả những lần ngược lại.</p></div>
+<div><div class="ph"><p class="say c">Ba tuần nay bạn ghi bốn lần “không có thời gian” viết hồ sơ. Cũng ba tuần đó có chín tối bạn xem điện thoại hơn một tiếng. Hai điều này khớp nhau không?</p><p class="say u">Tối tôi mệt rồi, không viết nổi.</p><p class="say c">Có thể đúng vậy. Nhưng bốn trong chín tối đó bạn ghi là còn sức. Có điều gì khác ở việc này khiến bạn né không?</p><p class="say u">Chắc tôi sợ nó bị chê.</p><p class="small">Lời soạn sẵn cho bản thử, không phải AI thật.</p><div class="bt"><span>Tôi không đồng ý</span><span class="on">Ghi điều này lại</span></div></div><h3>Coach</h3><p>Phản biện bằng chính lời người dùng đã ghi. Không khen, không trách.</p></div>
+<div><div class="ph"><p class="q">Để điện thoại ngoài phòng từ 23 giờ</p><p>Bốn tuần trước và bốn tuần sau</p><p class="small">Đêm ngủ dưới 6 tiếng</p><div class="bar"><i style="width:42%"></i></div><p class="small">Trước: 10 trong 24 đêm có ghi</p><div class="bar"><i style="width:18%"></i></div><p class="small">Sau: 4 trong 22 đêm có ghi</p><p class="small">Ngày ghi “cáu”: 8 trong 24, rồi 5 trong 22. Chênh ít, chưa nói được gì.</p><div class="bt"><span class="on">Giữ</span><span>Sửa</span><span>Bỏ</span></div></div><h3>Điều chỉnh</h3><p>Dùng dữ liệu vốn đã ghi để xem thay đổi, không thêm ô phải đánh dấu. Được phép không có kết quả.</p></div>
+<div><div class="ph"><p class="q">Một năm của Lam</p><p class="small">Tháng Một, Lam viết:</p><p class="me">Ai trễ hạn là không tôn trọng mình.</p><p class="small">Tháng Mười Hai, Lam viết:</p><p class="me">Mình hay sợ bị coi thường, nên nổi nóng trước khi hỏi.</p><div class="row"><span>Đã khá hơn</span><span>Ngủ đều, ít cãi nhau</span></div><div class="row"><span>Vẫn lặp lại</span><span>Né việc sợ bị chê</span></div><div class="row"><span>Cần sửa</span><span>Mục tiêu tiết kiệm</span></div><div class="bt"><span class="on">Xem năm lĩnh vực</span></div></div><h3>Nhìn lại</h3><p>Thấy con người thay đổi, không chỉ thấy biểu đồ.</p></div>
+</div>
+<h3>Prototype đạt khi Founder tự làm được những việc này</h3>
+<table class="stack"><thead><tr><th>Phải chứng minh</th><th>Founder thử</th><th>Không đạt nếu</th></tr></thead><tbody>
+<tr><td>Ghi nhận đời sống thật</td><td>Ghi mười mẩu thuộc cả bảy nhóm, xem chúng hiện trên dòng đời</td><td>Cảm giác đang điền form</td></tr>
+<tr><td>Hiểu mình qua dữ liệu tích lũy</td><td>Tìm ra ít nhất một điều về Lam mà đọc từng ngày không thấy; mở bằng chứng; bác bỏ một nhận định sai</td><td>Chỉ thấy biểu đồ, hoặc số liệu là chữ viết cứng</td></tr>
+<tr><td>Điều chỉnh và thấy sự phát triển</td><td>Chọn một thay đổi, nhảy tới bốn tuần sau, rồi xem lại cả năm</td><td>Chỉ là một câu chuyện có kết đẹp</td></tr>
+</tbody></table>
+<p>Các con số sẽ được tính thật từ bộ dữ liệu giả. Trong đó có cài sẵn một trùng hợp ngẫu nhiên, để thử xem sản phẩm có trung thực không. Điều Founder gõ vào chỉ nằm trong bộ nhớ và mất khi đóng trang, vì E-07 chưa cho dùng dữ liệu thật.</p>
+</div></section>
+
+<section class="band leaf" id="duyet"><div class="in">
+<h2>5. Cần Founder duyệt trước khi làm tiếp</h2>
+<p>Prototype mới chỉ bắt đầu khi câu 1 được duyệt. Câu 2 và 4 chỉ nói về bản thử. Câu 3 và 5 có thể trả lời sau, và vẫn là OPEN cho tới lúc đó.</p>
+<ol class="ask">
+<li><b>1. Cách hiểu này đã đúng ý gốc chưa?</b><span>Ghi nhận đời sống, nhận ra khuôn mẫu, điều chỉnh, nhìn lại dài hạn; Coach đi suốt; sáu năng lực là đích đến.</span></li>
+<li><b>2. Coach trong bản thử dùng lời soạn sẵn?</b><span>Đề xuất: đồng ý. AI thật vẫn khóa theo E-06, E-07.</span></li>
+<li><b>3. Khi nào Founder được ghi đời sống thật của mình?</b><span>Đề xuất: sau khi duyệt bản thử, mở một quyết định riêng cho việc lưu trên máy Founder. Cần kiểm chứng sao lưu và mã hóa trước (C-05). Đến lúc đó mới biết sản phẩm có giá trị thật.</span></li>
+<li><b>4. Ghi bằng giọng nói và hình ảnh?</b><span>Đề xuất: bản thử chỉ minh họa. Bộ nhận giọng nói của trình duyệt có thể gửi âm thanh lên cloud, đụng C-02, nên phải kiểm tra trước.</span></li>
+<li><b>5. Ghi tầm nhìn 24/12 vào Founder Decisions?</b><span>Đề xuất: ghi định nghĩa sản phẩm, bảy nhóm dữ liệu, vai trò Coach và năm lĩnh vực, để không AI nào hiểu lệch lần nữa. Claude chỉ soạn khi Founder yêu cầu.</span></li>
+</ol>
+<h3>Những điểm Claude còn chưa rõ</h3>
+<ul><li>Trao đổi 14/11 và 22/11 có điều gì khác hoặc sâu hơn chỉ thị hôm nay không?</li><li>Thói quen “tốt” hay “chưa tốt” do ai định? Claude hiểu là do người dùng, dựa trên điều họ muốn.</li><li>Khi Coach thấy dấu hiệu đáng lo về sức khỏe hoặc tinh thần thì làm gì? Phần này cần chuyên gia (OQ-04), Claude không tự soạn.</li><li>Tên năng lực 4, 5 và 6 trong chỉ thị hơi khác bản đã duyệt. Trang này dùng tên đã duyệt. OQ-07 vẫn OPEN.</li></ul>
+</div></section>
+<script>
+{const s=document.getElementById('life'),names=['Hoạt động','Thói quen','Cảm xúc','Sức khỏe, ngủ','Tài chính','Quan hệ','Nhận thức'];
+const draw=()=>{const w=s.clientWidth,h=330,L=w<560?104:140,n=w<560?26:52,step=(w-L-10)/n,rh=38,y=i=>26+i*rh;let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+const hit=[.2,.52,.84].map(f=>Math.round(f*n));let o='';
+names.forEach((t,i)=>{o+=`<text x="0" y="${y(i)+5}" fill="#eef6f0" font-size="${w<560?13:15}">${t}</text><line x1="${L}" x2="${w-6}" y1="${y(i)}" y2="${y(i)}" stroke="#ffffff22"/>`;for(let k=0;k<n;k++){const a=rnd(),b=rnd();if(hit.includes(k)&&[2,3,4].includes(i))continue;if(a<.24)continue;o+=`<circle cx="${L+step*(k+.5)}" cy="${y(i)}" r="${(1.6+b*3).toFixed(1)}" fill="#8fc3a8" opacity="${(.45+b*.5).toFixed(2)}"/>`}});
+hit.forEach(k=>{const x=L+step*(k+.5);o+=`<path d="M${x} ${y(2)}V${y(4)}" stroke="#ff7a4a" stroke-width="3"/>`;[2,3,4].forEach(i=>o+=`<circle cx="${x}" cy="${y(i)}" r="8" fill="#ff7a4a"/>`)});
+o+=`<text x="${L}" y="${y(7)+4}" fill="#eef6f0" font-size="13">Đầu năm</text><text x="${w-6}" y="${y(7)+4}" text-anchor="end" fill="#eef6f0" font-size="13">Cuối năm</text>`;s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+document.querySelectorAll('.stack').forEach(t=>{const hd=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hd[i]))})}
+</script></body></html>

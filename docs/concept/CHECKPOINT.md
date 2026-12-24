@@ -1,12 +1,14 @@
-# Checkpoint chu kỳ tự chủ (đến 07:00 25/12/2026, giờ Việt Nam)
+# Checkpoint Kiến Tạo
 
-| Chu kỳ | Việc đã xong | Kiểm tra |
-|---|---|---|
-| 0 (24/12, 21:00) | Rà soát định hướng, concept, prototype v1, concept hình ảnh, hồ sơ duyệt | Đi hết hành trình trên 4 cỡ màn hình, sáng và tối; 0 lỗi, 0 yêu cầu mạng, 0 lưu trữ |
+**Trạng thái 24/12/2026: dừng ở cổng Founder Review.** Chưa được làm prototype mới cho tới khi Founder duyệt cách hiểu sản phẩm (câu 1, mục 5 của `vision-reconciliation.html`).
 
-**Việc còn mở, theo giá trị:**
-1. Thử prototype với câu tự nhập dài, ngắn, không dấu câu; bàn phím và trình đọc màn hình.
-2. Đọc lại toàn bộ câu chữ: bỏ chỗ còn giống form hoặc giống lời khuyên.
-3. Hỏi Founder phản hồi đầu tiên về prototype trước khi mở rộng thêm.
+| Tệp | Vai trò |
+|---|---|
+| `vision-reconciliation.html` | Bản hiện hành [PROPOSED]: nguồn, đối chiếu, kiến trúc, đề xuất prototype, câu hỏi |
+| `prototype/`, `visual-concept.html`, `creator-loop-concept.svg`, `FOUNDER_REVIEW.md` | Hướng cũ, đã dừng. Giữ để đối chiếu, không sửa, không dùng làm căn cứ |
 
-**Không làm:** sửa Charter, FOUNDER_DECISIONS, PRD, KT-12; merge PR; code ứng dụng chính thức; lưu hoặc gửi dữ liệu.
+**Khi được duyệt:** làm prototype "một năm đời sống của Lam" theo mục 4, với dữ liệu giả và lời Coach soạn sẵn.
+
+**Còn thiếu nguồn:** trao đổi gốc ngày 14/11 và 22/11/2026 không truy cập được.
+
+**Không làm:** sửa Charter, FOUNDER_DECISIONS, PRD, trang công khai; merge PR; code ứng dụng chính thức; bật AI Coach; dùng dữ liệu thật.
