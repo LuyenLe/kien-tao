@@ -54,7 +54,7 @@ const title = (h, sub = '', x = '') => `<div class="hd">${S.back.length ? `<butt
 const row = (a, v, w, l, r = '', s = '') => `<button class="rw" ${at(a, v, w)}><span class="rl">${l}${s ? `<small>${s}</small>` : ''}</span>${r ? `<span class="rr">${r}</span>` : ''}</button>`;
 const kv = l => `<dl class="kv">${l.filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const when = d => { const n = K.diff(d, now()); return n === 0 ? 'Hôm nay' : n === 1 ? 'Hôm qua' : n > 1 && n < 7 ? `${n} ngày trước` : K.short(d) + (d.slice(0, 4) !== now().slice(0, 4) ? '/' + d.slice(0, 4) : ''); };
-const enTag = e => [e.t, e.money && `<b class="${e.money > 0 ? 'inn' : ''}">${e.money > 0 ? '+' : '−'}${K.vnd(e.money)}</b>`, e.sym && `${esc(e.sym)}${e.sev != null ? ' ' + e.sev + '/10' : ''}`, (e.mood || []).join(', '), e.sleep != null && 'ngủ ' + K.hm(e.sleep), e.act > 1 && e.act + ' phút', e.plan && { open: 'còn để ngỏ', done: 'đã làm', moved: 'đã dời', drop: 'đã bỏ' }[e.plan], e.why === 'feel' && 'theo cảm xúc'].filter(Boolean).join(' · ');
+const enTag = e => [esc(e.t || ''), e.money && `<b class="${e.money > 0 ? 'inn' : ''}">${e.money > 0 ? '+' : '−'}${K.vnd(e.money)}</b>`, e.sym && `${esc(e.sym)}${e.sev != null ? ' ' + e.sev + '/10' : ''}`, esc((e.mood || []).join(', ')), e.sleep != null && 'ngủ ' + K.hm(e.sleep), e.act > 1 && e.act + ' phút', e.plan && { open: 'còn để ngỏ', done: 'đã làm', moved: 'đã dời', drop: 'đã bỏ' }[e.plan], e.why === 'feel' && 'theo cảm xúc'].filter(Boolean).join(' · ');
 const enRow = (e, d) => row('entry', e.id, null, esc(cut(e.x, 160)), '', [d && when(e.date), enTag(e)].filter(Boolean).join(' · '));
 
 /* ---------- Biểu đồ: một trục, có chạm xem số, có bảng ---------- */

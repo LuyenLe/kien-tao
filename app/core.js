@@ -87,6 +87,7 @@ const isD = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && iso(D(v
 const T = {
   s: n => v => typeof v === 'string' && v.trim() ? N(v).slice(0, n) : undefined,
   n: (a, b) => v => typeof v === 'number' && isFinite(v) && v >= a && v <= b ? v : undefined,
+  cat: v => CATS.includes(v) ? v : typeof v === 'string' && v ? 'Khác' : undefined, /* tệp từ ngoài chỉ được dùng các nhóm chi có sẵn */
   e: (...l) => v => l.includes(v) ? v : undefined, d: v => isD(v) ? v : undefined, b: v => v ? 1 : undefined,
   t: v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined, id: v => typeof v === 'string' && /^[\w@.-]{1,80}$/.test(v) ? v : undefined,
   a: (n = 60, m = 20) => v => Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => N(x).slice(0, n)).slice(0, m) : undefined,
@@ -95,12 +96,12 @@ const T = {
 };
 const MON = T.n(-1e13, 1e13), POS = T.n(0, 1e13), DOMI = T.n(0, 5), FIVE = T.n(1, 5);
 const SCHEMA = {
-  entries: { 'date!': T.d, t: T.t, 'x!': T.s(4000), dom: DOMI, mood: T.a(), who: T.a(), sleep: T.n(0, 24), money: MON, dur: T.n(0, 1440), plan: T.e('open', 'done', 'moved', 'drop'), want: T.b, cat: T.s(40), why: T.e('need', 'plan', 'feel', 'social'), sym: T.s(60), sev: T.n(0, 10), act: T.n(0, 1440), src: T.s(12), rid: T.id, cut: v => { if (!v || typeof v !== 'object') return; const o = {}; Object.entries(v).slice(0, 60).forEach(([i, k]) => { if (/^\d+$/.test(i) && ['fact', 'read', 'ass'].includes(k)) o[i] = k; }); return o; }, links: v => Array.isArray(v) ? v.filter(l => l && T.id(l.id)).slice(0, 20).map(l => ({ id: l.id, why: T.s(400)(l.why) || '' })) : undefined },
+  entries: { 'date!': T.d, t: T.t, 'x!': T.s(4000), dom: DOMI, mood: T.a(), who: T.a(), sleep: T.n(0, 24), money: MON, dur: T.n(0, 1440), plan: T.e('open', 'done', 'moved', 'drop'), want: T.b, cat: T.cat, why: T.e('need', 'plan', 'feel', 'social'), sym: T.s(60), sev: T.n(0, 10), act: T.n(0, 1440), src: T.s(12), rid: T.id, cut: v => { if (!v || typeof v !== 'object') return; const o = {}; Object.entries(v).slice(0, 60).forEach(([i, k]) => { if (/^\d+$/.test(i) && ['fact', 'read', 'ass'].includes(k)) o[i] = k; }); return o; }, links: v => Array.isArray(v) ? v.filter(l => l && T.id(l.id)).slice(0, 20).map(l => ({ id: l.id, why: T.s(400)(l.why) || '' })) : undefined },
   pulses: { 'date!': T.d, mood: FIVE, stress: FIVE, energy: FIVE, conn: FIVE, sleep: T.n(0, 24) },
   facts: { 'key!': T.s(40), 'date!': T.d, v: v => typeof v === 'number' && isFinite(v) || typeof v === 'string' ? (typeof v === 'string' ? N(v).slice(0, 2000) : v) : T.a(200, 30)(v), src: T.s(20) },
   tests: { 'scale!': T.s(20), 'date!': T.d, 'ans!': T.na(40, 0, 10), score: T.n(0, 1000), hard: T.n(0, 3) },
-  money: { 'kind!': T.e('asset', 'debt', 'in', 'out'), 'name!': T.s(80), 'amt!': POS, liquid: T.b, rate: T.n(0, 1000), pay: POS, day: T.n(1, 31), cat: T.s(40), date: T.d, end: T.d },
-  budgets: { 'cat!': T.s(40), 'amt!': POS },
+  money: { 'kind!': T.e('asset', 'debt', 'in', 'out'), 'name!': T.s(80), 'amt!': POS, liquid: T.b, rate: T.n(0, 1000), pay: POS, day: T.n(1, 31), cat: T.cat, date: T.d, end: T.d },
+  budgets: { 'cat!': T.cat, 'amt!': POS },
   goals: { 'title!': T.s(200), dom: DOMI, why: T.s(600), target: POS, saved: POS, by: T.d, date: T.d, end: T.d, st: T.e('on', 'done', 'drop') },
   exps: { 'title!': T.s(300), k: T.e('try', 'keep', 'need', 'shy'), dom: DOMI, about: T.s(600), want: T.s(400), when: T.s(300), small: T.s(300), risk: T.s(300), mine: T.s(400), metric: T.s(60), key: T.s(200), guess: T.s(200), 'from!': T.d, days: T.n(1, 366), end: T.d, st: T.e('on', 'done'), learn: T.e('keep', 'fix', 'drop', 'nil'), note: T.s(2000), goal: T.id, logs: T.l({ 'date!': T.d, ok: T.n(0, 1), why: T.s(40), note: T.s(300) }) },
   people: { 'name!': T.s(60), rel: T.s(60), close: FIVE, want: FIVE, help: T.a(40, 8), note: T.s(1000), bound: T.s(600), last: T.d },
