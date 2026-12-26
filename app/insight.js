@@ -103,7 +103,7 @@ function differ(a, b) {
   for (let t = 0; t < N; t++) { for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } if (Math.abs(mean(all.slice(n)) - mean(all.slice(0, n))) >= d0 - 1e-9) hit++; } return (hit + 1) / (N + 1);
 }
 const goodUp = k => METRIC[k] ? !!METRIC[k][2] : !!feat(k).good;
-function compare(T, k, a, b) { const x = measure(T, k, ...a), y = measure(T, k, ...b), p = differ(x.l.map(r => r.v), y.l.map(r => r.v)), d = x.v != null && y.v != null ? y.v - x.v : null, min = k === 'opt' ? 2e4 : METRIC[k] ? .3 : .1; return { k, x, y, d, p, st: p === null ? 'few' : p < .05 && Math.abs(d) >= min ? (d > 0) === goodUp(k) ? 'better' : 'worse' : 'same' }; }
+function compare(T, k, a, b) { const x = measure(T, k, ...a), y = measure(T, k, ...b), p = differ(x.l.map(r => r.v), y.l.map(r => r.v)), d = x.v != null && y.v != null ? y.v - x.v : null, min = k === 'opt' ? 2e4 : METRIC[k] ? .3 : .1; return { k, x, y, d, p, st: p === null ? 'few' : p < .05 && Math.abs(d) >= min ? (d > 0) === goodUp(k) ? 'better' : 'worse' : 'same', lean: p !== null && p >= .05 && p < .2 && Math.abs(d) >= min ? (d > 0) === goodUp(k) ? 1 : -1 : 0 }; }
 const show = (k, v) => v == null ? 'chưa có' : METRIC[k] ? k === 'opt' ? S(v) : k === 'sleep' ? K.hm(v) : tr1(v) + '/5' : tr1(v * 7) + ' ngày mỗi tuần';
 function periods(data, today, n = 30) { const T = table(data, today), a = [K.add(today, -2 * n + 1), K.add(today, -n)], b = [K.add(today, -n + 1), today]; return ['sleep', 'mood', 'stress', 'energy', 'opt', 'conflict', 'late_work', 'exercise', 'family', 'feel_buy', ...T.syms.map(s => 'sym:' + s)].map(k => compare(T, k, a, b)).filter(c => c.x.n >= 7 && c.y.n >= 7 && (METRIC[c.k] || c.x.v || c.y.v)); }
 
