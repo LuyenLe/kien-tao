@@ -5,9 +5,9 @@ const Store = (() => {
 let db, rev = 0, epoch = '', key = null, meta = {}, chain = Promise.resolve(), waiting = null, bc = null, onother = () => {};
 const req = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 /* Khóa chung giữa các cửa sổ nếu trình duyệt có; không có thì vẫn an toàn nhờ kiểm số hiệu trong put */
-const shared = f => navigator.locks?.request ? navigator.locks.request('kien-tao', f) : f();
+const shared = f => navigator.locks?.request ? navigator.locks.request('kien-tao-2', f) : f();
 const serial = f => { const j = chain.then(() => shared(f)); chain = j.catch(() => {}); return j; };
-const open = async () => { if (db) return; const r = indexedDB.open('kien-tao', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); db = await req(r); db.onversionchange = () => { db.close(); db = null; }; try { bc ||= new BroadcastChannel('kien-tao'); bc.onmessage = () => onother(); } catch {} };
+const open = async () => { if (db) return; const r = indexedDB.open('kien-tao-2', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); db = await req(r); db.onversionchange = () => { db.close(); db = null; }; try { bc ||= new BroadcastChannel('kien-tao-2'); bc.onmessage = () => onother(); } catch {} };
 const get = () => req(db.transaction('kv').objectStore('kv').get('main'));
 const adopt = c => { rev = c?.rev || 0; epoch = c?.epoch || ''; meta = c?.meta || {}; };
 /* Chỉ ghi khi kho vẫn đúng như lúc mình đọc lần cuối. Trả về có ghi được không */
@@ -23,7 +23,10 @@ const decode = async c => { if (!c) return K.blank(); if (!c.box) { key = null; 
 const newer = (d, t) => { const o = K.blank(); K.SETS.forEach(k => o[k] = d[k].filter(x => x.u > t)); return o; };
 const take = async mine => { const c = await get(), theirs = await decode(c), reset = !!epoch && (c?.epoch || '') !== epoch; adopt(c); return { d: K.merge(theirs, reset ? newer(mine, meta.wiped || 0) : mine), reset }; };
 const write = async (data, k, patch) => { let reset = false; for (let i = 0; i < 60; i++) { const kk = k === undefined ? key : k; if (await put(await pack(data, kk), epoch || K.uid(), { ...meta, ...patch })) { key = kk; return { d: data, reset }; } const r = await take(data); data = r.d; reset ||= r.reset; } throw Error('Không lưu được, xin thử lại.'); };
+/* Bản đầu tiên (tháng 12/2026) lưu ở kho 'kien-tao'. Chỉ đọc để đưa sang, không sửa kho cũ */
+const legacy = async () => { try { if (indexedDB.databases && !(await indexedDB.databases()).some(d => d.name === 'kien-tao')) return null; const r = indexedDB.open('kien-tao', 1); let fresh = 0; r.onupgradeneeded = () => { fresh = 1; r.transaction.abort(); }; const o = await req(r).catch(() => null); if (!o || fresh) return null; const c = await req(o.transaction('kv').objectStore('kv').get('main')); o.close(); return c && (c.box || c.data) ? c : null; } catch { return null; } };
 return {
+  legacy, openLegacy: async (c, pw) => { let d = c.data; if (c.box) d = await K.unlock(c.box, await K.openKey(c.box, pw)); return K.check(d); },
   set other(f) { onother = f; }, get meta() { return meta; }, get locked() { return !!key; },
   newer: d => newer(d, meta.wiped || 0),
   /* trả về dữ liệu, hoặc { need: 1 } khi cần mật khẩu */
@@ -36,6 +39,7 @@ return {
   save: now => waiting ||= serial(() => { waiting = null; return write(now()); }),
   refresh: now => serial(async () => { const c = await get(); return (c?.rev || 0) === rev && (c?.epoch || '') === epoch ? { d: now(), reset: false } : take(now()); }),
   password: (data, pw) => serial(async () => write(data, pw ? await K.newKey(pw) : null)),
+  box: data => K.lock(data, key),
   backedUp: data => serial(() => write(data, undefined, { backup: Date.now() })),
   wipe: () => serial(async () => { for (let i = 0; i < 12; i++) { adopt(await get()); if (await put({ data: K.blank() }, K.uid(), { wiped: Date.now() })) { key = null; return K.blank(); } } throw Error('Chưa xóa được, xin thử lại.'); }),
   persist: async () => { try { return await navigator.storage?.persist?.(); } catch { return false; } }

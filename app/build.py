@@ -10,5 +10,5 @@ h = re.sub(r'<link rel="manifest"[^>]*>|<link rel="apple-touch-icon"[^>]*>', '',
 h = h.replace('href="icon.svg"', 'href="data:image/svg+xml;base64,' + base64.b64encode((R / 'icon.svg').read_bytes()).decode() + '"')
 h = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (R / m[1]).read_text().replace('</script', '<\\/script') + '</script>', h)
 if demo:
-    h = re.sub(r'<meta http-equiv[^>]*>\n', '', h).replace('<title>Kiến Tạo</title>', '<title>Kiến Tạo, xem thử</title>\n<meta name="claude:search" content="Bản xem thử của ứng dụng Kiến Tạo với một năm đời sống giả của nhân vật Lam. Ghi đời sống bằng câu tự nhiên, xem dòng đời theo ngày, tuần, tháng, năm, xem khuôn mẫu do ứng dụng tự tìm và ghi lại lựa chọn đổi hoặc giữ nguyên. Không lưu, không có AI.">').replace('<body>', '<body><script>window.KT_DEMO=1</script>')
+    h = re.sub(r'<meta http-equiv[^>]*>\n', '', h).replace('<title>Kiến Tạo</title>', '<title>Kiến Tạo, xem thử</title>\n<meta name="claude:search" content="Bản xem thử của ứng dụng Kiến Tạo với sáu tháng đời sống giả của nhân vật Lam: bản đồ cuộc sống, trò chuyện có mục đích, tài chính, sức khỏe, điều hay đi cùng nhau kèm bằng chứng, và thử một thay đổi nhỏ. Không lưu, không có AI tạo sinh.">').replace('<body>', '<body><script>window.KT_DEMO=1</script>')
 pathlib.Path(out).write_text(h); print(out, len(h) // 1024, 'KB')

@@ -1,163 +1,65 @@
-/* Dữ liệu giả của Lam để xem thử. Không có người thật nào ở đây. Lấy từ bản thử docs/concept/prototype-lam. */
-const LAM = (() => {
-const P = { me: 'Mẹ', ph: 'Phong', hu: 'Chị Hương', em: 'Em trai', tu: 'Anh Tuấn' };
-const MON = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const dm = d => { let m = 0; while (d >= MON[m]) d -= MON[m++]; return [d + 1, m]; };
-
-const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const pickN = (r, arr, n) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
-const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-
-/* [câu, nhóm, lĩnh vực, thêm] */
-const POOL = [
-  ['Họp dự án nhà trẻ 2 tiếng.', [0], 1, { dur: 120 }], ['Vẽ lại mặt bằng tầng hai, 3 tiếng.', [0], 1, { dur: 180 }],
-  ['Ra công trình cả buổi sáng.', [0], 1, { dur: 210 }], ['Trả lời thư khách, gần một tiếng.', [0], 1, { dur: 55 }],
-  ['Ngồi sửa bản vẽ tới 9 giờ tối.', [0], 1, { dur: 150 }], ['Phỏng vấn một bạn thực tập.', [0, 5], 1, {}],
-  ['Khách khen phương án cầu thang.', [5, 2], 1, { mood: 'hào hứng' }], ['Anh Tuấn đổi yêu cầu vào phút cuối.', [5], 1, { who: 'tu', mood: 'căng' }],
-  ['Chị Hương mang bánh cho cả phòng.', [5], 1, { who: 'hu', mood: 'biết ơn' }], ['Cả phòng ăn trưa cùng nhau.', [5], 2, {}],
-  ['Ăn trưa 55k.', [4], 0, { money: -55000 }], ['Ăn trưa cơm tấm 45k.', [4], 0, { money: -45000 }], ['Đi chợ 210k.', [4, 0], 0, { money: -210000 }],
-  ['Đổ xăng 80k.', [4], 0, { money: -80000 }], ['Đặt đồ ăn tối 145k, lười nấu.', [4, 1], 0, { money: -145000 }], ['Cà phê sáng 35k.', [4], 0, { money: -35000 }],
-  ['Mua sách 160k.', [4, 6], 4, { money: -160000 }], ['Mua áo 420k. Không định mua.', [4, 1], 0, { money: -420000, mood: 'tiếc' }],
-  ['Tiền điện nước 640k.', [4], 0, { money: -640000 }], ['Mừng sinh nhật bạn 300k.', [4, 5], 2, { money: -300000 }],
-  ['Chạy bộ 25 phút quanh hồ.', [3, 1], 3, { dur: 25 }], ['Đi bộ về nhà, 40 phút.', [3], 3, { dur: 40 }], ['Đau vai, ngồi nhiều quá.', [3], 3, {}],
-  ['Bỏ bữa sáng.', [3, 1], 3, {}], ['Nấu canh chua, ăn ở nhà.', [3, 0], 3, {}], ['Tập giãn cơ 10 phút.', [3, 1], 3, { dur: 10 }],
-  ['Lướt điện thoại hơn một tiếng trước khi ngủ.', [1, 0], 3, { dur: 70 }], ['Xem phim tới khuya.', [1, 0], 3, { dur: 120 }],
-  ['Đọc sách 20 trang.', [1, 0], 4, { dur: 30 }], ['Học tiếng Anh 20 phút.', [1, 0], 4, { dur: 20 }], ['Tưới cây, dọn ban công.', [0], 3, { mood: 'nhẹ nhõm' }],
-  ['Gọi điện cho mẹ 15 phút.', [5, 0], 2, { who: 'me', dur: 15 }], ['Em trai ghé chơi, ở lại ăn tối.', [5], 2, { who: 'em' }],
-  ['Cả ngày không nói chuyện với ai ngoài công việc.', [5, 2], 2, { mood: 'cô đơn' }], ['Bạn cũ nhắn hỏi thăm.', [5], 2, { mood: 'biết ơn' }],
-  ['Mưa to, kẹt xe gần một tiếng.', [0], 1, { dur: 55, mood: 'chán' }], ['Dọn nhà buổi sáng.', [0], 3, { dur: 90 }],
-  ['Buổi chiều làm được nhiều việc, đầu óc sáng.', [0, 2], 1, { mood: 'hào hứng' }], ['Nghe nhạc, không làm gì cả.', [0, 2], 4, { mood: 'bình yên' }]
-];
-const WHAT = [['bản hồ sơ dự án nhà trẻ', 'hu'], ['phương án mặt bằng', 'tu'], ['báo giá đã sửa', 'tu'], ['slide họp thứ Sáu', 'hu'], ['nhận xét bản vẽ', 'ph'], ['kế hoạch quý', 'hu'], ['bản tổng kết tháng', 'hu'], ['thuyết minh ý tưởng', 'tu'], ['ảnh hiện trạng kèm ghi chú', 'tu'], ['danh sách vật liệu', 'ph'], ['đề xuất đổi vật liệu', 'hu'], ['bản phác mặt đứng', 'tu'], ['ý kiến về lịch thi công', 'ph'], ['bản mô tả công việc thực tập', 'hu']];
-const OTHER = [['Đi đóng tiền điện', 0], ['Thay bóng đèn bếp', 3], ['Đặt lịch khám răng', 3], ['Sửa xe', 0], ['Chạy bộ buổi sáng', 3], ['Dọn tủ quần áo', 3], ['Mua thuốc ho cho mẹ', 2], ['Gọi thợ sửa máy giặt', 3], ['Học hết bài 4 tiếng Anh', 4], ['Đổi mật khẩu ngân hàng', 0], ['Trả sách thư viện', 4], ['Mua quà sinh nhật em trai', 2], ['Sắp lại bàn làm việc', 1], ['Lọc ảnh công trình', 1], ['Ghi lại chi tiêu tháng', 0], ['Rửa máy lạnh', 3], ['Hẹn bạn cũ đi cà phê', 2]];
-const WANTS = [[33, 'Muốn tối Chủ nhật được nhẹ đầu.'], [58, 'Muốn có buổi tối mà không thấp thỏm chuyện công việc.'], [70, 'Muốn được tin là mình làm được việc.']];
-const FIXED = [
-  { d: 1, t: '21:30', x: 'Đầu năm, tự nhủ một câu: ai trễ hạn là không tôn trọng mình.', g: [6], dom: 4, key: 'start' },
-  { d: 3, t: '17:40', x: 'Phong gửi file trễ hai ngày. Nó không coi mình ra gì. Tháng sau chắc cũng thế.', g: [5, 2], dom: 1, who: 'ph', mood: 'bực', late: 1, key: 'phong' },
-  { d: 24, t: '21:05', x: 'Phong ở lại tới 9 giờ giúp mình dựng xong mô hình.', g: [5], dom: 1, who: 'ph', mood: 'biết ơn' },
-  { d: 40, t: '12:20', x: 'Chị Hương kể tháng này Phong cũng trễ với chị ba lần.', g: [5], dom: 1, who: 'ph' },
-  { d: 52, t: '18:00', x: 'Phong lại trễ. Lần này có nhắn trước.', g: [5], dom: 1, who: 'ph', late: 1 },
-  { d: 150, t: '17:10', x: 'Phong trễ một ngày, xin lỗi rồi làm bù.', g: [5], dom: 1, who: 'ph', late: 1 },
-  { d: 201, t: '18:20', x: 'Phong trễ. Mình chuyển phần gấp cho người khác từ hôm trước.', g: [5], dom: 1, who: 'ph', late: 1 },
-  { d: 262, t: '17:30', x: 'Phong trễ hai ngày.', g: [5], dom: 1, who: 'ph', late: 1 },
-  { d: 318, t: '16:45', x: 'Phong trễ, nhưng bản vẽ tốt.', g: [5], dom: 1, who: 'ph', late: 1 },
-  { d: 12, t: '20:10', x: 'Em trai hỏi vay 5 triệu. Mình nói để xem, rồi lảng sang chuyện khác.', g: [5, 4], dom: 2, who: 'em', talk: 'avoid', key: 'em' },
-  { d: 47, t: '19:30', x: 'Mẹ hỏi chuyện cưới xin. Mình cười trừ.', g: [5], dom: 2, who: 'me', talk: 'avoid' },
-  { d: 66, t: '20:40', x: 'Nói thẳng với em trai là tháng này không cho vay được. Nó gật đầu.', g: [5, 4], dom: 2, who: 'em', talk: 'said' },
-  { d: 102, t: '19:50', x: 'Mẹ hỏi có định đổi việc không. Mình bảo con đang bận, nói sau.', g: [5], dom: 2, who: 'me', talk: 'avoid' },
-  { d: 145, t: '20:00', x: 'Mẹ nhắc chuyện bán mảnh đất ở quê. Mình ậm ừ.', g: [5, 4], dom: 2, who: 'me', talk: 'avoid' },
-  { d: 168, t: '21:15', x: 'Kể cho mẹ nghe chuyện dự án bị cắt. Mẹ nghe hết.', g: [5], dom: 2, who: 'me', talk: 'said' },
-  { d: 190, t: '19:20', x: 'Mẹ lại hỏi chuyện đất. Mình nói để hỏi em trai đã.', g: [5, 4], dom: 2, who: 'me', talk: 'avoid' },
-  { d: 221, t: '20:30', x: 'Mẹ hỏi lần thứ ba chuyện bán mảnh đất ở quê. Mình chưa muốn bán, nhưng lại ậm ừ cho qua. Mẹ chắc nghĩ mình đồng ý rồi.', g: [5, 4], dom: 2, who: 'me', talk: 'avoid', mood: 'ngại', key: 'land' }
-];
-/* Sau tháng Tám. Lựa chọn nào cũng có chỗ được và chỗ mất; không lựa chọn nào bị phạt.
-   [ngày, người, câu, 1 nói ra / 0 lảng đi / null không tính] */
-const LATER = [[276, 'me', 'Mẹ hỏi chuyện cưới xin. Mình lại cười trừ.', 0], [325, 'em', 'Em trai lại quên lời hứa. Mình thôi không nói.', 0], [347, 'me', 'Mẹ hỏi có mệt không. Mình kể hết.', 1]];
-const QUIET = [[226, 'me', 'Mẹ nhắc chuyện đất. Mình nói đang vội.', 0], [251, 'em', 'Em trai hỏi chuyện đất, mình bảo để sau.', 0], [297, 'me', 'Mẹ bảo chuyện đất để sang năm tính, năm nay mẹ mệt.', null], ...LATER];
-const TALKS = {
-  say: [[226, 'me', 'Nói với mẹ: con chưa muốn bán, mà cũng chưa nghĩ xong vì sao. Mẹ im lặng.', 1], [227, 'me', 'Mẹ giận, không gọi. Mình ngủ không ngon.', null], [231, 'me', 'Mẹ gọi lại. Kể là sợ sau này hai anh em khó chia. Mình không biết chuyện này.', null], [251, 'em', 'Hỏi em trai nghĩ gì về mảnh đất. Hai anh em cãi nhau một trận.', 1], [276, 'me', 'Mẹ hỏi chuyện cưới xin. Mình lại cười trừ.', 0], [297, 'me', 'Ba mẹ con ngồi lại. Chưa ai đồng ý với ai, để sang năm tính.', 1], [325, 'em', 'Nói với em trai là mình khó chịu khi nó hứa rồi quên. Nó không vui.', 1], [347, 'me', 'Mẹ hỏi có mệt không. Mình nói vẫn ổn, dù không ổn lắm.', 0]],
-  ask: [[226, 'me', 'Hỏi mẹ vì sao muốn bán. Mẹ kể là sợ sau này hai anh em khó chia.', 1], [229, 'me', 'Mẹ tưởng mình hỏi là vì đồng ý bán. Mình chưa đính chính.', 0], [251, 'em', 'Kể với em trai điều mẹ lo. Hai anh em chưa nghĩ giống nhau.', 1], [297, 'me', 'Mẹ bảo để sang năm tính.', null], ...LATER],
-  keep: [[226, 'me', 'Nói với mẹ: chuyện đất mẹ quyết, con ổn.', 1], [251, 'em', 'Em trai hỏi chuyện đất. Mình nói đã để mẹ quyết.', 1], [297, 'me', 'Mẹ bán xong mảnh đất. Mẹ nhẹ người. Mình cũng nhẹ, hơi tiếc một chút.', null], ...LATER],
-  need: [[226, 'me', 'Nói với mẹ: con chưa nghĩ xong, cho con thêm thời gian. Mẹ bảo được.', 1], [251, 'em', 'Về quê xem lại mảnh đất với em trai. Vẫn chưa biết mình muốn gì.', null], [297, 'me', 'Mẹ hỏi nghĩ xong chưa. Mình nói chưa. Mẹ hơi sốt ruột.', 1], ...LATER]
-};
-
-const hourOf = (x, r) => { const [a, n] = /khuya|trước khi ngủ/i.test(x) ? [23, 1] : /9 giờ tối/.test(x) ? [21, 1] : /tối/i.test(x) ? [18, 3] : /trưa/i.test(x) ? [12, 1] : /sáng(?!\.$)/i.test(x) ? [7, 3] : /chiều|về nhà|kẹt xe/i.test(x) ? [16, 3] : [9, 11]; return String(a + Math.floor(r() * n)).padStart(2, '0') + ':' + Math.floor(r() * 6) + '0'; };
-/* choice(p): lựa chọn đang có hiệu lực ở quãng p (0, 1, 2). Trả về mảng mẩu ghi. */
-function buildLife(choice, meal, aug) {
-  const E = []; let id = 0;
-  const add = o => { E.push({ id: 's' + id++, g: [], ...o }); return E[E.length - 1]; };
-  FIXED.forEach(f => add({ ...f }));
-  WANTS.forEach(([d, x]) => add({ d, t: '22:00', x, g: [6], dom: 4, want: 1 }));
-  const taken = new Set([...FIXED.map(f => f.d), ...WANTS.map(w => w[0])]);
-  const mood = (d, m, t, x) => add({ d, t, x: x || m[0].toUpperCase() + m.slice(1) + '.', g: [2], dom: 3, mood: m });
-  let wi = 0, oi = 0;
-  const task = (r, d, send, moved, extra = {}) => {
-    let x, o;
-    if (send) { const [w, who] = WHAT[wi++ % WHAT.length]; const s = 'Phải gửi ' + P[who].replace(/^[AC]/, c => c.toLowerCase()) + ' ' + w + '.'; o = { who, dom: 1, x: s, w }; }
-    else { const [w, dom] = OTHER[oi++ % OTHER.length]; o = { dom, x: w + '.', w: w[0].toLowerCase() + w.slice(1) }; }
-    const tail = moved ? pickN(r, ['Để mai vậy.', 'Mở ra rồi lại đóng.', 'Chưa làm được.', 'Tối làm, rồi thôi.'], 1)[0] : (send ? pickN(r, ['Gửi xong buổi chiều.', 'Xong trước giờ ăn trưa.', 'Đã gửi.'], 1)[0] : 'Xong.');
-    x = o.x + (extra.pre ? ' ' + extra.pre : '') + ' ' + tail;
-    add({ d, t: send ? '16:' + (10 + Math.floor(r() * 49)) : '11:' + (10 + Math.floor(r() * 49)), x, g: [0, 1], dom: o.dom, who: o.who, plan: { send: !!send, st: moved ? 'moved' : 'done', ...extra } });
-    if (moved) { const k = 2 + Math.floor(r() * 7); if (d + k <= 364) add({ d: d + k, t: '18:' + (10 + Math.floor(r() * 49)), x: 'Cuối cùng cũng xong ' + (send ? '' : 'việc ') + o.w + '.' + (extra.late ? ' Trễ hạn một ngày.' : ''), g: [0], dom: o.dom, who: o.who, follow: 1, latefin: extra.late }); }
-  };
-
-  /* Quãng nền: 12 tuần đầu */
-  {
-    const r = rng(11), days = pickN(r, range(0, 83).filter(d => !taken.has(d) && d % 7 < 5), 31), planDay = new Set(days);
-    const spec = []; const put = (n, m, send, tired) => { for (let i = 0; i < n; i++) spec.push({ send, tired, moved: i < m }); };
-    put(7, 5, 1, 1); put(7, 5, 1, 0); put(8, 2, 0, 1); put(9, 2, 0, 0);
-    const tiredDays = new Set(); let anx = 0, lates = 0;
-    pickN(r, spec, 31).forEach((s, i) => {
-      const d = days[i]; const late = s.send && s.moved && lates < 2 ? (lates++, 1) : 0;
-      task(r, d, s.send, s.moved, late ? { late } : {});
-      if (s.tired) { tiredDays.add(d); mood(d, 'mệt', '19:30'); }
-      if (s.moved && s.send && anx < 8) { anx++; mood(d, 'thấp thỏm', '22:40'); }
-      if (s.moved && !s.send && !spec.anx) { spec.anx = 1; mood(d, 'thấp thỏm', '22:15'); }
-    });
-    const free = range(0, 83).filter(d => !planDay.has(d)); pickN(r, free, 12).forEach(d => mood(d, 'mệt', '18:45'));
-    const all = range(0, 83), meals = pickN(r, all.filter(d => d !== 47), 10), notMeal = all.filter(d => !meals.includes(d));
-    meals.forEach((d, i) => { add({ d, t: '18:50', x: pickN(r, ['Ăn cơm với mẹ.', 'Qua nhà mẹ ăn tối.', 'Mẹ nấu cá kho, ăn hai bát.'], 1)[0], g: [5, 3], dom: 2, who: 'me', meal: 1 }); if (i < 8) mood(d, 'vui', '20:20'); });
-    pickN(r, notMeal, 9).forEach(d => mood(d, 'vui', '20:00'));
-    const cof = pickN(r, all.filter(d => d > 6), 4), notCof = all.filter(d => !cof.includes(d));
-    cof.forEach((d, i) => { add({ d, t: '16:05', x: 'Uống cà phê lúc 4 giờ chiều.', g: [1, 3], dom: 3, coffee: 1 }); if (i < 3) mood(d, 'cáu', '19:00'); });
-    pickN(r, notCof, 10).forEach(d => mood(d, 'cáu', '18:30'));
+/* Sáu tháng của Lam, 34 tuổi. Nhân vật và mọi số liệu đều được bịa ra để xem thử, không phải người thật.
+   Các quy luật được cài sẵn: làm muộn -> ngủ ít -> dễ cáu, đau đầu -> cãi vã; ngày căng -> mua theo cảm xúc.
+   Phần tìm mẫu không được biết trước các quy luật này, nó phải tự tìm ra. */
+function SAMPLE(K, today) {
+  let s = 20261226; const R = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, P = p => R() < p, pick = a => a[Math.floor(R() * a.length)], rnd = (a, b) => a + R() * (b - a), th = v => Math.round(v / 1000) * 1000;
+  const N = 182, d0 = K.add(today, -N + 1), day = i => K.add(d0, i), data = K.blank(); let n = 0; const base = 1.7e12, put = (k, o, i = 0) => { n++; data[k].push({ id: 'm' + n.toString(36), u: base + i * 864e5 + n, ...o }); return data[k][data[k].length - 1]; };
+  const E = (i, t, x, o = {}) => put('entries', { date: day(i), t, x, dom: null, mood: [], who: [], ...o }, i);
+  const rec = [['in', 'Lương của Lam', 24e6, 5], ['in', 'Quân góp', 11e6, 7], ['out', 'Tiền nhà', 9e6, 3, 'Nhà ở'], ['out', 'Học phí của Bống', 3.2e6, 6, 'Con cái'], ['out', 'Điện, nước, mạng', 1.4e6, 12, 'Hóa đơn'], ['out', 'Bảo hiểm', 9e5, 20, 'Hóa đơn']].map(([kind, name, amt, dd, cat]) => put('money', { kind, name, amt, day: dd, ...(cat ? { cat } : {}) }));
+  put('money', { kind: 'asset', name: 'Tài khoản chi tiêu', amt: 9.4e6, liquid: 1 }); put('money', { kind: 'asset', name: 'Tiền để dành', amt: 13e6, liquid: 1 }); put('money', { kind: 'asset', name: 'Xe máy', amt: 21e6 });
+  const card = put('money', { kind: 'debt', name: 'Thẻ tín dụng', amt: 26e6, rate: 30, pay: 2.5e6, day: 15 }), car = put('money', { kind: 'debt', name: 'Vay mua xe', amt: 48e6, rate: 11.5, pay: 2.4e6, day: 10 });
+  put('budgets', { cat: 'Mua sắm', amt: 15e5 }); put('budgets', { cat: 'Ăn uống', amt: 75e5 }); put('budgets', { cat: 'Giải trí', amt: 1e6 });
+  const ppl = [['Quân', 'chồng', 3, 5, ['Nói chuyện khi buồn', 'Đưa đón Bống'], 'Hay im lặng khi mình nói lúc khuya.'], ['Bống', 'con gái, 6 tuổi', 4, 5, [], ''], ['Mẹ', 'mẹ', 3, 4, ['Trông Bống'], ''], ['Thảo', 'bạn thân', 3, 4, ['Nghe mình kể', 'Gọi lúc nửa đêm'], ''], ['Hương', 'sếp trực tiếp', 2, 3, ['Xin lùi hạn'], '']]; ppl.forEach(p => put('people', { name: p[0], rel: p[1], close: p[2], want: p[3], help: p[4], ...(p[5] ? { note: p[5] } : {}), ...(p[0] === 'Hương' ? { bound: 'Sau 20:00 mình trả lời vào sáng hôm sau, trừ việc gấp thật.' } : {}) }));
+  let short = false, st0 = 0, cf0 = false; const X1 = N - 74, X2 = N - 13;
+  const logs1 = [], logs2 = [];
+  for (let i = 0; i < N; i++) {
+    const d = day(i), wd = K.D(d).getDay(), we = wd === 0 || wd === 6, dd = +d.slice(8), heavy = Math.floor(i / 7) % 4 < 2, after = i >= X1; if (i > 90 && i < 97) { if (i === 91) E(i, '', 'Cả nhà về quê mấy hôm, không ghi gì', { dom: 2 }); short = false; continue; }
+    const late = !we && P(heavy ? (after ? .3 : .62) : (after ? .08 : .2)), sleep = Math.round((short ? rnd(4.5, 5.8) : we ? rnd(6.8, 8.2) : rnd(6.1, 7.6)) * 2) / 2, less = sleep < 6;
+    const bill = [14, 15, 16, 27, 28].includes(dd) && P(.55), gym = !less && P(we ? .4 : .16), irrit = P(less ? .52 : .09), fam = !late && P(we ? .62 : .3), stress = Math.min(5, Math.max(1, Math.round((late ? 3.5 : 2.2) + (bill ? 1 : 0) + (less ? .5 : 0) + (cf0 ? .5 : 0) - (gym ? .5 : 0) + rnd(-.8, .8)))), conf = P(irrit ? .34 : .03), ache = P(less ? .36 : .045);
+    const buy = P(stress >= 4 ? (i >= X2 ? .16 : .4) : .05), mood = Math.min(5, Math.max(1, Math.round(3.3 + (fam ? .8 : 0) + (gym ? .5 : 0) - (irrit ? 1 : 0) - (conf ? .8 : 0) - (stress >= 4 ? .4 : 0) + rnd(-.7, .7))));
+    const energy = Math.min(5, Math.max(1, Math.round(sleep - 3.2 + (ache ? -.6 : 0) + rnd(-.6, .6))));
+    if (P(i === N - 1 ? 1 : .8) || i === N - 1) put('pulses', { date: d, sleep, stress, mood, energy, ...(P(.3) ? { conn: fam ? 4 : 2 } : {}) }, i);
+    if (late) E(i, pick(['20:40', '21:15', '21:50', '22:10']), pick(['Họp tối với khách, về muộn', 'Mở laptop làm nốt báo giá cho chị Hương', 'Làm khuya vì khách đổi yêu cầu', 'Tăng ca, bản vẽ chưa xong', 'Trả lời việc tới gần 23 giờ']), { dom: 1, ...(P(.35) ? { mood: ['mệt'] } : {}) });
+    if (irrit) E(i, pick(['07:40', '18:50', '19:30']), pick(['Gắt với Bống vì con ăn chậm', 'Cáu chỉ vì nhà bừa', 'Đi làm kẹt xe, bực cả sáng', 'Nói năng cộc lốc với đồng nghiệp, tự thấy bực', 'Bực vì tin nhắn của khách']), { mood: [pick(['cáu', 'bực'])], dom: 5 });
+    if (conf) E(i, '21:30', pick(['Cãi nhau với Quân chuyện ai đón con', 'To tiếng với Quân vì tiền thẻ', 'Cãi nhau với Quân, rồi mỗi người một phòng', 'Mẹ góp ý chuyện dạy con, mình lại to tiếng']), { mood: ['giận'], dom: 2, who: ['Quân'] });
+    if (ache) E(i, pick(['15:00', '16:30', '14:10', '20:00']), pick(['Đau đầu, căng hai bên thái dương', 'Đau đầu từ chiều', 'Lại đau đầu, phải nhắm mắt một lúc']), { sym: 'đau đầu', sev: Math.round(rnd(3, 7)), dom: 3 });
+    if (bill) E(i, '12:30', pick(['Xem sao kê thẻ, lo tiền trả nợ', 'Tính tiền nhà với tiền học, thấy thấp thỏm', 'Nhắc hạn trả nợ, lại thấy lo']), { mood: ['lo'], dom: 0 });
+    if (gym) E(i, we ? '06:45' : '18:20', pick(['Chạy bộ 30 phút quanh hồ', 'Tập yoga 40 phút', 'Đi bộ 45 phút với Thảo']), { act: pick([30, 40, 45]), dom: 3, ...(P(.5) ? { mood: ['nhẹ nhõm'] } : {}) });
+    if (fam) E(i, we ? '10:30' : '19:15', pick(['Ăn cơm cả nhà, Bống kể chuyện lớp', 'Đọc truyện cho Bống trước khi ngủ', 'Đưa Bống đi công viên', 'Nấu cơm cùng Quân', 'Gọi cho mẹ nửa tiếng']), { dom: 2, who: [pick(['Bống', 'Quân', 'Mẹ'])], ...(P(.6) ? { mood: ['vui'] } : {}) });
+    if (P(.05)) E(i, '20:15', pick(['Cà phê với Thảo, nói đủ chuyện', 'Gọi Thảo một lúc']), { dom: 2, who: ['Thảo'], mood: ['nhẹ nhõm'] });
+    /* Tiền */
+    E(i, '12:10', pick(['Cơm trưa', 'Bún chả', 'Cơm văn phòng', 'Phở']), { money: -th(rnd(40, 75) * 1e3), cat: 'Ăn uống', dom: 0 });
+    if (P(we ? .6 : .32)) E(i, '18:10', pick(['Đi chợ', 'Siêu thị', 'Mua đồ ăn cho cả nhà']), { money: -th(rnd(180, 520) * 1e3), cat: 'Ăn uống', dom: 0 });
+    if (P(.3)) E(i, '08:20', pick(['Đổ xăng', 'Grab đi họp', 'Gửi xe tháng']), { money: -th(rnd(50, 130) * 1e3), cat: 'Đi lại', dom: 0 });
+    if (P(.07)) E(i, '17:30', pick(['Đồ dùng học cho Bống', 'Sữa cho Bống', 'Sách tô màu cho Bống']), { money: -th(rnd(120, 420) * 1e3), cat: 'Con cái', dom: 0 });
+    if (buy) E(i, pick(['22:40', '23:10', '23:35', '22:05']), pick(['Chốt đơn váy trên Shopee cho đỡ căng', 'Mua mỹ phẩm, tự thưởng sau ngày mệt', 'Mua tai nghe dù tai nghe cũ còn tốt', 'Đặt đồ trên mạng, sáng ra không nhớ vì sao mua', 'Mua giày giảm giá cho vui']), { money: -th(rnd(190, 780) * 1e3), cat: 'Mua sắm', why: 'feel', dom: 0 });
+    if (P(.035)) E(i, '16:00', pick(['Mua áo mưa', 'Mua đồ gia dụng thay cái hỏng', 'Áo đồng phục']), { money: -th(rnd(150, 420) * 1e3), cat: 'Mua sắm', why: 'need', dom: 0 });
+    if (we && P(.25)) E(i, '19:40', pick(['Xem phim cả nhà', 'Bia với đồng nghiệp cũ', 'Khu vui chơi cho Bống']), { money: -th(rnd(180, 480) * 1e3), cat: 'Giải trí', why: 'social', dom: 0 });
+    if (P(.03)) E(i, '11:00', pick(['Mừng cưới', 'Quà sinh nhật bạn']), { money: -th(rnd(3, 8) * 1e5), cat: 'Hiếu hỉ, biếu', why: 'social', dom: 0 });
+    if (i === N - 20) E(i, '15:20', 'Sửa xe máy, thay nhông xích', { money: -21e5, cat: 'Đi lại', why: 'need', dom: 0 });
+    rec.forEach(r => { if (r.day === dd) E(i, '09:00', r.name, { money: (r.kind === 'in' ? 1 : -1) * (r.name.startsWith('Điện') ? th(rnd(12e5, 17e5)) : r.amt), rid: r.id, dom: 0, ...(r.cat ? { cat: r.cat } : {}) }); }); [card, car].forEach(r => { if (r.day === dd) E(i, '09:00', 'Trả ' + r.name.toLowerCase(), { money: -r.pay, rid: r.id, cat: 'Trả nợ', dom: 0 }); });
+    if (!we && P(.2)) { const w = pick(['Gửi báo giá cho chị Hương', 'Gọi khách nhắc hợp đồng', 'Nộp bản vẽ tầng 3', 'Đặt lịch khám răng', 'Gọi cho mẹ hỏi thăm', 'Dọn hồ sơ dự án']); E(i, '08:40', w, { plan: P(/báo giá|khám/.test(w) ? .72 : stress >= 4 ? .4 : .2) ? 'moved' : 'done', dom: /mẹ/.test(w) ? 2 : /khám/.test(w) ? 3 : 1 }); }
+    if (i >= X1 && i < X1 + 42 && [1, 2, 4].includes(wd)) logs1.push({ date: d, ok: late ? 0 : 1, ...(late ? { why: pick(['Việc gấp', 'Việc gấp', 'Quên']) } : {}) });
+    if (i >= X2 && stress >= 4) logs2.push({ date: d, ok: buy ? 0 : 1, ...(buy ? { why: 'Quá mệt' } : {}) });
+    short = P(late ? .8 : .13); st0 = stress; cf0 = conf;
   }
-  /* Các quãng sau, tùy lựa chọn */
-  const Q = [[84, 111], [112, 139], [140, 364]];
-  Q.forEach(([a, b], p) => {
-    const r = rng(100 + p), c = choice(p), cont = p > 0 && choice(p - 1) === c, n = p === 2 ? 30 : 6;
-    const days = pickN(r, range(a, b).filter(d => !taken.has(d) && d % 7 < 5), n).sort((x, y) => x - y);
-    const mk = (n, m) => pickN(r, range(0, n - 1).map(i => i < m), n);
-    let T;
-    if (c === 'draft') {
-      const [u, um, v, vm] = p === 2 ? [22, 3, 8, 4] : cont ? [5, 1, 1, 1] : [4, 1, 2, 2];
-      T = pickN(r, [...mk(u, um).map(m => ({ m, u: 1 })), ...mk(v, vm).map(m => ({ m, u: 0 }))], n);
-    } else if (c === 'need' && p < 2) T = pickN(r, [[1, 0], [1, 0], [0, 0], [1, 1], [1, 1], [0, 1]].map(([m, clear]) => ({ m, clear })), n);
-    else T = mk(n, p === 2 ? 18 : 4).map(m => ({ m }));
-    T.forEach((t, i) => {
-      const ex = {}; if (c === 'draft') { ex.used = t.u; if (t.u) ex.pre = 'Gửi luôn bản nháp còn xấu.'; }
-      if ('clear' in t) { ex.clear = t.clear; ex.pre = t.clear ? 'Biết phải bắt đầu từ đâu.' : 'Chưa rõ bắt đầu từ đâu.'; }
-      if (c === 'draft' && t.u && t.m) ex.pre = 'Viết nháp rồi mà không dám gửi.';
-      task(r, days[i], 1, t.m, ex); if (t.m && r() < .75) mood(days[i], 'thấp thỏm', '22:30');
-    });
-    const oth = pickN(r, range(a, b).filter(d => !days.includes(d)), Math.round((b - a + 1) / 5)); oth.forEach(d => task(r, d, 0, r() < .24));
-    if (c === 'draft') add({ d: Math.min(days[2] + 1, b), t: '09:20', x: p === 2 ? 'Chị Hương bảo dạo này dễ góp ý cho mình hơn.' : 'Chị Hương nhắn: lần sau gửi bản kỹ hơn chút nhé.', g: [5], dom: 1, who: 'hu', mood: p === 2 ? 'nhẹ nhõm' : 'ngại', side: 1 });
-    if (c === 'draft' && p === 2) add({ d: 236, t: '15:20', x: 'Anh Tuấn tưởng bản nháp là bản cuối, đem trình luôn. Mất một buổi giải thích.', g: [5, 0], dom: 1, who: 'tu', mood: 'căng', side: 1 });
-    if (c === 'keep' && p === 2) add({ d: 236, t: '15:20', x: 'Việc dời rồi cũng xong. Không ai phàn nàn gì.', g: [0], dom: 1 });
-    if (c === 'phone') pickN(r, range(a, b), p === 2 ? 90 : 17).forEach(d => add({ d, t: '20:00', x: 'Để điện thoại ngoài phòng làm việc.', g: [1], dom: 3, phone: 1 }));
-    if (c === 'sunday' && p < 2) { const S = range(a, b).filter(d => d % 7 === 6); [['Dành sáng nay làm hồ sơ. Được hai tiếng.', 1], ['Đưa mẹ đi khám mắt cả buổi sáng.', 0], ['Ngủ tới 9 giờ. Người cần ngủ.', 0], ['Đi đám cưới bạn ở xa.', 0]].forEach(([x, u], i) => add({ d: S[i], t: '10:30', x, g: [0], dom: u ? 1 : 2, sunday: 1, used: u })); }
-    if (c === 'shy') add({ d: a + 9, t: '22:10', x: 'Lại nghĩ tới chuyện hay dời việc. Biết mà chưa muốn động vào.', g: [6], dom: 4 });
-    const set = meal === 'set', M = set ? range(a, b).filter(d => d % 7 === 3) : pickN(r, range(a, b).filter(d => !taken.has(d)), Math.round((b - a + 1) / 9));
-    (set ? M.filter((_, i) => i % 4 !== 2) : M).forEach((d, i) => { const forced = set && i % 3 === 1; add({ d, t: '18:50', x: forced ? 'Ăn cơm với mẹ. Hôm nay đi cho đủ hẹn, hơi gượng.' : 'Ăn cơm với mẹ.', g: [5, 3], dom: 2, who: 'me', meal: 1 }); if (!forced) mood(d, 'vui', '20:20'); });
-    range(a, b).filter(d => !M.includes(d)).forEach(d => { if (r() < .12) mood(d, 'vui', '20:00'); });
-    const cof = pickN(r, range(a, b), p === 2 ? 22 : 3); cof.forEach((d, i) => { add({ d, t: '16:05', x: 'Uống cà phê lúc 4 giờ chiều.', g: [1, 3], dom: 3, coffee: 1 }); if (p === 2 ? i < 3 : i < 1 && p) mood(d, 'cáu', '19:00'); });
-    range(a, b).filter(d => !cof.includes(d)).forEach(d => { if (r() < .13) mood(d, 'cáu', '18:30'); if (r() < .22) mood(d, 'mệt', '19:10'); });
-  });
-  (TALKS[aug] || QUIET).forEach(([d, who, x, said]) => add({ d, t: '20:15', x, g: [5], dom: 2, who, talk: said == null ? undefined : said ? 'said' : 'avoid', after: 1 }));
-  /* Đời thường */
-  const r = rng(77);
-  for (let d = 0; d <= 364; d++) {
-    const p = d < 84 ? -1 : d < 112 ? 0 : d < 140 ? 1 : 2, quiet = r() < .13;
-    if (r() < .7) { const h = Math.max(3.8, 6.1 + (r() - .5) * 2.6 + (p >= 0 && choice(p) === 'phone' ? .7 : 0)), H = Math.floor(h), m = Math.floor((h - H) * 6) * 10; add({ d, t: '07:00', x: `Ngủ ${H} tiếng${m ? ' ' + m : ''}.`, g: [3], dom: 3, sleep: H + m / 60 }); }
-    if (!quiet) pickN(r, d % 7 > 4 ? POOL.filter(q => q[2] !== 1 && !/cả phòng/i.test(q[0])) : POOL, r() < .45 ? 2 : 1).forEach(([x, g, dom, ex]) => add({ d, t: hourOf(x, r), x, g, dom, ...ex }));
-    const [a, mo] = dm(d);
-    if (a === 5) { const v = mo > 5 ? 20 : 18; add({ d, t: '10:00', x: `Nhận lương ${v} triệu.`, g: [4], dom: 0, money: v * 1e6 }); }
-    if (a === 6) { add({ d, t: '09:00', x: 'Tiền nhà 5 triệu.', g: [4], dom: 0, money: -5e6 }); add({ d, t: '09:05', x: 'Gửi mẹ 2 triệu.', g: [4, 5], dom: 2, who: 'me', money: -2e6 }); }
-  }
-  return E;
+  [[8, 'Muốn tối nào cũng được đọc truyện cho Bống'], [44, 'Muốn có nhiều tối ở nhà với con hơn'], [110, 'Ước gì hết nợ thẻ trước Tết'], [150, 'Muốn học lại tiếng Anh, đã nói từ năm ngoái'], [171, 'Vẫn muốn học tiếng Anh cho đàng hoàng']].forEach(([i, x]) => E(i, '22:00', x, { want: 1, dom: x.includes('con') || x.includes('Bống') ? 2 : x.includes('nợ') ? 0 : 4 }));
+  E(N - 1, '08:10', 'Sáng nay dậy vẫn mệt, trong đầu còn việc hôm qua', { mood: ['mệt'], dom: 5 }); E(N - 1, '08:40', 'Gọi Quân hẹn tối nay ăn cơm sớm', { plan: 'open', dom: 2, who: ['Quân'] });
+  const T = (scale, i, ans, hard) => { put('tests', { scale, date: day(i), ans, score: (typeof H !== 'undefined' ? H : require('./health.js')).score(scale, ans), ...(hard != null ? { hard } : {}) }, i); };
+  T('phq9', 20, [1, 2, 2, 3, 1, 1, 1, 0, 0], 1); T('phq9', 95, [1, 1, 2, 2, 1, 1, 1, 0, 0], 1); T('phq9', N - 9, [1, 1, 1, 2, 0, 0, 1, 0, 0], 1); T('gad7', 20, [2, 2, 2, 2, 1, 2, 1], 1); T('gad7', N - 9, [1, 1, 2, 1, 0, 1, 0], 1);
+  T('viec', 60, [4, 3, 2, 4, 4, 2, 1, 1, 3, 2]); T('viec', N - 22, [3, 2, 2, 3, 3, 2, 1, 1, 3, 2]); T('noi', N - 25, [2, 3, 3, 4, 2, 1, 1]); T('ngu', N - 40, [2, 1, 1, 3, 3, 4]); T('song', 30, [2, 1, 1, 1, 2, 2]); T('song', N - 9, [3, 2, 2, 1, 2, 3]);
+  const f = (key, v, i = 2) => put('facts', { key, v, date: day(i), src: 'talk' }, i); f('prio', ['2', '3']); f('area0', 3); f('area1', 2); f('area2', 2); f('area3', 1); f('area4', 2); f('area5', 2); f('workh', 9.5); f('support', 'yes'); f('stress', 4); f('sleep', 6); f('name', 'Lam');
+  put('goals', { title: 'Có quỹ dự phòng 3 tháng', dom: 0, why: 'Để một tháng không có lương không thành chuyện cãi nhau.', target: 9e7, saved: 13e6, by: K.add(today, 270), date: day(20), st: 'on' }, 20);
+  const g2 = put('goals', { title: 'Bốn tối mỗi tuần ở nhà trước 19 giờ', dom: 2, why: 'Bống sắp vào lớp Một. Mình không muốn chỉ gặp con lúc con đã ngủ.', date: day(40), by: K.add(today, 90), st: 'on' }, 40);
+  put('exps', { title: 'Không mở laptop sau 21:00 vào tối Hai, Ba, Năm', k: 'try', dom: 1, about: 'Những ngày làm việc muộn, hôm sau ngủ dưới 6 tiếng nhiều hơn.', when: 'Khi Bống lên giường, mình cất laptop vào ngăn kéo', small: 'Chỉ tối thứ Hai', risk: 'Khách gọi gấp', metric: 'late_work', guess: 'Bớt được một nửa số tối làm muộn', from: day(X1), days: 42, end: day(X1 + 41), st: 'done', learn: 'keep', note: 'Không phải tối nào cũng giữ được. Nhưng nói trước với chị Hương thì gần như không ai gọi nữa.', goal: g2.id, logs: logs1 }, X1);
+  const o3 = []; for (let i = 100; i < 114; i += 1) o3.push({ date: day(i), ok: i < 105 ? 1 : 0, ...(i < 105 ? {} : { why: pick(['Quên', 'Không còn thấy cần', 'Quá mệt']) }) }); put('exps', { title: 'Ghi lại từng khoản chi ngay khi trả tiền', k: 'try', dom: 0, when: 'Khi trả tiền xong, mình ghi luôn', small: 'Chỉ ghi khoản trên 100 nghìn', metric: 'opt', guess: 'Sẽ tiêu ít hơn', from: day(100), days: 14, end: day(113), st: 'done', learn: 'drop', note: 'Ghi được 5 ngày rồi quên. Dán sao kê mỗi tuần một lần nhanh hơn.', logs: o3 }, 100);
+  put('exps', { title: 'Để qua đêm mọi món trên 200 nghìn', k: 'try', dom: 0, about: 'Ngày căng thẳng, mua theo cảm xúc nhiều hơn.', when: 'Khi muốn chốt đơn vào buổi tối, để vào giỏ và xem lại lúc ăn trưa hôm sau', small: 'Chỉ áp dụng ngày thấy căng', risk: 'Hàng giảm giá trong ngày', metric: 'feel_buy', guess: 'Bớt được một nửa', from: day(X2), days: 28, st: 'on', logs: logs2 }, X2);
+  put('exps', { title: 'Chưa nhận thêm dự án tới hết quý', k: 'keep', dom: 1, about: 'Có lời mời làm thêm cuối tuần', want: 'Giữ cuối tuần cho Bống', mine: 'Mình trả lời được, không cần ai cho phép.', from: day(130), days: 90, st: 'on', logs: [] }, 130);
+  [['Quản lý khách hàng', 4, 4, 'Kèm một bạn mới', 'Ba khách cũ quay lại ký tiếp trong năm nay'], ['Tiếng Anh giao tiếp', 2, 4, 'Đăng ký một buổi học thử', ''], ['Đọc bản vẽ kỹ thuật', 3, 4, 'Nhờ anh Dũng xem cùng một hồ sơ', 'Tự đọc được hồ sơ nhà phố']].forEach(k => put('skills', { name: k[0], now: k[1], need: k[2], next: k[3], ...(k[4] ? { proof: k[4] } : {}), date: day(70) }));
+  put('options', { title: 'Ở lại, xin đổi cách chia việc', about: 'Công việc', gain: 'Giữ thu nhập ổn định, quen người quen việc', cost: 'Có thể chị Hương không đồng ý', know: 'Chị Hương có chịu bỏ họp tối không' }); put('options', { title: 'Chuyển sang vị trí nội bộ khác', about: 'Công việc', gain: 'Ít họp với khách', cost: 'Mất một khoản thưởng dự án', know: 'Phòng Vận hành có đang tuyển không' });
+  put('health', { kind: 'cond', x: 'Viêm xoang nhẹ', date: '2021' }); put('health', { kind: 'allergy', x: 'Dị ứng tôm' }); put('health', { kind: 'med', x: 'Thuốc giảm đau thông thường khi đau đầu, khoảng 2 lần mỗi tháng' });
+  put('lines', { x: 'Mình không ghét Quân. Mình chỉ mệt.', date: day(118) }, 118); put('lines', { x: 'Mua đồ lúc 11 giờ đêm chưa bao giờ làm mình hết căng.', date: day(150) }, 150);
+  put('talks', { topic: 'nguoi', date: day(118), title: 'Cãi nhau với Quân chuyện đón con', told: ['Chuyện xảy ra: Quân quên đón Bống, mình phải bỏ dở cuộc họp.', 'Lúc đó mình nghĩ: Quân coi việc của mình là việc phụ.', 'Mình cần được báo trước.'], read: [{ x: '“Coi là việc phụ” là điều bạn suy ra, Quân chưa nói vậy.', sure: 'Khá chắc', ok: 'yes' }, { x: 'Trong ba lần cãi gần nhất, hai lần rơi vào ngày bạn ngủ dưới 6 tiếng.', sure: 'Ít lần, có thể trùng hợp', ok: 'yes' }], miss: ['Quân kể chuyện hôm đó thế nào'], next: 'Hỏi Quân một câu: hôm đó anh kẹt gì?' }, 118);
+  return data;
 }
-
-
-/* Đổi sang dạng của ứng dụng, dời về 365 ngày gần nhất tính tới hôm nay */
-const NAME = { me: 'mẹ', ph: 'Phong', hu: 'chị Hương', em: 'em trai', tu: 'anh Tuấn' };
-return (K, today, c = 'draft') => {
-  const o = K.blank(), start = K.add(today, -364);
-  o.entries = buildLife(p => p === undefined ? undefined : c, null, null).map((e, i) => {
-    const x = e.plan ? e.x.replace(/^((?:Phải gửi|[^.]+)[^.]*\.).*$/s, '$1') : e.x;
-    const r = { id: 'lam-' + e.id, u: 1 + i, date: K.add(start, e.d), t: e.t, x, dom: e.dom ?? null, mood: e.mood ? [e.mood] : [], who: e.who ? [NAME[e.who]] : [] };
-    ['sleep', 'money', 'dur'].forEach(k => { if (e[k]) r[k] = e[k]; }); if (e.plan) r.plan = e.plan.st; if (e.want) r.want = 1; return r;
-  });
-  return o;
-};
-})();
-if (typeof module !== 'undefined') module.exports = LAM;
+if (typeof module !== 'undefined') module.exports = SAMPLE;
