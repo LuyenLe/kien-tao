@@ -5,7 +5,8 @@ Làm theo yêu cầu của CEO sáng 25/12/2026 ("tự động làm cho tới kh
 ## Mở
 
 - Nhanh nhất: `python3 app/build.py kien-tao.html` rồi bấm đúp tệp vừa tạo. Một tệp, không cần mạng, dữ liệu nằm trong trình duyệt của máy đó.
-- Dạng cài lên điện thoại (PWA): cần một địa chỉ https để đặt các tệp trong thư mục này. Chưa chọn nơi đặt.
+- CEO chọn ngày 26/12/2026: chỉ dùng trên máy tính, chưa đặt lên địa chỉ web nào. Phần cài lên điện thoại (PWA) để đó, không dùng.
+- Luôn mở bằng cùng một trình duyệt. Trên Chromium đã thử: đổi thư mục, đổi tên hoặc thay tệp bằng bản mới thì dữ liệu vẫn còn. Đổi trình duyệt, đổi tài khoản trình duyệt hoặc xóa dữ liệu duyệt web thì không còn.
 
 ## Có gì
 

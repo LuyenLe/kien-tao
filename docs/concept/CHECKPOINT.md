@@ -13,7 +13,9 @@
 | `vision-reconciliation.html` | Nền [PROPOSED]: nguồn, đối chiếu, kiến trúc, dữ liệu đời sống |
 | `prototype/`, `visual-concept.html`, `creator-loop-concept.svg`, `FOUNDER_REVIEW.md` | Hướng cũ, đã dừng. Giữ để đối chiếu, không sửa, không dùng làm căn cứ |
 
-**Còn chờ Founder:** nơi đặt ứng dụng để cài lên điện thoại; chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `app/README.md`.
+**CEO chọn 26/12/2026:** chỉ dùng trên máy tính, không tìm nơi đặt web.
+
+**Còn chờ Founder:** chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `app/README.md`.
 
 **Còn thiếu nguồn:** trao đổi gốc ngày 14/11 và 22/11/2026 không truy cập được.
 
