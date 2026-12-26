@@ -52,9 +52,13 @@ const days = mo => mo >= 1 ? `${tr(Math.round(mo * 10) / 10)} tháng` : `${Math.
 /* Từ hôm nay tới cuối tháng còn tiêu được bao nhiêu mỗi ngày mà không âm */
 function ahead(data, today) {
   const S = snapshot(data, today), m = month(data, ym(today), today), left = dim(m.m) - +today.slice(8) + 1, goal = sum(live(data.goals).filter(g => g.target && g.st !== 'done' && g.st !== 'drop' && g.by && g.by > today), g => Math.max(0, g.target - (g.saved || 0)) / Math.max(1, monthsTo(today, g.by))), inTotal = m.inc + m.comeSum;
-  const free = inTotal - m.spent - m.dueSum;
-  return { ...m, left, inTotal, goal, free, perDay: inTotal ? free / left : undefined, usual: S.living ? S.living / 30.4 : undefined };
+  /* Ghi thiếu khoản chi thì con số sẽ đẹp giả: khi ghi được dưới nửa mức thường, tính theo mức thường và nói rõ */
+  const seen = sum(m.tx.filter(e => e.money < 0 && !e.rid), e => -e.money), past = +today.slice(8) - 1, norm = S.living ? S.living / 30.4 * past : undefined, few = past >= 3 && (norm === undefined ? seen === 0 : seen < norm / 2), est = few && norm !== undefined;
+  const free = inTotal - m.spent - m.dueSum - (est ? norm - seen : 0);
+  return { ...m, few, est, guess: est ? norm - seen : 0, left, inTotal, goal, free, perDay: inTotal ? free / left : undefined, usual: S.living ? S.living / 30.4 : undefined };
 }
+/* Còn bao lâu mới đủ ba tháng dự phòng nếu để dành hết phần dư; quá lâu thì nói thẳng là cách này chưa đủ */
+const toThree = S => { if (!(S.net > 0) || S.liquid === undefined || !S.need) return ''; const gap = Math.max(0, 3 * S.need - S.liquid); if (!gap) return ''; const n = Math.ceil(gap / S.net); return n <= 36 ? `Để dành hết phần dư thì khoảng ${n} tháng nữa đủ ba tháng dự phòng.` : `Phần dư ${short(S.net)} mỗi tháng còn quá ít để tới được ba tháng dự phòng. Cần giảm một khoản lớn, hoặc thêm thu nhập.`; };
 const monthsTo = (a, b) => Math.max(.5, K.diff(a, b) / 30.4);
 const goalPlan = (g, net, today) => { const left = Math.max(0, (g.target || 0) - (g.saved || 0)), o = { left }; if (g.by && g.by > today) { o.mo = monthsTo(today, g.by); o.need = left / o.mo; if (net !== undefined) o.fit = o.need <= net; } if (net > 0 && left) { o.at = left / net; const d = K.D(today); d.setMonth(d.getMonth() + Math.ceil(o.at)); o.when = K.iso(d); } return o; };
 
@@ -101,6 +105,6 @@ const FORMULA = {
   interest: ['Tiền lãi mỗi tháng', 'Cộng (dư nợ × lãi suất năm ÷ 12)', 'Phần tiền trả mà không làm nợ nhỏ đi. Lãi thật của từng nơi có thể tính theo ngày nên lệch chút ít.'],
   level: ['Mức an toàn', 'Mong manh: chi vượt thu, hoặc dự phòng dưới 1 tháng, hoặc trả nợ trên 40%. Đang gây dựng: dự phòng 1 đến 3 tháng. Khá vững: 3 đến 6 tháng. Vững: từ 6 tháng, trả nợ dưới 20%.', 'Cách xếp này do Kiến Tạo đặt ra để dễ nhìn, không phải xếp hạng tín dụng.']
 };
-return { month, snapshot, ahead, payoff, odd, drift, reasons, goalPlan, monthsTo, book, fullMonths, shift, ym, dim, mName, short, M, pct, tr, days, median, sum, FORMULA };
+return { month, snapshot, ahead, payoff, odd, drift, reasons, goalPlan, toThree, monthsTo, book, fullMonths, shift, ym, dim, mName, short, M, pct, tr, days, median, sum, FORMULA };
 })();
 if (typeof module !== 'undefined') module.exports = FIN;
