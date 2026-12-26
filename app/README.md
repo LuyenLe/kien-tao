@@ -1,6 +1,6 @@
 # Kiến Tạo, ứng dụng [PROPOSED, chưa merge, chưa phát hành]
 
-Biết điều gì đang thật sự giữ bạn lại, và thay đổi nào có tác dụng. Chạy hoàn toàn trên máy, không tài khoản, không gửi dữ liệu, không chi phí.
+Biết nên làm gì với sức khỏe, tiền bạc, tâm trạng và công việc của mình: khám, kết luận có căn cứ, kế hoạch từng tuần, tái khám và chỉnh. Chạy hoàn toàn trên máy, không tài khoản, không gửi dữ liệu, không chi phí.
 
 ## Chạy
 
@@ -14,8 +14,9 @@ Biết điều gì đang thật sự giữ bạn lại, và thay đổi nào có
 | [Chiến lược](../docs/product/01_CHIEN_LUOC.md) | Vì sao người ta cần, và trả tiền |
 | [Thiết kế](../docs/product/02_THIET_KE.md) | Hành trình, kiến trúc, quyết định đã chọn |
 | [Kiểm thử và giới hạn](../docs/product/03_KIEM_THU_VA_GIOI_HAN.md) | Phần thật, phần mô phỏng, điều chưa chắc |
+| [Để chuyên gia thẩm định](../docs/product/05_DE_CHUYEN_GIA_THAM_DINH.md) | Quy tắc, ngưỡng, nguồn của từng chương trình |
 | [CEO tự kiểm](../docs/product/04_CEO_TU_KIEM.md) | 15 phút |
 
-Người đồng hành trong ứng dụng chạy theo quy tắc soạn sẵn. AI Coach vẫn khóa theo E-06, C-02, C-08. Không chẩn đoán, không thay bác sĩ, chuyên gia tâm lý hay tư vấn tài chính.
+Bốn chuyên gia và người đồng hành trong ứng dụng chạy theo quy tắc soạn sẵn. AI Coach vẫn khóa theo E-06, C-02, C-08. Không chẩn đoán, không thay bác sĩ, chuyên gia tâm lý hay tư vấn tài chính.
 
 Không sửa Charter, FOUNDER_DECISIONS, PRD. OQ-02, OQ-03, OQ-05 vẫn mở.

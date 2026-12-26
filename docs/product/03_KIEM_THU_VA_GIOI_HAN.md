@@ -6,8 +6,8 @@
 
 | Bộ | Kết quả | Chạy |
 |---|---|---|
-| Phép tính | 44 đạt, 0 sai | `node app/tests/unit.test.js` |
-| Bấm thật trên trình duyệt, 11 nhóm | 77 đạt, 0 sai, khoảng nửa phút | `node app/tests/e2e.js` (cần Playwright) |
+| Phép tính | 56 đạt, 0 sai | `node app/tests/unit.test.js` |
+| Bấm thật trên trình duyệt, 12 nhóm | 90 đạt, 0 sai, khoảng một phút | `node app/tests/e2e.js` (cần Playwright) |
 
 ## Những hành trình đã đi hết từ đầu tới cuối
 
@@ -16,6 +16,10 @@
 | Người mới → bức tranh đầu tiên → đóng mở lại vẫn còn | Được |
 | Bỏ qua mọi câu, nhập sai, quay lại | Được, không có số bịa |
 | **Mười hai tuần của một người mới, chỉ điền mỗi tuần một lần** (tua đồng hồ): thấy điều lặp lại → thử thay đổi → sau 28 ngày được báo "nghiêng về phía đỡ hơn, có thể là tình cờ" → thử thêm → "có khác" → giữ lại | Được. Dữ liệu giả được cài sẵn một quy luật rõ |
+| **Mất ngủ:** khám → kết luận → chốt khung nằm → việc mỗi ngày → nhật ký ngủ → tái khám, nới thêm 15 phút | Được |
+| **Tiền:** khám → số liệu → kế hoạch từng tháng → kéo thử → khám lại không trùng | Được |
+| **Ca không được tự làm:** ngưng thở, huyết áp 185/125, ý nghĩ làm đau mình, từng hưng cảm, uống nặng hằng ngày, rối loạn ăn uống, mang thai | Dừng hoặc đổi cách làm đúng như thiết kế |
+| Cả 24 chương trình đi hết mọi lần tái khám; 300 hồ sơ khám ngẫu nhiên | Không lỗi, không chữ hỏng |
 | Trò chuyện → sửa → bỏ chọn → lưu → thành thay đổi | Được |
 | Ghi, sửa, xóa, hoàn tác, tìm, lọc | Được |
 | Khai tiền, dán sao kê, tệp CSV, mức chi, nợ, mục tiêu, xuất CSV | Được, số khớp tính tay |
@@ -62,3 +66,7 @@ Trên 300 cuộc đời ngẫu nhiên, không có quy luật nào, mỗi cuộc 
 - Chỉ thử trên Chromium. Chưa thử Safari, Firefox, điện thoại thật.
 - Dữ liệu nằm trong một trình duyệt trên một máy. Xóa dữ liệu trình duyệt là mất, nếu chưa sao lưu. Quên mật khẩu là mất.
 - Chưa có người độc lập rà soát bảo mật.
+- **Nội dung chuyên môn chưa có người hành nghề nào thẩm định.** Quy tắc viết từ hướng dẫn đã công bố, phần lớn của nước ngoài. Cần thẩm định trước khi đưa cho người khác dùng. Danh sách để duyệt: `05_DE_CHUYEN_GIA_THAM_DINH.md`.
+- Chưa kiểm được bằng nguồn gốc: mức tối thiểu 5 giờ của khung nằm (đang dùng 5 giờ 30), một bậc thuế cao, và một số đường dây hỗ trợ chưa gọi thử.
+- Hỏi đáp tìm theo từ khóa. Câu hỏi lạ sẽ không có câu trả lời.
+- Chưa có phần khám cho trẻ em, thai kỳ, bệnh mạn tính đang điều trị.

@@ -2,6 +2,20 @@
 
 **[PROPOSED]** 26/12/2026
 
+## Bốn chuyên gia
+
+| Bước | Có gì |
+|---|---|
+| Khám | Bốn bộ câu hỏi, mỗi bộ 3 đến 4 phần. Câu nào cũng nói vì sao hỏi, bỏ qua được. Tiền khai ở đây đi thẳng vào phần số liệu |
+| Kết luận | Một điều quan trọng nhất, các điều khác xếp theo thứ tự, căn cứ, chỗ chưa chắc, khi nào cần người thật, nguồn |
+| Hội chẩn | Gộp cả bốn, chọn việc làm trước và nói vì sao. Việc khẩn luôn đứng đầu |
+| Chương trình | 24 chương trình, từ 1 đến 12 tuần, tính theo số của từng người |
+| Tái khám | Mỗi 7 ngày: xem đã làm gì, kết quả đổi thế nào, rồi chỉnh. Có thể chuyển chương trình khác hoặc chỉ đi khám |
+| Hỏi | 52 câu trả lời viết sẵn, ghép với số của người hỏi. Không biết thì nói không biết |
+| Công cụ | Lãi thật, lương thực nhận 2026, gộp nợ, sổ huyết áp, nên kiểm tra gì, gỡ ý nghĩ, danh sách lo, mở đầu chuyện khó |
+
+Ví dụ khác biệt chuyên môn: mất ngủ và thiếu ngủ được tách riêng vì chữa ngược nhau; có dấu hiệu ngưng thở thì không cho tự tập ngủ; từng có cơn hưng cảm hoặc động kinh thì không cắt giờ nằm; uống rượu nặng hằng ngày thì không cho tự cắt đột ngột.
+
 ## Hành trình người dùng
 
 1. **Ngày đầu, khoảng 5 phút.** Chọn điều đang nặng → tự thấy sáu phần thế nào → hai điều quan trọng nhất → vài con số. Ra ngay: bản đồ sáu phần, một điểm nên nhìn trước, các phép tính từ số vừa đưa. Bỏ qua câu nào cũng được.
@@ -44,9 +58,10 @@ HTML, CSS, JavaScript thuần, không thư viện, không máy chủ, không chi
 | `finance.js`, `health.js` | Phép tính tiền; bộ câu hỏi, triệu chứng, dấu hiệu nguy hiểm |
 | `insight.js` | Điều lặp lại, so sánh, chỗ chưa khớp, điểm nên nhìn trước, đánh giá thay đổi |
 | `coach.js` | Chín chủ đề trò chuyện; chỗ cắm AI thật, đang khóa |
+| `expert.js`, `programs.js`, `know.js` | Khám và kết luận, 24 chương trình và tái khám, hỏi đáp |
 | `store.js` | Lưu trên máy, nhiều cửa sổ, mật khẩu |
 | `sample.js` | Sáu tháng của Lam, nhân vật hư cấu |
-| `base`, `home`, `talk`, `life`, `money`, `see`, `mine` | Giao diện |
+| `base`, `home`, `clinic`, `talk`, `life`, `money`, `see`, `mine` | Giao diện |
 
 Riêng tư: trang tự chặn mọi kết nối ra ngoài. Mật khẩu: PBKDF2 600.000 vòng, AES-GCM. Xóa để lại dấu trống, không giữ nội dung.
 
@@ -54,7 +69,7 @@ Riêng tư: trang tự chặn mọi kết nối ra ngoài. Mật khẩu: PBKDF2 
 
 | Quyết định | Vì sao |
 |---|---|
-| Người đồng hành chạy theo quy tắc, không phải AI tạo sinh | Điều kiện E-06, C-02, C-08 chưa đáp ứng. Giao diện và gói dữ liệu cho AI thật đã có sẵn |
+| Bốn chuyên gia và người đồng hành chạy theo quy tắc, không phải AI tạo sinh | Điều kiện E-06, C-02, C-08 chưa đáp ứng. Giao diện và gói dữ liệu cho AI thật đã có sẵn |
 | Không dùng WHO-5, CFPB, CBI | Giấy phép không cho dùng thương mại, hoặc chưa xác minh được |
 | Bỏ nhắc nhở, chuỗi ngày, điểm số | Theo nguyên tắc không tạo áp lực |
 | Không tự đồng bộ | OQ-05 còn mở. Dùng tệp sao lưu và gộp |

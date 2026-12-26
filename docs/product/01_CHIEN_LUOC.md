@@ -4,20 +4,22 @@
 
 ## Kiến Tạo là gì
 
-Mỗi tuần vài phút, Kiến Tạo cho bạn biết **điều gì đang thật sự giữ bạn lại, và thay đổi nào có tác dụng**, dựa trên chính đời sống của bạn.
+Kiến Tạo là **chuyên gia riêng về sức khỏe, tài chính, tâm lý và phát triển bản thân**, cùng nhìn một người và cùng chọn việc nên làm trước.
 
-Vòng lặp: kể hoặc điền nhanh → thấy các phần cuộc sống kéo nhau thế nào → chọn một điều nên gỡ trước → thử một thay đổi nhỏ → đo bằng số của chính mình → giữ, chỉnh hoặc bỏ.
+Vòng lặp: khám khoảng 3 phút → kết luận có căn cứ → kế hoạch từng tuần theo số của bạn → việc mỗi ngày → tái khám sau 7 ngày, chỉnh kế hoạch → tới khi xong hoặc cần gặp người thật.
+
+Phần ghi chép, trò chuyện và tìm điều lặp lại vẫn còn, làm nguồn dữ liệu cho bốn chuyên gia. Đổi hướng theo phản hồi của CEO ngày 26/12/2026: ứng dụng phải là chuyên gia, không chỉ hỏi và ghi.
 
 ## Đã có ChatGPT, sổ tay, ứng dụng chi tiêu và ứng dụng sức khỏe, vì sao vẫn trả tiền?
 
 | Đang dùng | Làm tốt | Không làm được | Kiến Tạo làm |
 |---|---|---|---|
-| ChatGPT | Trả lời ngay, nói hay | Không có số liệu nhiều tháng của bạn, dễ chiều ý, không quay lại hỏi "đã khác chưa" | Mỗi nhận định kèm số ngày, ngày ngoại lệ, cách giải thích khác. Mỗi thay đổi có so trước và sau |
+| ChatGPT | Trả lời ngay, nói hay | Không có số liệu nhiều tháng của bạn, dễ chiều ý, không quay lại hỏi "đã khác chưa" | Khám đủ câu cần hỏi, ra kế hoạch nhiều tuần, tự quay lại tái khám và chỉnh theo số thật. Có nguồn, có chỗ chưa chắc |
 | Sổ ghi chép | Tự do, riêng tư | Không tự nối các ngày lại | Đọc câu thường thành dữ liệu, tự tìm điều hay đi cùng nhau |
 | Ứng dụng chi tiêu | Biết tiền đi đâu | Không biết **vì sao** | Nối tiền với giấc ngủ, căng thẳng, cãi vã |
 | Ứng dụng sức khỏe | Biết ngủ mấy tiếng | Không biết điều gì trong ngày làm bạn ngủ ít | Nối giấc ngủ với công việc, tiền, người thân |
 
-**Một câu:** các ứng dụng kia mỗi cái giữ một mảnh; Kiến Tạo là nơi các mảnh nói chuyện với nhau, rồi cho bạn biết cách bạn thử có tác dụng không.
+**Một câu:** các ứng dụng kia mỗi cái giữ một mảnh; Kiến Tạo hội chẩn cả bốn, nói việc nào làm trước và vì sao, rồi theo tới khi có thay đổi.
 
 Đây là giả thuyết. Chưa có người dùng thật nào trả tiền. Cách kiểm: xem mục cuối.
 

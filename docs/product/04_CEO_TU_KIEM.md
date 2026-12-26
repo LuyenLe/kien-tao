@@ -14,18 +14,18 @@ Luôn mở bằng cùng một trình duyệt.
 
 Bấm **Xem thử với dữ liệu mẫu**.
 
-1. **Hôm nay:** có hiểu ngay điều nào nên nhìn trước, và vì sao không?
-2. Bấm **Xem vì sao**, rồi mở một bằng chứng. Có thấy từng ngày thật và ngày ngoại lệ không?
-3. **Cuộc sống → Tài chính:** bấm vào một con số. Công thức có rõ không?
-4. **Trò chuyện → Công việc:** nó có nhớ lần trước và hỏi tiếp không? Trả lời tới cuối. Bản tóm tắt có đúng điều vừa nói không?
-5. **Thay đổi:** mở một thay đổi đã xong. Nó có dám nói "chưa thấy khác rõ" không?
+1. **Hôm nay:** có biết ngay nên làm việc gì trước, và vì sao không?
+2. **Tài chính:** kéo thanh "bớt chi mỗi tháng". Ngày hết nợ đổi theo. Có tin được không?
+3. **Sức khỏe:** mở một điểm khác trong danh sách. Lời khuyên có cụ thể như chuyên gia nói không?
+4. **Hôm nay → Tái khám:** nó có đọc đúng tuần vừa rồi và chỉnh kế hoạch không?
+5. **Hỏi:** gõ "Nên trả nợ trước hay để dành trước". Rồi gõ một câu khó. Nó có chịu nói không biết không?
 
 ## Phần 2. Làm người mới, 7 phút
 
 Bấm **Thoát**, rồi **Bắt đầu**. Có thể gõ số bịa.
 
 1. Có câu nào khó hiểu, hoặc thấy bị phán xét không?
-2. Bức tranh đầu tiên có nói được điều gì đáng nghĩ không?
+2. Bấm **Khám** một lĩnh vực. Kết luận có đúng với người vừa khai không? Bắt đầu thử một chương trình.
 3. Nút **+** : gõ "Tối qua ngủ 5 tiếng, sáng ăn phở với An 55k". Nó đọc đúng không?
 4. Đóng trình duyệt, mở lại. Dữ liệu còn không?
 
@@ -40,6 +40,7 @@ Nút menu (hoặc cột bên trái trên máy tính) → **Của mình**.
 
 - Tự làm được cả ba phần mà không cần hỏi ai.
 - Có ít nhất một lúc nghĩ "cái này ChatGPT không làm cho mình được".
+- Thấy như có người biết việc đang giúp, không phải tờ khai.
 - Muốn mở lại vào tuần sau.
 
 ## Nên trả lại khi
