@@ -63,7 +63,7 @@ function read(text, known = []) {
   const pl = s.replace(/(?:quyết|ổn|nhất|xác|khẳng|quy|kiên|giả|chỉ|phủ|cố|nhận) định/giu, ' ').replace(/(?<=\p{Ll} )Mai(?!\p{L})/gu, ' '), VERB = '(?:gửi|nộp|làm|gọi|mua|trả|đi|viết|đặt|sửa|xong|hỏi|nói|học|đọc|dọn|đóng|chuẩn bị|hoàn thành|trình|chốt|hẹn)';
   if (!has(pl, 'đã|rồi|không cần|chưa cần|không định|chẳng cần|hôm qua') && has(pl, `ngày mai|sáng mai|chiều mai|tối mai|mai|ngày kia|tuần sau|tháng sau|sẽ|định|hứa|(?:phải|cần|nhớ)\\s+${VERB}`)) put('plan', 1, 'Dự định', 'việc sẽ làm');
   if (has(s, '(?:mình|tôi|em|con)?\\s*(?:muốn|mong|ước gì|ước mình)') && !has(s, 'không muốn|chẳng muốn|(?:nó|họ|khách|mẹ|sếp|bố|chồng|vợ) muốn')) put('want', 1, 'Điều muốn', 'giữ trong Của mình');
-  o.day = has(s, 'hôm kia') ? -2 : has(s, 'hôm qua|tối qua|chiều qua|sáng qua|đêm qua') ? -1 : 0;
+  o.day = has(s, 'hôm kia') ? -2 : has(s, 'hôm qua|tối qua|chiều qua|sáng qua|đêm qua') ? (o.chips.some(c => c.k === 'sleep') && !has(s, 'hôm qua') ? 0 : -1) : 0; /* "tối qua ngủ 5 tiếng" là giấc ngủ ghi cho sáng nay */
   const ks = o.chips.map(c => c.k), fam = o.chips.some(c => c.k === 'who' && (KIN.includes(c.v) || c.v === 'ba') && c.v !== 'sếp');
   o.dom = ks.includes('sym') ? 3 : has(s, 'họp|dự án|khách|sếp|công ty|báo giá|bản vẽ|deadline|đồng nghiệp|công việc|nộp|hồ sơ') ? 1 : ks.includes('sleep') || has(s, 'chạy bộ|tập|đau|ốm|khám|thuốc|đi bộ|ngủ') ? 3 : fam ? 2 : has(s, 'đọc sách|học|khóa học|nhận ra|bài học') || ks.includes('want') ? 4 : ks.includes('money') ? 0 : ks.includes('who') ? 2 : null;
   return o;
