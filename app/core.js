@@ -75,69 +75,12 @@ const entry = (text, chips, date, extra = {}) => {
   return e;
 };
 
-/* ---------- Tìm khuôn mẫu ----------
-   So nhóm có điều A với nhóm không có. Dùng phép thử chính xác Fisher, chỉnh cho việc so rất nhiều cặp
-   (Benjamini-Hochberg), đòi hai nửa thời gian cùng chiều. Chỉ nói "đi cùng", không nói "vì". */
+/* Xác suất gặp chênh lệch lớn chừng này nếu hai điều không liên quan (Fisher, hai phía) */
 const LF = [0]; const lf = n => { while (LF.length <= n) LF.push(LF[LF.length - 1] + Math.log(LF.length)); return LF[n]; };
 function fisher(a, n1, b, n2) {
   const k = a + b, n = n1 + n2, base = lf(n1) + lf(n2) + lf(k) + lf(n - k) - lf(n), P = x => Math.exp(base - lf(x) - lf(n1 - x) - lf(k - x) - lf(n2 - k + x)), p0 = P(a) * (1 + 1e-9); let p = 0;
   for (let x = Math.max(0, k - n2); x <= Math.min(k, n1); x++) { const q = P(x); if (q <= p0) p += q; } return Math.min(1, p);
 }
-const STOP = new Set('và là của thì mà có không một cho với được các những này đó khi đã đang sẽ ở ra vào lên xuống lại cũng rất quá mình tôi bạn nó họ gì cả hết rồi xong chưa thấy bị đi đến tới từ trong ngoài trên dưới hơn nữa như nên vì do nếu hay hoặc thôi vậy ngày hôm nay qua mai sáng trưa chiều tối đêm giờ phút tiếng lúc cái con việc người chuyện làm để về theo sau trước còn chỉ vẫn mới luôn nhiều ít hai ba bốn năm sáu bảy tám chín mười tháng tuần phải ăn anh chị em cô chú bác'.split(' '));
-/* Tiếng Việt: một âm tiết đứng riêng thường vô nghĩa, nên chỉ nhận vài từ đơn rõ nghĩa; còn lại dùng cặp hai âm tiết */
-const SOLO = new Set('họp gửi nộp chạy tập đọc học nấu rượu bia nhậu phim game bơi thiền karaoke golf'.split(' '));
-const MW = new Set(MOODS.flatMap(m => m.split(' ')));
-const grams = x => { const o = new Set(); N(x).toLowerCase().split(/[^\p{L}\s]+/u).forEach(seg => { const w = seg.trim().split(/\s+/).filter(Boolean); for (let i = 0; i < w.length; i++) { const one = w[i], two = w[i + 1] && one + ' ' + w[i + 1]; if (SOLO.has(one)) o.add(one); if (two && !(STOP.has(one) && STOP.has(w[i + 1])) && !MW.has(one) && !MW.has(w[i + 1])) o.add(two); } }); return o; };
-function patterns(entries, today) {
-  const E = entries.filter(e => !e.del && e.date <= today), days = new Map(), first = E.reduce((m, e) => e.date < m ? e.date : m, today);
-  E.forEach(e => { if (!days.has(e.date)) days.set(e.date, []); days.get(e.date).push(e); });
-  const U = [...days.keys()].sort(), out = [], span = diff(first, today) + 1;
-  if (U.length < 14) return { list: [], days: U.length, span, tested: 0 };
-  const F = new Map(), put = (k, u) => { if (!F.has(k)) F.set(k, new Set()); F.get(k).add(u); };
-  const spend = U.map(d => days.get(d).reduce((s, e) => s + Math.max(0, -(e.money || 0)), 0)), pos = spend.filter(Boolean).sort((a, b) => a - b), hi = pos.length >= 12 ? pos[Math.floor(pos.length * .8)] : Infinity;
-  U.forEach((d, i) => { days.get(d).forEach(e => { (e.mood || []).forEach(m => put('mood:' + m, d)); (e.who || []).forEach(p => put('who:' + p, d)); if (e.sleep) put(e.sleep < 6 ? 'sleep:short' : 'sleep:ok', d); if (!e.plan && !e.sleep) grams(e.x).forEach(g => put('kw:' + g, d)); }); if (spend[i] >= hi) put('spend:high', d); if ([0, 6].includes(D(d).getDay())) put('day:weekend', d); });
-  const cand = [];
-  const run = (units, feats, outs, scope) => {
-    const half = units[Math.floor(units.length / 2)], hf = u => (scope === 'plan' ? u.date : u) < (scope === 'plan' ? half.date : half);
-    outs.forEach(([ok, Os, base]) => { const univ = base ? units.filter(u => base.has(u)) : units; feats.forEach((A, fk) => {
-      if (fk === ok || fk.split(':')[0] === 'sleep' && ok.startsWith('sleep')) return;
-      let a = 0, n1 = 0, b = 0, n2 = 0, h = [0, 0, 0, 0, 0, 0, 0, 0];
-      univ.forEach(u => { const i = A.has(u), o = Os.has(u), q = hf(u) ? 0 : 4; if (i) { n1++; h[q + 1]++; if (o) { a++; h[q]++; } } else { n2++; h[q + 3]++; if (o) { b++; h[q + 2]++; } } });
-      if (n1 < 4 || n2 < 6 || a + b < 4) return;
-      /* Một câu lặp y nguyên, luôn kèm sẵn cảm xúc: chỉ nhắc lại điều người dùng đã viết, không phải khuôn mẫu */
-      if (scope === 'day' && fk.startsWith('kw:') && ok.startsWith('mood:')) { const g = fk.slice(3), m = ok.slice(5), tx = new Set(); let own = 0; univ.forEach(u => { if (A.has(u) && Os.has(u)) { const l = days.get(u).filter(e => grams(e.x).has(g)); if (l.some(e => (e.mood || []).includes(m))) own++; l.forEach(e => tx.add(e.x)); } }); if (own > a * .7 && tx.size < 3) return; }
-      const r1 = a / n1, r2 = b / n2, dir = Math.sign(r1 - r2), same = [0, 4].every(q => !h[q + 1] || !h[q + 3] || Math.sign(h[q] / h[q + 1] - h[q + 2] / h[q + 3]) === dir) && h[1] > 0 && h[5] > 0;
-      cand.push({ key: scope + '|' + fk + '|' + ok, scope, f: fk, o: ok, a, n1, b, n2, r1, r2, p: fisher(a, n1, b, n2), same, A: univ.filter(u => A.has(u)), hit: u => Os.has(u) });
-    }); });
-  };
-  const outs = [...F.keys()].filter(k => k.startsWith('mood:') && k !== 'mood:bình thường' && F.get(k).size >= 4).map(k => [k, F.get(k)]);
-  if (F.has('sleep:short')) outs.push(['sleep:short', F.get('sleep:short'), new Set([...F.get('sleep:short'), ...(F.get('sleep:ok') || [])])]);
-  run(U, F, outs, 'day');
-  const plans = E.filter(e => e.plan === 'done' || e.plan === 'moved').sort((a, b) => a.date.localeCompare(b.date));
-  if (plans.length >= 10) {
-    const PF = new Map(), pp = (k, e) => { if (!PF.has(k)) PF.set(k, new Set()); PF.get(k).add(e); };
-    plans.forEach(e => { grams(e.x).forEach(g => pp('kw:' + g, e)); (e.who || []).forEach(w => pp('who:' + w, e)); if (e.dom != null) pp('dom:' + e.dom, e); days.get(e.date).forEach(x => (x.mood || []).forEach(m => pp('mood:' + m, e))); });
-    run(plans, PF, [['moved', new Set(plans.filter(e => e.plan === 'moved'))]], 'plan');
-  }
-  ['day', 'plan'].forEach(scope => { const s = cand.filter(c => c.scope === scope).sort((x, y) => x.p - y.p), m = s.length; let cut = -1; s.forEach((c, i) => { if (c.p <= .1 * (i + 1) / m) cut = i; });
-  s.forEach((c, i) => { const gap = Math.abs(c.r1 - c.r2); c.lv = i <= cut && c.n1 >= 6 && gap >= .25 && c.same ? 2 : c.p < (scope === 'day' ? .005 : .05) && gap >= .25 ? 1 : 0; }); });
-  const s = cand, m = s.length;
-  const jac = (x, y) => { const S = new Set(x.A), i = y.A.filter(u => S.has(u)).length; return i / (x.A.length + y.A.length - i); };
-  const rank = c => c.f.startsWith('who:') ? 0 : c.f.startsWith('mood:') ? 3 : c.f.startsWith('kw:') ? (c.f.includes(' ') ? 1 : 2) : 1;
-  s.filter(c => c.lv).sort((x, y) => y.lv - x.lv || x.p - y.p || rank(x) - rank(y)).forEach(c => { const pair = [c.f, c.o].sort().join(); if (!out.some(o => o.o === c.o && o.scope === c.scope && jac(o, c) > .55 || [o.f, o.o].sort().join() === pair)) out.push(c); });
-  const cap = (sc, lv, k) => out.filter(c => c.scope === sc && c.lv === lv).slice(0, k);
-  return { list: [...cap('plan', 2, 2), ...cap('day', 2, 4), ...cap('plan', 1, 1), ...cap('day', 1, 2)], days: U.length, span, tested: m, plans: plans.length };
-}
-/* Đếm lại đúng một khuôn mẫu trong một khoảng ngày, để xem trước và sau một lựa chọn */
-function measure(entries, key, from, to) {
-  const [scope, f, o] = key.split('|'), E = entries.filter(e => !e.del && e.date >= from && e.date <= to), [ft, fv] = [f.slice(0, f.indexOf(':')), f.slice(f.indexOf(':') + 1)];
-  const dayHas = (l, t, v) => l.some(e => t === 'mood' ? (e.mood || []).includes(v) : t === 'who' ? (e.who || []).includes(v) : t === 'sleep' ? e.sleep && (v === 'short') === (e.sleep < 6) : t === 'kw' ? !e.plan && !e.sleep && grams(e.x).has(v) : false) || t === 'day' && l[0] && [0, 6].includes(D(l[0].date).getDay());
-  const by = {}; E.forEach(e => (by[e.date] ||= []).push(e)); let n = 0, k = 0;
-  if (scope === 'plan') E.filter(e => e.plan === 'done' || e.plan === 'moved').forEach(e => { const ok = ft === 'kw' ? grams(e.x).has(fv) : ft === 'who' ? (e.who || []).includes(fv) : ft === 'dom' ? e.dom === +fv : dayHas(by[e.date], ft, fv); if (ok) { n++; if (e.plan === 'moved') k++; } });
-  else { if (ft === 'spend') return null; const [ot, ov] = o.split(':'); Object.values(by).forEach(l => { if (ot === 'sleep' && !l.some(e => e.sleep)) return; if (dayHas(l, ft, fv)) { n++; if (dayHas(l, ot, ov)) k++; } }); }
-  return { n, k };
-}
-
 /* ---------- Dữ liệu: mỗi món có id và mốc sửa u; xóa để lại dấu, để gộp hai máy không làm sống lại ----------
    Lược đồ: tên trường -> hàm nhận giá trị, trả undefined nếu không hợp lệ. Dấu ! ở cuối tên là bắt buộc. */
 const isD = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && iso(D(v)) === v;
@@ -218,6 +161,6 @@ const newKey = async pw => { const salt = crypto.getRandomValues(new Uint8Array(
 const lock = async (data, k) => { const iv = crypto.getRandomValues(new Uint8Array(12)); return { app: 'kien-tao', enc: 1, salt: k.salt, iv: b64(iv), d: b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k.key, new TextEncoder().encode(JSON.stringify(data))))) }; };
 const openKey = async (box, pw) => ({ salt: box.salt, key: await derive(pw, ub(box.salt)) });
 const unlock = async (box, k) => { try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(box.iv) }, k.key, ub(box.d)))); } catch { throw Error('Mật khẩu chưa đúng, hoặc tệp đã hỏng.'); } };
-return { DOM, CATS, NEED, SYM, ACT, N, L, R, has, said, catOf, bulk, amount, isD, SCHEMA, WD, MOODS, iso, D, add, diff, long, short, monday, hm, vnd, uid, read, entry, fisher, grams, patterns, measure, SETS, blank, merge, check, newKey, lock, openKey, unlock };
+return { DOM, CATS, NEED, SYM, ACT, N, L, R, has, said, catOf, bulk, amount, isD, SCHEMA, WD, MOODS, iso, D, add, diff, long, short, monday, hm, vnd, uid, read, entry, fisher, SETS, blank, merge, check, newKey, lock, openKey, unlock };
 })();
 if (typeof module !== 'undefined') module.exports = K;

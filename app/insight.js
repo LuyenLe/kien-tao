@@ -69,8 +69,8 @@ function links(data, today) {
     const h1 = count(o.filter(r => r.d < mid)), h2 = count(o.filter(r => r.d >= mid)), same = h1.n1 > 1 && h2.n1 > 1 && h1.n2 > 1 && h2.n2 > 1 && Math.sign(h1.gap) === Math.sign(c.gap) && Math.sign(h2.gap) === Math.sign(c.gap);
     cand.push({ key: `L|${a}|${b}|${lag}`, a, b, lag, ...c, p: K.fisher(c.ha, c.n1, c.hb, c.n2), same, o });
   }); }));
-  cand.sort((x, y) => x.p - y.p); let cut = -1; cand.forEach((c, i) => { if (c.p <= .1 * (i + 1) / cand.length) cut = i; }); R.tested = cand.length;
-  cand.forEach((c, i) => { const g = Math.abs(c.gap); c.lv = i <= cut && c.p < .005 && c.n1 >= 8 && g >= .2 && c.same ? 2 : c.p < .01 && g >= .2 ? 1 : 0; });
+  cand.sort((x, y) => x.p - y.p); let cut = -1; cand.forEach((c, i) => { if (c.p <= .05 * (i + 1) / cand.length) cut = i; }); R.tested = cand.length;
+  cand.forEach((c, i) => { const g = Math.abs(c.gap); c.lv = i <= cut && c.p < .005 && c.n1 >= 8 && g >= .2 && c.same ? 2 : c.p < .005 && g >= .2 ? 1 : 0; });
   cand.filter(c => c.lv).forEach(c => {
     /* Thử giải thích khác: chia theo từng dấu hiệu thứ ba, xem khoảng cách còn lại bao nhiêu */
     let worst = null; [['we', r => r.we], ...['late_work', 'stress_hi', 'sleep_short', 'conflict', 'bills'].filter(k => k !== c.a && k !== c.b && !dull(k, c.b)).map(k => [k, r => r.x.f[k]])].forEach(([k, f]) => {
