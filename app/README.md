@@ -1,39 +1,21 @@
-# Kiến Tạo, ứng dụng cho riêng Founder [PROPOSED, chưa phát hành]
+# Kiến Tạo, ứng dụng [PROPOSED, chưa merge, chưa phát hành]
 
-Làm theo yêu cầu của CEO sáng 25/12/2026 ("tự động làm cho tới khi hoàn thành sản phẩm"). Nằm trên nhánh làm việc, chưa merge, chưa đưa lên trang công khai nào.
+Biết điều gì đang thật sự giữ bạn lại, và thay đổi nào có tác dụng. Chạy hoàn toàn trên máy, không tài khoản, không gửi dữ liệu, không chi phí.
 
-## Mở
+## Chạy
 
-- Nhanh nhất: `python3 app/build.py kien-tao.html` rồi bấm đúp tệp vừa tạo. Một tệp, không cần mạng, dữ liệu nằm trong trình duyệt của máy đó.
-- CEO chọn ngày 26/12/2026: chỉ dùng trên máy tính, chưa đặt lên địa chỉ web nào. Phần cài lên điện thoại (PWA) để đó, không dùng.
-- Luôn mở bằng cùng một trình duyệt. Trên Chromium đã thử: đổi thư mục, đổi tên hoặc thay tệp bằng bản mới thì dữ liệu vẫn còn. Đổi trình duyệt, đổi tài khoản trình duyệt hoặc xóa dữ liệu duyệt web thì không còn.
+- Bấm đúp `app/index.html`. Hoặc gộp thành một tệp: `python3 app/build.py kien-tao.html`. Bản chỉ có dữ liệu mẫu: thêm `--demo`.
+- Kiểm thử: `node app/tests/unit.test.js` và `node app/tests/e2e.js` (cần Node và Playwright; chạy một nhóm: `node app/tests/e2e.js tien`).
 
-## Có gì
+## Tài liệu
 
-Ghi bằng câu thường. Dòng đời theo ngày, tuần, tháng, năm, có tìm và lọc. Tự tìm điều hay đi cùng nhau, kèm mức chắc chắn và các lần trái ngược. Tách dữ kiện, suy diễn, giả định. Nối hai chuyện. Chọn đổi, giữ nguyên, chưa đủ để quyết, hoặc đang ngại. So trước và sau. Nhìn lại tháng và năm. Sao lưu, khôi phục, gộp hai máy, đặt mật khẩu, xóa.
-
-Không có: AI Coach, nhắc nhở, điểm số, chuỗi ngày, tài khoản, đường gửi dữ liệu ra ngoài.
-
-## Kiểm chứng (dữ liệu giả, Chromium)
-
-`node app/tests/core.test.js` và `node app/tests/e2e.js`
-
-| KT-12 | Kết quả |
+| | |
 |---|---|
-| V-01 không gửi dữ liệu, chạy khi mất mạng | Đạt. Trang còn tự chặn mọi kết nối ra ngoài bằng CSP |
-| V-02 xuất đủ | Đạt, đối chiếu từng mục |
-| V-03 khôi phục trên máy sạch | Đạt, cả tệp thường và tệp có mật khẩu |
-| V-04 xóa | Đạt trong kho của ứng dụng. Tệp sao lưu đã tải về phải tự xóa. Chưa kiểm dấu vết ở mức ổ đĩa |
-| Nhiều cửa sổ cùng lúc | Đạt: 3 cửa sổ lưu dồn dập, đặt mật khẩu giữa chừng, không mất mẩu nào và không còn chữ đọc được trong kho. Bản đầu tiên từng hỏng ở đây, đã sửa |
-| V-05 quên mật khẩu | Mất dữ liệu, không lấy lại được. Founder cần xác nhận chấp nhận |
+| [Chiến lược](../docs/product/01_CHIEN_LUOC.md) | Vì sao người ta cần, và trả tiền |
+| [Thiết kế](../docs/product/02_THIET_KE.md) | Hành trình, kiến trúc, quyết định đã chọn |
+| [Kiểm thử và giới hạn](../docs/product/03_KIEM_THU_VA_GIOI_HAN.md) | Phần thật, phần mô phỏng, điều chưa chắc |
+| [CEO tự kiểm](../docs/product/04_CEO_TU_KIEM.md) | 15 phút |
 
-Trên 60 bộ ghi chép ngẫu nhiên không có quy luật nào, ứng dụng báo nhầm "Có lặp lại" ở khoảng 4 bộ.
+Người đồng hành trong ứng dụng chạy theo quy tắc soạn sẵn. AI Coach vẫn khóa theo E-06, C-02, C-08. Không chẩn đoán, không thay bác sĩ, chuyên gia tâm lý hay tư vấn tài chính.
 
-## Giới hạn đã biết
-
-- Chưa thử trên iPhone, Safari, Firefox hay điện thoại thật.
-- Safari có thể tự xóa dữ liệu của trang lâu không mở nếu chưa cài lên màn hình chính. Cần sao lưu.
-- Bộ đọc câu là quy tắc đơn giản, sẽ có lúc hiểu sai; người dùng sửa được.
-- Chưa có người rà soát bảo mật độc lập. Đồng bộ giữa hai máy là thủ công, qua tệp sao lưu.
-
-Không sửa Charter hay FOUNDER_DECISIONS. OQ-02, OQ-03, OQ-05 vẫn mở: ứng dụng này là một phương án để xem, không phải quyết định đã chốt.
+Không sửa Charter, FOUNDER_DECISIONS, PRD. OQ-02, OQ-03, OQ-05 vẫn mở.

@@ -1,6 +1,6 @@
 # Checkpoint Kiến Tạo
 
-**Trạng thái 25/12/2026:** CEO yêu cầu không dừng chờ duyệt, tự làm tới khi hoàn thành sản phẩm. Đã có ứng dụng dùng được cho riêng Founder tại `app/` [PROPOSED]: chạy trên máy, không mạng, không AI, không chi phí, chưa merge, chưa phát hành. Bản thử `docs/concept/prototype-lam/` giữ nguyên.
+**Trạng thái 26/12/2026:** theo chỉ đạo "Autonomous Product Design & Build", ứng dụng tại `app/` [PROPOSED] được thiết kế và xây lại: sáu phần cuộc sống nối làm một, trò chuyện có mục đích, thử và đo thay đổi. Chạy trên máy, không mạng, không AI tạo sinh, không chi phí, chưa merge, chưa phát hành. Tài liệu: `docs/product/`. Bản thử `docs/concept/prototype-lam/` giữ nguyên.
 
 **Điều kiện Founder đặt ra:** thước đo kiến tạo gồm cả hiểu điều mình muốn, thấy phần mình tác động được, chủ động chọn, và học từ kết quả không như dự kiến. "Để yên" ngang hàng với thay đổi; phân biệt giữ nguyên chủ động, chưa đủ thông tin và né tránh, không phán xét. Không mặc định lựa chọn chủ động luôn cho kết quả tốt. (Ghi nhận cho bản thử, chưa ghi vào FOUNDER_DECISIONS.)
 
@@ -15,7 +15,7 @@
 
 **CEO chọn 26/12/2026:** chỉ dùng trên máy tính, không tìm nơi đặt web.
 
-**Còn chờ Founder:** chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `app/README.md`.
+**Còn chờ Founder:** chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `docs/product/04_CEO_TU_KIEM.md`.
 
 **Còn thiếu nguồn:** trao đổi gốc ngày 14/11 và 22/11/2026 không truy cập được.
 
