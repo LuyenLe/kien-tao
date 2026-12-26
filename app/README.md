@@ -4,7 +4,7 @@ Biết nên làm gì với sức khỏe, tiền bạc, tâm trạng và công vi
 
 ## Chạy
 
-- Bấm đúp `app/index.html`. Hoặc gộp thành một tệp: `python3 app/build.py kien-tao.html`. Bản chỉ có dữ liệu mẫu: thêm `--demo`.
+- Bấm đúp `app/index.html`. Hoặc gộp thành một tệp: `python3 app/build.py kien-tao.html`. Bản chỉ có dữ liệu mẫu: thêm `--demo` (bản này có thêm phần trò chuyện với AI, `app/demo/ai.js`).
 - Kiểm thử: `node app/tests/unit.test.js` và `node app/tests/e2e.js` (cần Node và Playwright; chạy một nhóm: `node app/tests/e2e.js tien`).
 
 ## Tài liệu
@@ -17,6 +17,6 @@ Biết nên làm gì với sức khỏe, tiền bạc, tâm trạng và công vi
 | [Để chuyên gia thẩm định](../docs/product/05_DE_CHUYEN_GIA_THAM_DINH.md) | Quy tắc, ngưỡng, nguồn của từng chương trình |
 | [CEO tự kiểm](../docs/product/04_CEO_TU_KIEM.md) | 15 phút |
 
-Bốn chuyên gia và người đồng hành trong ứng dụng chạy theo quy tắc soạn sẵn. AI Coach vẫn khóa theo E-06, C-02, C-08. Không chẩn đoán, không thay bác sĩ, chuyên gia tâm lý hay tư vấn tài chính.
+Bốn chuyên gia và người đồng hành trong ứng dụng chạy theo quy tắc soạn sẵn. AI Coach vẫn khóa theo E-06, C-02, C-08: ứng dụng chính không nạp `app/demo/ai.js` và vẫn chặn mọi đường gửi dữ liệu. Ngoại lệ CEO cho phép ngày 26/12/2026: bật AI trên trang xem thử riêng, chỉ với dữ liệu giả của Lam. Không chẩn đoán, không thay bác sĩ, chuyên gia tâm lý hay tư vấn tài chính.
 
 Không sửa Charter, FOUNDER_DECISIONS, PRD. OQ-02, OQ-03, OQ-05 vẫn mở.

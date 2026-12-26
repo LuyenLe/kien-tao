@@ -15,6 +15,8 @@
 
 **CEO chọn 26/12/2026:** chỉ dùng trên máy tính, không tìm nơi đặt web.
 
+**CEO cho phép 26/12/2026:** bật AI trò chuyện trên trang xem thử riêng, chỉ với dữ liệu giả của Lam (`app/demo/ai.js`). Ứng dụng chính vẫn khóa AI. Chất lượng và độ an toàn của câu trả lời thật chưa được kiểm, chưa có chuyên gia duyệt.
+
 **Còn chờ Founder:** chấp nhận mức bảo vệ dữ liệu trước khi ghi chuyện thật; merge. Xem `docs/product/04_CEO_TU_KIEM.md`.
 
 **Còn thiếu nguồn:** trao đổi gốc ngày 14/11 và 22/11/2026 không truy cập được.

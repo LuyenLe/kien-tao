@@ -70,3 +70,12 @@ Trên 300 cuộc đời ngẫu nhiên, không có quy luật nào, mỗi cuộc 
 - Chưa kiểm được bằng nguồn gốc: mức tối thiểu 5 giờ của khung nằm (đang dùng 5 giờ 30), một bậc thuế cao, và một số đường dây hỗ trợ chưa gọi thử.
 - Hỏi đáp tìm theo từ khóa. Câu hỏi lạ sẽ không có câu trả lời.
 - Chưa có phần khám cho trẻ em, thai kỳ, bệnh mạn tính đang điều trị.
+
+## Trò chuyện với AI trên trang xem thử (26/12/2026)
+
+- Phạm vi: chỉ có trong bản `--demo`, chỉ với hồ sơ giả của Lam. Có phép thử canh bản thường không chứa phần này.
+- Phân vai: AI hiểu lời kể, hỏi, giải thích. Tiền nợ, lãi, lương tính bằng bộ tính của ứng dụng, AI gọi tới.
+- An toàn: câu có dấu hiệu nguy hiểm mà ứng dụng nhận ra thì không gửi đi, và nơi cần gọi hiện ngay. Nếu từ khóa bỏ sót mà AI nhận ra, ứng dụng cũng mở nơi giúp. Cả hai lớp vẫn có thể sót.
+- Người xem đọc được đúng nội dung được gửi đi.
+- Đã kiểm bằng AI giả: 8 phép thử về phần ứng dụng làm quanh AI (gửi, dừng, lỗi, hết hạn mức, chữ lạ, công cụ, màn hình).
+- **Chưa kiểm:** câu trả lời thật của AI, về chất lượng lẫn an toàn. Chưa có chuyên gia duyệt. Vì vậy chưa mở cho người khác dùng.
