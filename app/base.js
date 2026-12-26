@@ -92,15 +92,15 @@ function lifeMap() {
 }
 
 /* ---------- Khung và điều hướng ---------- */
-const NAV = [['home', 'Hôm nay'], ['talk', 'Trò chuyện'], ['life', 'Cuộc sống'], ['see', 'Nhận ra'], ['change', 'Thay đổi']], NAV2 = [['time', 'Dòng đời'], ['review', 'Nhìn lại'], ['me', 'Của mình']], ROOTV = { area: 'life', links: 'see', link: 'see', focus: 'see', exp: 'change', scale: 'life', tests: 'life', money: 'life', import: 'life', debt: 'life', sym: 'life', visit: 'life', person: 'life', talkone: 'talk', chat: 'talk', grid: 'home', data: 'me', ai: 'me', about: 'me' };
-const tabNow = () => ROOTV[S.at.v] || S.at.v;
+const NAV = [['home', 'Hôm nay'], ['suc', 'Sức khỏe'], ['tien', 'Tài chính'], ['tam', 'Tâm lý'], ['phat', 'Phát triển']], NAV2 = [['hoi', 'Hỏi chuyên gia'], ['talk', 'Trò chuyện'], ['life', 'Bức tranh chung'], ['see', 'Điều lặp lại'], ['change', 'Thay đổi nhỏ'], ['time', 'Dòng đời'], ['review', 'Nhìn lại'], ['me', 'Của mình']], ROOTV = { area: 'life', links: 'see', link: 'see', focus: 'see', exp: 'change', scale: 'life', tests: 'life', money: 'tien', import: 'tien', debt: 'tien', sym: 'suc', visit: 'suc', person: 'life', talkone: 'talk', chat: 'talk', grid: 'home', data: 'me', ai: 'me', about: 'me' }, AREAF = { 0: 'tien', 3: 'suc', 4: 'phat', 5: 'tam' };
+const tabNow = () => S.at.v === 'area' ? AREAF[S.at.p] || 'life' : TABF[S.at.v]?.(S.at.p) || ROOTV[S.at.v] || S.at.v;
 function shell() {
   const on = (mode === 'mine' || mode === 'demo') && S.ob == null, t = tabNow(), b = ([v, l]) => `<button ${at('tab', v)}${t === v ? ' aria-current="page"' : ''}>${ic(v)}<span>${l}</span></button>`; document.body.className = on ? 'on' : 'off';
   $('#side').innerHTML = on ? `<div class="br">Kiến Tạo</div><div class="nv">${NAV.map(b).join('')}</div><div class="nv n2">${NAV2.map(b).join('')}<button data-a="help">${ic('help')}<span>Cần giúp ngay</span></button></div>` : '';
   $('#tabs').innerHTML = on ? NAV.map(b).join('') : '';
   $('#bar').innerHTML = on ? `<span class="br">Kiến Tạo</span><button data-a="help" class="hp">${ic('help')}Cần giúp</button><button data-a="menu" aria-label="Mục khác">${ic('menu')}</button>` : '';
   $('#demo').innerHTML = mode === 'demo' ? `<p>Dữ liệu mẫu của Lam, nhân vật hư cấu. Không lưu gì.</p>${DEMO ? '' : '<button data-a="outdemo">Thoát</button>'}` : '';
-  $('#fab').innerHTML = on && !['chat', 'scale', 'import', 'grid', 'visit'].includes(S.at.v) ? `<button data-a="quick" aria-label="Ghi nhanh">${ic('plus')}<span>Ghi nhanh</span></button>` : '';
+  $('#fab').innerHTML = on && !['chat', 'scale', 'import', 'grid', 'visit', 'exam', 'begin', 'tool', 'recheck'].includes(S.at.v) ? `<button data-a="quick" aria-label="Ghi nhanh">${ic('plus')}<span>Ghi nhanh</span></button>` : '';
 }
 let histOk = true, pushed = 0; const hist = () => { try { history.pushState({ n: ++pushed }, ''); } catch { histOk = false; } };
 function draw(top) {

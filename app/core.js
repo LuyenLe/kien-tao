@@ -91,6 +91,7 @@ const T = {
   e: (...l) => v => l.includes(v) ? v : undefined, d: v => isD(v) ? v : undefined, b: v => v ? 1 : undefined,
   t: v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined, id: v => typeof v === 'string' && /^[\w@.-]{1,80}$/.test(v) ? v : undefined,
   a: (n = 60, m = 20) => v => Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => N(x).slice(0, n)).slice(0, m) : undefined,
+  bag: v => { if (!v || typeof v !== 'object' || Array.isArray(v)) return; const o = {}; Object.entries(v).slice(0, 60).forEach(([k, x]) => { if (!/^[\w.:-]{1,40}$/.test(k)) return; const y = typeof x === 'number' && isFinite(x) ? x : typeof x === 'string' ? N(x).slice(0, 400) : T.a(200, 20)(x); if (y !== undefined) o[k] = y; }); return o; },
   l: (f, m = 400) => v => Array.isArray(v) ? v.slice(0, m).map(x => fit(x, f)).filter(Boolean) : undefined,
   na: (m, a, b) => v => Array.isArray(v) && v.length <= m && v.every(x => x === null || typeof x === 'number' && x >= a && x <= b) ? v : undefined
 };
@@ -111,6 +112,10 @@ const SCHEMA = {
   talks: { 'topic!': T.s(20), 'date!': T.d, title: T.s(200), told: T.a(1200, 30), read: T.l({ 'x!': T.s(600), sure: T.s(30), ok: T.e('yes', 'no', '') }, 20), miss: T.a(300, 20), next: T.s(300), risk: T.b },
   lines: { 'x!': T.s(400), date: T.d },
   marks: { 'key!': T.s(200), v: T.e('yes', 'no', 'hide', 'seen'), note: T.s(400), date: T.d },
+  /* Chương trình của chuyên gia. base: số đã chốt lúc bắt đầu; logs: mỗi ngày một dòng, v là việc đã làm và số đã đo */
+  plans: { 'prog!': T.id, 'from!': T.d, st: T.e('on', 'done', 'stop'), wk: T.n(1, 60), end: T.d, seen: T.d, base: v => T.bag(v), logs: T.l({ 'date!': T.d, v: v => T.bag(v) }), chk: T.l({ 'date!': T.d, wk: T.n(1, 60), did: T.n(0, 100), of: T.n(0, 100), m: T.n(-1e13, 1e13), x: T.s(600) }, 60) },
+  vitals: { 'kind!': T.e('bp', 'kg'), 'date!': T.d, 'a!': T.n(1, 400), b: T.n(1, 300), t: T.t },
+  works: { 'kind!': T.e('nghi', 'lo', 'mem', 'quyet'), 'date!': T.d, 'a!': T.a(800, 12) },
   reviews: { 'span!': T.e('week', 'month'), 'date!': T.d, guess: T.s(200), learn: T.s(1000), next: T.s(400) }
 };
 const fit = (x, f) => { if (!x || typeof x !== 'object') return null; const o = {}; for (const [k0, g] of Object.entries(f)) { const need = k0.endsWith('!'), k = need ? k0.slice(0, -1) : k0, v = x[k] == null ? undefined : g(x[k]); if (v === undefined) { if (need) return null; } else o[k] = v; } return o; };
