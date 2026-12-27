@@ -114,6 +114,12 @@ const SCHEMA = {
   marks: { 'key!': T.s(200), v: T.e('yes', 'no', 'hide', 'seen'), note: T.s(400), date: T.d },
   /* Chương trình của chuyên gia. base: số đã chốt lúc bắt đầu; logs: mỗi ngày một dòng, v là việc đã làm và số đã đo */
   plans: { 'prog!': T.id, 'from!': T.d, st: T.e('on', 'done', 'stop'), wk: T.n(1, 60), end: T.d, seen: T.d, base: v => T.bag(v), logs: T.l({ 'date!': T.d, v: v => T.bag(v) }), chk: T.l({ 'date!': T.d, wk: T.n(1, 60), did: T.n(0, 100), of: T.n(0, 100), m: T.n(-1e13, 1e13), x: T.s(600) }, 60) },
+  /* Nhịp mỗi ngày. habits: việc tốt đang giữ; ticks: ngày nào làm (1 đủ, 0.5 bản nhỏ, 0 không làm); watch: thói quen xấu đang canh; slips: số lần trong ngày (0 là biết chắc không có); pulls: mỗi lần được nhắc ở mốc ba lần và cách đã chọn */
+  habits: { 'key!': T.id, x: T.s(80), f: T.e('suc', 'tien', 'tam', 'phat'), lv: T.n(0, 9), at: T.t, cue: T.s(200), 'from!': T.d, end: T.d, seen: T.d, st: T.e('on', 'nep', 'stop') },
+  ticks: { 'h!': T.id, 'date!': T.d, 'v!': T.n(0, 1) },
+  watch: { 'k!': T.id, 'from!': T.d, st: T.e('on', 'mute', 'stop') },
+  slips: { 'k!': T.id, 'date!': T.d, 'n!': T.n(0, 50) },
+  pulls: { 'k!': T.id, 'date!': T.d, n: T.n(0, 99), at0: T.n(0, 50), why: T.id, plan: T.s(400), 'st!': T.e('do', 'skip') },
   vitals: { 'kind!': T.e('bp', 'kg'), 'date!': T.d, 'a!': T.n(1, 400), b: T.n(1, 300), t: T.t },
   works: { 'kind!': T.e('nghi', 'lo', 'mem', 'quyet'), 'date!': T.d, 'a!': T.a(800, 12) },
   reviews: { 'span!': T.e('week', 'month'), 'date!': T.d, guess: T.s(200), learn: T.s(1000), next: T.s(400) }

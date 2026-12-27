@@ -156,4 +156,4 @@ Object.assign(A, {
 });
 
 /* ---------- Thanh dưới và thanh bên biết đang ở lĩnh vực nào ---------- */
-const TABF = { plan: p => PG.P[by('plans', p)?.prog]?.f, recheck: p => PG.P[by('plans', p)?.prog]?.f, begin: p => PG.P[p]?.f, exam: p => p, tool: p => TOOLS[p]?.[0], coun: () => 'home', hoi: () => 'hoi' };
+const TABF = { plan: p => PG.P[by('plans', p)?.prog]?.f, recheck: p => PG.P[by('plans', p)?.prog]?.f, begin: p => PG.P[p]?.f, exam: p => p, tool: p => TOOLS[p]?.[0], coun: () => 'cg', hoi: () => 'hoi' };

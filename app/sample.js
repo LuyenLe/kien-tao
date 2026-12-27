@@ -72,6 +72,11 @@ function SAMPLE(K, today) {
     const at = { ...p, id: 'tmp', u: 1, logs: p.logs.filter(l => l.date <= day(g0 + 7)) }, r = PG.review(EX.ctx({ ...data, plans: [at] }, day(g0 + 7)), at); p.chk.push({ date: day(g0 + 7), wk: 1, did: r.s.did, of: r.s.of, m: r.m, x: r.say }); p.wk = r.nextWk; Object.assign(p.base, r.set || {}); put('plans', p, g0);
     const n0 = N - 9, q = PG.start('no', { ...EX.ctx(data, day(n0)), today: day(n0) }, { extra: 2e6 }); for (let i = n0; i < N - 1; i++) if (i !== n0 + 5) q.logs.push({ date: day(i), v: K.D(day(i)).getDay() === 1 ? { 't.pay': 1 } : { 't.nc': 1 } }); q.base.debt0 += 2.2e6; put('plans', q, n0);
   }
+  /* Nhịp mỗi ngày của Lam: ba việc tốt, ba điều muốn bỏ. Lướt điện thoại đã ba đêm liền, để thấy lời kéo lại */
+  const h = (key, from, o) => put('habits', { key, from: day(from), st: 'on', lv: 0, ...o }, from), H1 = [h('di', N - 41, { at: '18:30', lv: 1, seen: day(N - 9) }), h('tho', N - 26, { at: '12:30' }), h('hoc', N - 17, { at: '20:00', cue: 'Khi Bống đã ngủ' })], PM = new Map(data.pulses.map(p => [p.date, p]));
+  H1.forEach((q, j) => { for (let d = q.from; d < today; d = K.add(d, 1)) { const p = PM.get(d) || {}, late = data.entries.some(e => e.date === d && e.dom === 1 && e.t >= '20:30'), r = R(), y = j === 0 ? (p.mood >= 4 ? .92 : p.mood <= 2 ? .16 : .5) : j === 1 ? .66 : late ? .2 : .74; put('ticks', { h: q.id, date: d, v: r < y ? (r > y - .12 ? .5 : 1) : 0 }, K.diff(d0, d)); } });
+  [['luot', 24], ['mua', 24], ['cau', 24]].forEach(([k, a]) => put('watch', { k, from: day(N - a), st: 'on' }, N - a));
+  [22, 21, 18, 15, 14, 10, 7].forEach(i => put('slips', { k: 'luot', date: day(N - i), n: 1 }, N - i)); [6, 5].forEach(i => put('slips', { k: 'luot', date: day(N - i), n: 0 }, N - i)); [4, 3, 2].forEach(i => put('slips', { k: 'luot', date: day(N - i), n: 1 }, N - i)); for (let i = 8; i >= 2; i--) put('marks', { key: 'D|' + day(N - i), v: 'seen', date: day(N - i) }, N - i);
   return data;
 }
 if (typeof module !== 'undefined') module.exports = SAMPLE;

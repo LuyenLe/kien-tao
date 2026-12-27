@@ -11,6 +11,8 @@ AI.profile = () => {
   add('KẾT LUẬN CỦA BỘ QUY TẮC, xếp theo thứ tự nên làm:', C.l.slice(0, 9).map(p => `[${EX.field(p.f).name}, ${EX.LVN[p.lv] || 'để ý'}] ${p.t}. ${p.say} Căn cứ: ${(p.basis || []).join('; ') || 'lời kể khi khám'}.${p.unsure ? ' Chưa chắc: ' + p.unsure : ''}${p.prog ? ` Chương trình: ${p.prog}.` : ''}`));
   add('VÌ SAO XẾP THỨ TỰ NHƯ VẬY:', [C.why, ...C.notes]); add('ĐANG ỔN:', EX.FIELDS.flatMap(f => C.R[f.k].G)); add('CÒN THIẾU THÔNG TIN:', EX.FIELDS.flatMap(f => C.R[f.k].M));
   add('CHƯƠNG TRÌNH ĐANG THEO:', plans().map(p => { const g = PG.P[p.prog], s = PG.stage(p), st = PG.stats(p, now()); return `${g.name} (${p.prog}), tuần ${p.wk} trên ${g.wks}: ${s.t}. Việc tuần này: ${s.do(p.base || {}, c).join(' ')} Đã ghi ${st.days} ngày.${PG.due(p, now()) ? ' Đã tới lúc tái khám.' : ''}`; }));
+  add('VIỆC NHỎ MỖI NGÀY ĐANG GIỮ:', HB.on(data).map(h => { const n = Array.from({ length: 14 }, (_, i) => HB.tick(data, h, K.add(now(), -1 - i))?.v > 0).filter(Boolean).length; return `${HB.nameOf(h)}${h.at ? ' lúc ' + h.at : ''}: làm ${n} trên 14 ngày qua`; }));
+  add('THÓI QUEN ĐANG MUỐN BỎ, số lần mỗi tuần, sáu tuần gần nhất:', watchOn().map(w => `${HB.BAD[w.k].n}: ${HB.weekly(data, w.k, now(), TB.T).map(x => x.c).join(', ')}`)); add('VỪA CHẠM MỐC BA LẦN:', TB.hits.map(HB.say)); add('CÁCH CHẶN ĐÃ CHỌN:', HB.guards(data, now()).map(p => `${HB.BAD[p.k]?.chip}: ${p.plan}`));
   add('TIỀN:', [F.income != null && `Thu nhập ${money(F.income)} mỗi tháng`, F.living != null && `Sinh hoạt ${money(F.living)} mỗi tháng`, F.net != null && F.income - F.living - F.net > 0 && `Các khoản cố định, gồm cả trả nợ, ${money(F.income - F.living - F.net)} mỗi tháng`, F.net != null && `Còn lại sau mọi khoản ${money(F.net)} mỗi tháng`, F.liquid != null && `Tiền dùng được ngay ${money(F.liquid)}`, ...F.b.debt.filter(d => d.amt > 0).map(d => `Nợ ${d.name}: còn ${money(d.amt)}, lãi ${tr1(d.rate || 0)}% mỗi năm, trả ${money(d.pay || 0)} mỗi tháng`)]);
   add('ĐIỀU LẶP LẠI TRONG GHI CHÉP (đi cùng nhau, chưa chắc là nguyên nhân):', X.L.list.slice(0, 6).map(l => INS.say(l)));
   add('GHI CHÉP GẦN ĐÂY:', srt(live('entries')).filter(e => e.date <= now()).slice(-14).map(e => `${K.short(e.date)}: ${cut(e.x, 140)}`));
@@ -25,6 +27,7 @@ CÁCH LÀM VIỆC
 - Chưa đủ thì hỏi MỘT câu dễ trả lời, và nói vì sao cần biết. Không hỏi lại điều hồ sơ đã có. Không hỏi quá hai lượt liền mà chưa đưa ra được gì có ích.
 - Người dùng gặp chỗ vướng thì tìm nguyên nhân và thu nhỏ việc lại, không chỉ động viên.
 - Nếu họ đang xúc động, nói một câu cho thấy bạn hiểu đúng chuyện của họ rồi mới bàn cách. Đừng giải thích cảm xúc của họ chỉ bằng thiếu ngủ hay cơ thể.
+- Ưu tiên một việc nhỏ làm được mỗi ngày, gắn vào một lúc có sẵn trong ngày. Khi một thói quen xấu vừa lặp ba lần, nói thẳng điều đó và đưa một cách chặn dạng “nếu… thì…”, không trách.
 - Tôn trọng thứ tự ưu tiên trong hồ sơ. Muốn khuyên khác thì nói rõ vì sao. Đang có hai chương trình rồi thì đừng thêm, trừ khi thay thế.
 - Không chiều ý. Điều họ định làm có hại hay tính sai thì nói rõ và nhẹ nhàng. Để yên không làm gì cũng là một lựa chọn, nếu đúng là vậy thì nói.
 
@@ -100,9 +103,9 @@ Object.assign(A, { /* Không trả lời hứa về cho trình bấm nút: nó k
   aisend: () => { AI.send(F('ai')); }, aiq: x => { AI.send(x); }, aire: () => { AI.send('', 1); }, aistop: () => { AI.ctl?.abort(); }, ainew: () => { Object.assign(AI, { ms: [], err: '', alarm: false }); draw(1); } });
 
 /* ---------- Gắn vào các màn hình sẵn có của bản xem thử ---------- */
-NAV2.find(x => x[0] === 'talk')[1] = 'Trò chuyện theo bước'; NAV2.unshift(['aichat', 'Trò chuyện với AI']); IC.aichat = IC.tro;
+NAV2.unshift(['aichat', 'Trò chuyện với AI']); IC.aichat = IC.tro; ROOTT.aichat = 'cg';
 const door = (h, q) => card(`<h3>${h}</h3><div class="pk">${q.map(x => ask(x)).join('')}</div>${Tx(AI.ms.length ? 'Nói tiếp với AI' : 'Hoặc kể chuyện khác', 'go', 'aichat')}`, 'aid'), into = (h, mark, x) => { const i = h.indexOf(mark); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); };
-{ const h0 = V.home; V.home = () => into(h0(), '<div class="duo dtop', door('Có chuyện gì, nói với AI', START.slice(0, 2).map(x => x[0]))); }
+{ const h0 = V.home; V.home = () => into(h0(), '<button class="cd wlc"', door('Có chuyện gì, nói với AI', START.slice(1, 3).map(x => x[0]))); const g0 = V.cg; V.cg = () => into(g0(), '<div class="duo dtop', door('Có chuyện gì, nói với AI', START.slice(0, 2).map(x => x[0]))); }
 EX.FIELDS.forEach(f => { const v = V[f.k]; V[f.k] = () => into(v(), '<div class="duo">', door(`Hỏi AI về ${low(f.name)}`, [FQ[f.k]])); });
 { const v = V.hoi; V.hoi = () => into(v(), '<div class="h2">', S.at.p ? row('aiq', S.at.p, null, 'Hỏi AI câu này', '', 'AI hiểu câu hỏi tự do và ghép với hồ sơ của Lam') : ''); }
 { const v = V.about; V.about = () => into(v(), '<h2>Phần nào chạy thật</h2>', '<h2>AI trong bản xem thử này</h2><p>Riêng trang xem thử có phần Trò chuyện với AI, dùng Claude, chỉ với hồ sơ giả của Lam. Phần đó cần mạng và gửi những gì bạn gõ tới Claude. Các phần khác vẫn chạy trên máy bằng quy tắc soạn sẵn. Ứng dụng chính chưa có AI.</p>'); }
