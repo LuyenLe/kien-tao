@@ -14,6 +14,11 @@ const field = k => FIELDS.find(f => f.k === k);
 
 /* ---------- Nguồn ---------- */
 const SRC = {
+  thq: ['Mất bao lâu để thành thói quen, tổng hợp nghiên cứu (Singh 2024). Phần lớn nghiên cứu có nguy cơ sai lệch cao', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/'],
+  neu: ['Kế hoạch “nếu… thì…” và thói quen ăn uống (Adriaanse 2011)', 'https://www.socmot.uni-konstanz.de/sites/default/files/adriaanse2011.pdf'],
+  neu2: ['Kế hoạch “nếu… thì…” và rượu bia, tác dụng nhỏ', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10087331/'],
+  theo: ['Theo dõi tiến bộ giúp đạt mục tiêu (Harkin 2016)', 'https://eprints.whiterose.ac.uk/id/eprint/87431/'],
+  lan: ['Đổi một thói quen có kéo theo thói quen khác không: chưa kết luận được (2024)', 'https://link.springer.com/article/10.1007/s40279-024-02113-1'],
   habit: ['Kyle và cộng sự, Lancet 2023: hạn chế giờ nằm cho người mất ngủ, 642 người', 'https://ora.ox.ac.uk/objects/uuid:6d4e612c-eb30-43cc-b652-68b3126a8d40'],
   penn: ['Đại học Pennsylvania: quy trình CBT-I, mốc hiệu quả giấc ngủ 85% và 90%', 'https://www.med.upenn.edu/cbti/'],
   moh: ['StatPearls, NCBI: đau đầu do dùng thuốc giảm đau quá nhiều (theo ICHD-3)', 'https://www.ncbi.nlm.nih.gov/books/NBK538150/'],

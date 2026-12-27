@@ -1,10 +1,20 @@
 # Kiến Tạo: định vị và chiến lược sản phẩm
 
-**[PROPOSED]** Chưa phải quyết định của Founder. Không thay Charter, FOUNDER_DECISIONS hay PRD. Viết ngày 26/12/2026.
+**[PROPOSED]** Chưa phải quyết định của Founder. Không thay Charter, FOUNDER_DECISIONS hay PRD. Viết ngày 26/12/2026, sửa 27/12/2026.
 
 ## Kiến Tạo là gì
 
 Kiến Tạo là **chuyên gia riêng về sức khỏe, tài chính, tâm lý và phát triển bản thân**, cùng nhìn một người và cùng chọn việc nên làm trước.
+
+**Từ 27/12/2026, theo phản hồi của CEO, cửa vào là hành động mỗi ngày:**
+
+1. **Hai tới bốn việc nhỏ**, gắn vào một lúc có sẵn trong ngày. Ngày mệt có bản nhỏ hai phút, vẫn tính.
+2. **Vài chục giây mỗi ngày:** chạm khi làm xong, chốt ngày buổi tối.
+3. **Lặp ba lần thì chặn ngay:** nói thẳng, một việc làm trong hai phút, rồi một câu "nếu… thì…" cho lần sau.
+4. **Tăng dần:** quen thì thêm một chút, hay rớt thì nhỏ lại.
+5. **Xem có khá lên không:** đo trên chính người đó, không hứa trước.
+
+Khi việc nhỏ không đủ thì mới sang bốn chuyên gia.
 
 Vòng lặp: khám khoảng 3 phút → kết luận có căn cứ → kế hoạch từng tuần theo số của bạn → việc mỗi ngày → tái khám sau 7 ngày, chỉnh kế hoạch → tới khi xong hoặc cần gặp người thật.
 
@@ -30,6 +40,11 @@ Phần ghi chép, trò chuyện và tìm điều lặp lại vẫn còn, làm ng
 - **Kế hoạch "khi… thì…" có tác dụng.** Tổng hợp 94 nghiên cứu, mức trung bình đến lớn (d khoảng 0,65; Gollwitzer & Sheeran 2006). Vì vậy: mọi thay đổi đều có "khi nào", "bản nhỏ nhất", "điều dễ cản lại".
 - **AI trò chuyện dễ chiều ý và gây lệ thuộc** (NPR 23/4/2026; JMIR Mental Health 2026). Vì vậy: hỏi ngược, chỉ ra chỗ chưa khớp, khuyến khích nói với người thật.
 - **Ở Việt Nam tiền và tinh thần đi liền nhau.** Khảo sát của Manulife 2025: 83% coi ổn định tài chính là chìa khóa của sức khỏe tinh thần. UOB 2026: 62% lo chi phí sinh hoạt. Đây là khảo sát của công ty bảo hiểm và ngân hàng, không đại diện cho cả nước.
+
+- **Thói quen cần thời gian.** Trung vị khoảng hai tháng, từ vài ngày tới gần một năm; phần lớn nghiên cứu chất lượng thấp ([Singh 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/)). Vì vậy: lỡ ngày không mất gì, không đếm chuỗi ngày.
+- **Theo dõi tiến bộ giúp đạt mục tiêu,** mức vừa ([Harkin 2016](https://eprints.whiterose.ac.uk/id/eprint/87431/)). "Nếu… thì…" yếu hơn khi thói quen xấu đã sâu ([Adriaanse 2011](https://www.socmot.uni-konstanz.de/sites/default/files/adriaanse2011.pdf)). Vì vậy: chặn sớm.
+- **Một thói quen tốt có kéo các mảng khác tốt lên không: chưa kết luận được** ([2024](https://link.springer.com/article/10.1007/s40279-024-02113-1)). Vì vậy: ứng dụng đo trên từng người và không hứa.
+- **Con số ba lần là yêu cầu của CEO,** không phải ngưỡng khoa học.
 
 ## Giá, nếu sau này bán
 

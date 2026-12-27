@@ -1,5 +1,7 @@
 # Checkpoint Kiến Tạo
 
+**Trạng thái 27/12/2026:** CEO chưa hài lòng với bản 26/12 và yêu cầu đi từ hành động mỗi ngày: tạo thói quen tốt, tương tác cao, ít tốn thời gian, và khi một việc xấu lặp lại từ ba lần thì phải nhắc để kéo ra ngay. Đã dựng lại màn hình đầu quanh việc mỗi ngày (`app/habit.js`, `app/today.js`) [PROPOSED]. Bốn chuyên gia còn nguyên, chuyển sang trang Chuyên gia. Lời nhắc ba lần là ngoại lệ CEO cho phép; vẫn không đếm chuỗi ngày, không chấm điểm, không phán xét (E-03).
+
 **Trạng thái 26/12/2026:** theo chỉ đạo "Autonomous Product Design & Build", ứng dụng tại `app/` [PROPOSED] được thiết kế và xây lại: bốn chuyên gia (sức khỏe, tài chính, tâm lý, phát triển bản thân) khám, kết luận, lập chương trình nhiều tuần và tái khám; phía dưới là ghi chép, trò chuyện và tìm điều lặp lại. CEO trả lại bản đầu ngày 26/12 vì chưa giống chuyên gia; bản này là bản sửa. Chạy trên máy, không mạng, không AI tạo sinh, không chi phí, chưa merge, chưa phát hành. Tài liệu: `docs/product/`. Bản thử `docs/concept/prototype-lam/` giữ nguyên.
 
 **Điều kiện Founder đặt ra:** thước đo kiến tạo gồm cả hiểu điều mình muốn, thấy phần mình tác động được, chủ động chọn, và học từ kết quả không như dự kiến. "Để yên" ngang hàng với thay đổi; phân biệt giữ nguyên chủ động, chưa đủ thông tin và né tránh, không phán xét. Không mặc định lựa chọn chủ động luôn cho kết quả tốt. (Ghi nhận cho bản thử, chưa ghi vào FOUNDER_DECISIONS.)

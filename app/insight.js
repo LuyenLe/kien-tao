@@ -36,6 +36,9 @@ const feat = k => { if (F[k]) return F[k]; const s = k.slice(4); return { d: 3, 
 function table(data, today) {
   const T = new Map(), day = d => { if (!T.has(d)) T.set(d, { e: [], p: null }); return T.get(d); };
   live(data.entries).forEach(e => { if (e.date <= today) day(e.date).e.push(e); }); live(data.pulses).forEach(p => { if (p.date <= today) day(p.date).p = p; });
+  /* Việc đã chạm và lần trượt đã chạm cũng là ghi chép: đi bộ là có vận động, "mua bốc đồng" là mua theo cảm xúc. Nói rõ "không có" thì tin lời đó */
+  const mv = new Set(live(data.habits).filter(h => h.key === 'di' || h.key === 'co').map(h => h.id)), SL = { mua: 'feel_buy', cau: 'conflict', ruou: 'alcohol', luot: 'screen', toi: 'late_work' }, tap = [];
+  live(data.ticks).forEach(x => { if (x.v > 0 && x.date <= today && mv.has(x.h)) tap.push([x.date, 'exercise', true]); }); live(data.slips).forEach(x => { if (x.date <= today && SL[x.k]) tap.push([x.date, SL[x.k], x.n > 0]); }); tap.forEach(x => day(x[0]));
   const opt = [], prs = new Map(live(data.people).map(p => [p.name, p])); T.forEach(r => { r.opt = r.e.reduce((s, e) => s + (e.money < 0 && !e.rid && !K.NEED.has(e.cat || 'Khác') ? -e.money : 0), 0); if (r.opt) opt.push(r.opt); }); opt.sort((a, b) => a - b); const hi = opt.length >= 10 ? opt[Math.floor(opt.length * .6)] : Infinity;
   const syms = {}; T.forEach(r => new Set(r.e.map(e => e.sym).filter(Boolean)).forEach(s => syms[s] = (syms[s] || 0) + 1)); const SY = Object.keys(syms).filter(s => syms[s] >= 5 && s !== 'mất ngủ');
   T.forEach((r, d) => {
@@ -49,6 +52,7 @@ function table(data, today) {
     f.exercise = any(e => e.act > 0 || K.said(e.x, K.ACT)); f.family = any(e => (e.dom === 2 || (e.who || []).some(w => /^(mẹ|bố|ba|vợ|chồng|con|em|anh|chị|ông|bà)/.test(w) && w !== 'sếp')) && !K.said(e.x, TXT.conflict) && !(e.money < 0) && !(e.mood || []).some(x => NEGM.includes(x)) && (e.dom === 2)); f.friend = any(e => K.said(e.x, '(?:gặp|gọi|cà phê với|ăn với|đi với|nói chuyện với) (?:bạn|hội)') || (e.who || []).some(w => { const P = prs.get(w); return P && /bạn/i.test(P.rel || ''); }) && !(e.dom === 1));
     f.moved = any(e => e.plan === 'moved'); SY.forEach(s => f['sym:' + s] = any(e => e.sym === s)); r.f = f; r.we = [0, 6].includes(K.D(d).getDay());
   });
+  tap.forEach(([d, k, v]) => { T.get(d).f[k] = v; });
   T.syms = SY; return T;
 }
 /* Các cặp trùng nghĩa hoặc quá hiển nhiên thì không so */

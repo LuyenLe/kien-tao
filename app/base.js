@@ -1,7 +1,8 @@
 /* Kiến Tạo, khung giao diện: trạng thái, lưu, điều hướng, mảnh dùng chung, biểu đồ. */
 const $ = s => document.querySelector(s), DEMO = !!window.KT_DEMO, V = {}, SH = {}, A = {}, IN = {};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const now = () => K.iso(new Date()), cap = s => s ? s[0].toUpperCase() + s.slice(1) : '', low = COACH.low, cut = COACH.cut, money = FIN.short, tr1 = INS.tr1, AR = ['Tiền', 'Công việc', 'Quan hệ', 'Thể chất', 'Thói quen', 'Tinh thần'];
+/* Một ngày tính tới 4 giờ sáng: người thức tới 1 giờ vẫn đang sống trong ngày hôm đó */
+const now = () => K.iso(new Date(Date.now() - 144e5)), cap = s => s ? s[0].toUpperCase() + s.slice(1) : '', low = COACH.low, cut = COACH.cut, money = FIN.short, tr1 = INS.tr1, AR = ['Tiền', 'Công việc', 'Quan hệ', 'Thể chất', 'Thói quen', 'Tinh thần'];
 let data = K.blank(), mode = 'start', ver = 0, S, toastT, undoF = null, held = null, cache = {}, legacyBox = null;
 const fresh = () => ({ at: { v: 'home', p: '' }, back: [], f: {}, err: {}, draft: '', drop: [], sheet: null, talk: null, span: 30, more: 40, q: '', fd: '', fw: '', ft: '', sure: '', days: 30 }); S = fresh();
 const live = k => data[k].filter(x => !x.del), by = (k, id) => live(k).find(x => x.id === id), srt = l => [...l].sort((a, b) => a.date.localeCompare(b.date) || (a.t || '99').localeCompare(b.t || '99') || a.u - b.u);

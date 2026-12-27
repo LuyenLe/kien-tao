@@ -1,6 +1,6 @@
 # CEO tự kiểm trong 15 phút
 
-**[PROPOSED]** 26/12/2026
+**[PROPOSED]** 27/12/2026
 
 ## Mở
 
@@ -14,20 +14,23 @@ Luôn mở bằng cùng một trình duyệt.
 
 Bấm **Xem thử với dữ liệu mẫu**.
 
-1. **Hôm nay:** có biết ngay nên làm việc gì trước, và vì sao không?
-2. **Tài chính:** kéo thanh "bớt chi mỗi tháng". Ngày hết nợ đổi theo. Có tin được không?
-3. **Sức khỏe:** mở một điểm khác trong danh sách. Lời khuyên có cụ thể như chuyên gia nói không?
-4. **Hôm nay → Tái khám:** nó có đọc đúng tuần vừa rồi và chỉnh kế hoạch không?
-5. **Hỏi:** gõ "Nên trả nợ trước hay để dành trước". Rồi gõ một câu khó. Nó có chịu nói không biết không?
+1. **Hôm nay:** Lam đã lướt điện thoại ba đêm liền. Bấm **Thoát ra ngay**. Lời nhắc có đủ kéo mình ra không, hay nghe như bị mắng?
+2. **Làm lúc này:** bấm Bắt đầu, xem đồng hồ. Bấm **Chốt ngày**. Có nhanh như ý không?
+3. **Tiến bộ:** nhìn có thấy mình đang khá lên hay chưa không?
+4. **Chuyên gia → Tài chính:** kéo thanh "bớt chi mỗi tháng". Ngày hết nợ đổi theo. Có tin được không?
+5. **Chuyên gia → Sức khỏe:** mở một điểm khác trong danh sách. Lời khuyên có cụ thể như chuyên gia nói không?
+6. **Hôm nay → Tái khám:** nó có đọc đúng tuần vừa rồi và chỉnh kế hoạch không?
+7. **Chuyên gia → Hỏi:** gõ "Nên trả nợ trước hay để dành trước". Rồi gõ một câu khó. Nó có chịu nói không biết không?
 
 ## Phần 2. Làm người mới, 7 phút
 
 Bấm **Thoát**, rồi **Bắt đầu**. Có thể gõ số bịa.
 
-1. Có câu nào khó hiểu, hoặc thấy bị phán xét không?
-2. Bấm **Khám** một lĩnh vực. Kết luận có đúng với người vừa khai không? Bắt đầu thử một chương trình.
-3. Nút **+** : gõ "Tối qua ngủ 5 tiếng, sáng ăn phở với An 55k". Nó đọc đúng không?
-4. Đóng trình duyệt, mở lại. Dữ liệu còn không?
+1. Chọn điều muốn khá lên và điều muốn bỏ. Có dưới một phút không?
+2. Chạm cùng một ô **Vừa trượt** ba lần, chọn loại đếm theo tuần như Mua bốc đồng. Lời kéo lại có hiện ngay không?
+3. Vào **Chuyên gia**, bấm **Khám** một lĩnh vực. Kết luận có đúng với người vừa khai không? Bắt đầu thử một chương trình.
+4. Nút **Ghi** (+): gõ "Tối qua ngủ 5 tiếng, sáng ăn phở với An 55k". Nó đọc đúng không?
+5. Đóng trình duyệt, mở lại. Dữ liệu còn không?
 
 ## Phần 3. Riêng tư, 3 phút
 

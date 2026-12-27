@@ -1,6 +1,6 @@
 # Kiến Tạo, ứng dụng [PROPOSED, chưa merge, chưa phát hành]
 
-Biết nên làm gì với sức khỏe, tiền bạc, tâm trạng và công việc của mình: khám, kết luận có căn cứ, kế hoạch từng tuần, tái khám và chỉnh. Chạy hoàn toàn trên máy, không tài khoản, không gửi dữ liệu, không chi phí.
+Mỗi ngày vài việc nhỏ cho sức khỏe, tiền bạc, tâm trạng và năng lực, mỗi việc một chạm. Thói quen xấu lặp tới lần thứ ba thì ứng dụng dừng bạn lại và đưa cách thoát ra. Phía sau là bốn chuyên gia theo quy tắc: khám, kết luận có căn cứ, kế hoạch từng tuần, tái khám. Chạy hoàn toàn trên máy, không tài khoản, không gửi dữ liệu, không chi phí.
 
 ## Chạy
 

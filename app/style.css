@@ -97,3 +97,5 @@ dialog{border:0;padding:0;background:var(--bg);color:inherit;width:min(600px,100
 #tabs .pls{flex:1}#tabs .pls .ic{width:44px;height:30px;padding:3px 10px;border-radius:15px;background:light-dark(#b8410f,#ff9a6b);color:var(--on);stroke-width:2.4;margin:-3px 0}@media(max-width:899px){#fab{display:none}}
 @media(prefers-reduced-motion:reduce){.wl .nw{animation:none}.brw #bo{transition:none}}
 .tbd{margin-top:6px}.tbd>div>.h2:first-child{margin-top:26px!important}
+.rsk{border:1.5px solid var(--stop)}.rsk .own{font-size:20px;margin:4px 0}
+.cd .h2{align-items:baseline}#sheet h2+h3{margin-top:14px}

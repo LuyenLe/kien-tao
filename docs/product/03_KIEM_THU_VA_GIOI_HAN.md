@@ -1,19 +1,24 @@
 # Kiểm thử, phần thật, phần mô phỏng, giới hạn
 
-**[PROPOSED]** Chạy ngày 26/12/2026 trên Chromium, toàn bộ bằng dữ liệu giả.
+**[PROPOSED]** Chạy ngày 27/12/2026 trên Chromium, toàn bộ bằng dữ liệu giả.
 
 ## Kết quả
 
 | Bộ | Kết quả | Chạy |
 |---|---|---|
-| Phép tính | 56 đạt, 0 sai | `node app/tests/unit.test.js` |
-| Bấm thật trên trình duyệt, 12 nhóm | 90 đạt, 0 sai, khoảng một phút | `node app/tests/e2e.js` (cần Playwright) |
+| Phép tính | 70 đạt, 0 sai | `node app/tests/unit.test.js` |
+| Bấm thật trên trình duyệt, 14 nhóm | 114 đạt, 0 sai | `node app/tests/e2e.js` (cần Playwright) |
 
 ## Những hành trình đã đi hết từ đầu tới cuối
 
 | Hành trình | Kết quả |
 |---|---|
 | Người mới → bức tranh đầu tiên → đóng mở lại vẫn còn | Được |
+| **Bắt đầu mới:** ba bước, 7 chạm → có việc hôm nay và điều muốn bỏ | Được |
+| **Lần trượt thứ ba:** lời kéo lại hiện ngay → chọn cách chặn → đếm lại từ đầu → vòng hai nhắc lại điều đã chọn và đề nghị đi sâu hơn | Được |
+| Mua theo cảm xúc, ngủ ít: được đếm từ ghi chép thường, không cần chạm riêng | Được |
+| Để mai, bỏ qua, đừng nhắc nữa | Được tôn trọng; "để mai" thì hôm sau nhắc lại |
+| Đồng hồ, thở theo nhịp, chốt ngày, điền lại hôm qua, sau nửa đêm, tệp lịch | Được |
 | Bỏ qua mọi câu, nhập sai, quay lại | Được, không có số bịa |
 | **Mười hai tuần của một người mới, chỉ điền mỗi tuần một lần** (tua đồng hồ): thấy điều lặp lại → thử thay đổi → sau 28 ngày được báo "nghiêng về phía đỡ hơn, có thể là tình cờ" → thử thêm → "có khác" → giữ lại | Được. Dữ liệu giả được cài sẵn một quy luật rõ |
 | **Mất ngủ:** khám → kết luận → chốt khung nằm → việc mỗi ngày → nhật ký ngủ → tái khám, nới thêm 15 phút | Được |
@@ -32,6 +37,8 @@
 
 Lỗi thật do kiểm thử tìm ra và đã sửa trong đợt này: người nói nặng nhất là tiền mà ứng dụng lại chỉ vào giấc ngủ; báo "còn tiêu được 1,58 triệu mỗi ngày" khi chưa ghi khoản chi nào; ô giấc ngủ dễ hiểu lệch một ngày; khuyên để dành người đang hụt tiền; tệp lạ chạy được mã; tự chọn sẵn "Tôi ổn với việc này".
 
+Lỗi tìm ra ngày 27/12 và đã sửa: hứa "để mai nhắc lại" mà hôm sau quên; đi bộ đã chạm mà không tính là có vận động; câu "ba lần là lúc thành nếp" không có căn cứ, đã viết lại; mở phần chỉnh giờ rồi bị đóng lại.
+
 ## Độ tin của phần tìm điều lặp lại
 
 Trên 300 cuộc đời ngẫu nhiên, không có quy luật nào, mỗi cuộc đời 150 ngày:
@@ -47,6 +54,14 @@ Trên 300 cuộc đời ngẫu nhiên, không có quy luật nào, mỗi cuộc 
 | Người đồng hành | **Chạy thật, nhưng theo quy tắc soạn sẵn**, không phải AI tạo sinh. Không hiểu ngôn ngữ như người, có lúc hỏi chưa trúng |
 | AI Coach | **Đang khóa.** Có chỗ cắm và phần xem trước gói dữ liệu. Không có đường gửi nào |
 | Lam và sáu tháng của Lam | **Mô phỏng**, hư cấu hoàn toàn. Luôn có dải nhãn, không ghi vào dữ liệu thật |
+
+## Giới hạn của nhịp mỗi ngày
+
+- **Chưa người thật nào dùng.** Chưa biết nó có giữ được thói quen thật không.
+- Lời nhắc ba lần chỉ hiện khi ứng dụng đang mở, và chỉ biết điều người dùng ghi. Điện thoại tự reo chỉ qua tệp lịch; chưa thử tệp này trên điện thoại thật.
+- Con số ba lần do CEO chọn, không phải ngưỡng khoa học.
+- "Việc nào đang kéo theo điều khác": với dữ liệu ngẫu nhiên, 2 trên 60 người giả bị báo nhầm. Đây là đi cùng nhau, không phải nguyên nhân.
+- Lời khuyên của 18 việc tốt và 16 thói quen xấu chưa chuyên gia nào duyệt.
 
 ## Giới hạn còn lại
 

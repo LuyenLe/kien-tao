@@ -1,6 +1,28 @@
 # Hành trình, kiến trúc và quyết định thiết kế
 
-**[PROPOSED]** 26/12/2026
+**[PROPOSED]** 26/12/2026, sửa 27/12/2026
+
+## Nhịp mỗi ngày
+
+| Lúc | Người dùng làm | Mất bao lâu |
+|---|---|---|
+| Lần đầu | Chọn điều muốn khá lên → nhận vài việc nhỏ, đổi hoặc bỏ được → chọn điều muốn bỏ | 7 chạm trong bài thử |
+| Sáng | Chạm số giờ ngủ | Một chạm |
+| Trong ngày | Thấy một việc "Làm lúc này": bắt đầu đồng hồ, đã làm, hoặc bản nhỏ | Một chạm |
+| Khi trượt | Chạm "vừa trượt". Ba chấm cho biết đang ở lần mấy | Một chạm |
+| Tối | Chốt ngày: việc đã làm, lần trượt, tâm trạng, căng thẳng | Vài chạm |
+
+**Luật ba lần.** Loại theo ngày (thức khuya, lướt điện thoại, ngồi cả ngày…): ba ngày liền. Loại theo tuần (mua bốc đồng, cáu, rượu bia…): ba lần trong bảy ngày. Đếm cả lần chạm lẫn điều đọc được từ ghi chép. Người dùng nói "không có" thì tin người dùng. Một ngày không ghi thì nói rõ "3 lần trong 4 ngày".
+
+**Lời kéo lại.** Hiện ngay khi chạm lần thứ ba: những ngày nào, cái giá, một việc làm trong hai phút, điều gì kéo vào, câu "nếu… thì…". Tới giờ hay trượt thì nhắc lại đúng câu đó trong bảy ngày. Lặp lại vòng hai thì đề nghị chương trình của chuyên gia hoặc người thật. Luôn có: để mai, bỏ qua, đừng nhắc nữa.
+
+**Chỉnh liều.** Làm đều hai tuần thì gợi tăng; ba ngày liền bỏ thì gợi nhỏ lại; khoảng hai tháng đều thì coi là đã thành nếp.
+
+**Tiến bộ.** Mỗi việc đã làm là một viên gạch, không mất đi. Bốn lĩnh vực so 30 ngày này với 30 ngày trước. "Việc nào đang kéo theo điều khác" chỉ hiện khi khác biệt đủ rõ, kèm câu "đi cùng nhau chưa chắc là việc này tạo ra việc kia".
+
+**Một ngày tính tới 4 giờ sáng,** để người thức khuya vẫn chốt đúng ngày.
+
+18 việc tốt và 16 thói quen xấu nằm trong `app/habit.js`.
 
 ## Bốn chuyên gia
 
@@ -59,9 +81,10 @@ HTML, CSS, JavaScript thuần, không thư viện, không máy chủ, không chi
 | `insight.js` | Điều lặp lại, so sánh, chỗ chưa khớp, điểm nên nhìn trước, đánh giá thay đổi |
 | `coach.js` | Chín chủ đề trò chuyện; chỗ cắm AI thật, đang khóa |
 | `expert.js`, `programs.js`, `know.js` | Khám và kết luận, 24 chương trình và tái khám, hỏi đáp |
+| `habit.js` | Việc mỗi ngày, luật ba lần, chỉnh liều, tệp lịch |
 | `store.js` | Lưu trên máy, nhiều cửa sổ, mật khẩu |
 | `sample.js` | Sáu tháng của Lam, nhân vật hư cấu |
-| `base`, `home`, `clinic`, `talk`, `life`, `money`, `see`, `mine` | Giao diện |
+| `base`, `today`, `home`, `clinic`, `talk`, `life`, `money`, `see`, `mine` | Giao diện |
 
 Riêng tư: trang tự chặn mọi kết nối ra ngoài. Mật khẩu: PBKDF2 600.000 vòng, AES-GCM. Xóa để lại dấu trống, không giữ nội dung.
 
@@ -71,7 +94,8 @@ Riêng tư: trang tự chặn mọi kết nối ra ngoài. Mật khẩu: PBKDF2 
 |---|---|
 | Bốn chuyên gia và người đồng hành chạy theo quy tắc, không phải AI tạo sinh | Điều kiện E-06, C-02, C-08 chưa đáp ứng. Giao diện và gói dữ liệu cho AI thật đã có sẵn |
 | Không dùng WHO-5, CFPB, CBI | Giấy phép không cho dùng thương mại, hoặc chưa xác minh được |
-| Bỏ nhắc nhở, chuỗi ngày, điểm số | Theo nguyên tắc không tạo áp lực |
+| Không chuỗi ngày, không điểm số. Chỉ nhắc khi một việc lặp ba lần, hoặc tới giờ hay trượt mà người dùng đã chọn cách chặn | CEO yêu cầu 27/12/2026; phần còn lại giữ theo nguyên tắc không tạo áp lực |
+| Điện thoại tự reo bằng tệp lịch, không phải thông báo của ứng dụng | Thông báo khi ứng dụng đóng cần máy chủ và nơi đặt web |
 | Không tự đồng bộ | OQ-05 còn mở. Dùng tệp sao lưu và gộp |
-| Điền theo tuần là chính | Ghi mỗi ngày là lý do bỏ ứng dụng thường gặp |
+| Mỗi ngày một chạm; quên thì điền lại hôm qua hoặc cả tuần | Ghi lâu là lý do bỏ ứng dụng thường gặp |
 | Giữ nguyên bản cũ khi chuyển dữ liệu | Không có rủi ro mất |
